@@ -36,6 +36,16 @@ public final class InteractionCommitCheck {
             check(result==accepts&&calls[0]==1&&ore.getCount()==count-(accepts?1:0),"Accepted output consumes one; canceled insertion restores ore");
             check(ore.getTag().getString("marker").equals("preserved"),"Input metadata retained");
         }
+        for(int yield:new int[]{1,18})for(boolean accepts:new boolean[]{false,true}){
+            ItemStack cluster=new ItemStack(Items.IRON_ORE,2), nuggets=new ItemStack(Items.IRON_NUGGET,yield);
+            boolean converted=FrostfireConversion.convert(cluster,nuggets,s->{
+                check(s.getItem()==Items.IRON_NUGGET&&s.getCount()==yield,"Nugget recipe yield preserved");
+                s.shrink(1);
+                return accepts;
+            });
+            check(converted==accepts&&cluster.getCount()==(accepts?1:2),"Multi-output conversion consumes exactly one input only on acceptance");
+            check(nuggets.getCount()==yield,"Insertion callback cannot mutate recipe output");
+        }
         for(int count:new int[]{1,64}){
             ItemStack ore=new ItemStack(Items.IRON_ORE,count);
             try{FrostfireConversion.convert(ore,new ItemStack(Items.IRON_INGOT),s->{throw new IllegalStateException("callback");});throw new AssertionError("Exception lost");}catch(IllegalStateException expected){check(ore.getCount()==count&&ore.getItem()==Items.IRON_ORE,"Throwing insertion restores even last ore");}

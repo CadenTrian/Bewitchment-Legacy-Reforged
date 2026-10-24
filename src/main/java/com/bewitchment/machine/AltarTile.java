@@ -45,10 +45,12 @@ public final class AltarTile extends TileEntity implements ITickableTileEntity, 
     /** One placed block per legacy category; traverse the footprint in a stable order. */
     private void refreshUpgrades() {
         boolean cup = false, pentacle = false, wand = false, sword = false;
+        boolean blessed = false;
         int gain = 1, bonus = 0;
         double multiplier = 1;
         for (BlockPos p : BlockPos.betweenClosed(origin, origin.offset(width - 1, 0, depth - 1))) {
             Block block = level.getBlockState(p.above()).getBlock();
+            if (block == com.bewitchment.registry.ModBlocks.BLESSED_STONE.get()) blessed = true;
             TileEntity placed = level.getBlockEntity(p.above());
             if (placed instanceof PlacedItemTile) {
                 AltarItemUpgrades.Upgrade upgrade = AltarItemUpgrades.get(((PlacedItemTile) placed).getItem());
@@ -71,9 +73,14 @@ public final class AltarTile extends TileEntity implements ITickableTileEntity, 
                 multiplier *= filled ? 1.2 : 1.075;
                 cup = true;
             }
+            if (!pentacle && placed instanceof StatueTile) {
+                gain += 2; pentacle = true;
+            }
             if (!pentacle && block instanceof AbstractSkullBlock) {
-                SkullBlock.ISkullType type = ((AbstractSkullBlock) block).getType();
-                gain += type == SkullBlock.Types.DRAGON ? 6 : type == SkullBlock.Types.WITHER_SKELETON ? 2 : 1;
+                // AbstractSkullBlock.getType() is client-only in 1.16.5.
+                // Check both placed forms without calling a stripped server method.
+                gain += block == Blocks.DRAGON_HEAD || block == Blocks.DRAGON_WALL_HEAD ? 6
+                        : block == Blocks.WITHER_SKELETON_SKULL || block == Blocks.WITHER_SKELETON_WALL_SKULL ? 2 : 1;
                 pentacle = true;
             }
             if (!wand) {
@@ -90,8 +97,8 @@ public final class AltarTile extends TileEntity implements ITickableTileEntity, 
                 }
             }
         }
-        int nextCapacity = (int) ((baseCapacity + bonus) * multiplier);
-        int nextRegeneration = gain * 8;
+        int nextCapacity = blessed ? Short.MAX_VALUE : (int) ((baseCapacity + bonus) * multiplier);
+        int nextRegeneration = (blessed ? Short.MAX_VALUE : gain) * 8;
         if (capacity != nextCapacity || regeneration != nextRegeneration) {
             capacity = nextCapacity; regeneration = nextRegeneration;
             power = Math.min(power, capacity); setChanged();

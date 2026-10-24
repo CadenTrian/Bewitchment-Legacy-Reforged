@@ -23,6 +23,7 @@ public final class SpinningWheelTile extends TileEntity implements ITickableTile
     private BlockPos altarPos;
     private long nextSearch;
     private SpinningWheelRecipe activeRecipe;
+    private CompoundNBT savedRecipe;
     public final ItemStackHandler inventory = new ItemStackHandler(6) {
         @Override public boolean isItemValid(int slot, ItemStack stack) { return slot < 4; }
         @Override public ItemStack insertItem(int slot, ItemStack stack, boolean simulate) { return isItemValid(slot, stack) ? super.insertItem(slot, stack, simulate) : stack; }
@@ -75,7 +76,10 @@ public final class SpinningWheelTile extends TileEntity implements ITickableTile
         ItemStack[] stacks = new ItemStack[4]; for (int i = 0; i < 4; i++) stacks[i] = inventory.getStackInSlot(i);
         SpinningWheelRecipe recipe = level.getRecipeManager().getRecipeFor(SpinningWheelRecipe.TYPE, new Inventory(stacks), level).orElse(null);
         // Object identity also detects /reload replacing a recipe with the same ID.
-        if (recipe != activeRecipe) { activeRecipe = recipe; progress = 0; setChanged(); }
+        if (savedRecipe != null) {
+            if (recipe == null || !savedRecipe.equals(recipeSnapshot(recipe))) progress = 0;
+            activeRecipe = recipe; savedRecipe = null; setChanged();
+        } else if (recipe != activeRecipe) { activeRecipe = recipe; progress = 0; setChanged(); }
         List<ItemStack> planned = recipe == null ? null : planOutputs(recipe);
         boolean working = false;
         if (planned != null) {
@@ -94,15 +98,31 @@ public final class SpinningWheelTile extends TileEntity implements ITickableTile
         if (getBlockState().getValue(SpinningWheelBlock.IN_USE) != working)
             level.setBlock(worldPosition, getBlockState().setValue(SpinningWheelBlock.IN_USE, working), 3);
     }
+    private static CompoundNBT recipeSnapshot(SpinningWheelRecipe recipe) {
+        CompoundNBT snapshot = new CompoundNBT();
+        snapshot.putString("Id", recipe.getId().toString());
+        net.minecraft.nbt.ListNBT ingredients = new net.minecraft.nbt.ListNBT();
+        recipe.getIngredients().forEach(ingredient -> ingredients.add(net.minecraft.nbt.StringNBT.valueOf(ingredient.toJson().toString())));
+        snapshot.put("Ingredients", ingredients);
+        net.minecraft.nbt.ListNBT outputs = new net.minecraft.nbt.ListNBT();
+        recipe.getOutputs().forEach(output -> outputs.add(output.save(new CompoundNBT())));
+        snapshot.put("Outputs", outputs);
+        return snapshot;
+    }
     @Override public CompoundNBT save(CompoundNBT tag) {
         super.save(tag); tag.put("Inventory", inventory.serializeNBT());
-        // Restart partial batches on load; paid ticks remain paid, and no items are consumed early.
+        tag.putInt("Progress", progress);
+        if (savedRecipe != null) tag.put("RecipeSnapshot", savedRecipe.copy());
+        else if (activeRecipe != null) tag.put("RecipeSnapshot", recipeSnapshot(activeRecipe));
+        else tag.remove("RecipeSnapshot");
         tag.putInt("PoweredTicks", poweredTicks);
         if (altarPos != null) tag.putLong("AltarPos", altarPos.asLong()); return tag;
     }
     @Override public void load(BlockState state, CompoundNBT tag) {
         super.load(state, tag); inventory.deserializeNBT(tag.getCompound("Inventory"));
-        progress = 0; activeRecipe = null; poweredTicks = Math.max(0, Math.min(20, tag.getInt("PoweredTicks")));
+        savedRecipe = tag.contains("RecipeSnapshot", 10) ? tag.getCompound("RecipeSnapshot").copy() : null;
+        progress = savedRecipe == null ? 0 : Math.max(0, Math.min(199, tag.getInt("Progress")));
+        activeRecipe = null; poweredTicks = Math.max(0, Math.min(20, tag.getInt("PoweredTicks")));
         altarPos = tag.contains("AltarPos") ? BlockPos.of(tag.getLong("AltarPos")) : null;
     }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {

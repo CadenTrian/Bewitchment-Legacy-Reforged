@@ -29,6 +29,21 @@ import java.util.Random;
 public final class FrostfireBlock extends Block {
     private static final ITag.INamedTag<Item> IRON_ORES = ItemTags.createOptional(new ResourceLocation("forge", "ores/iron"));
 
+    private static final ITag.INamedTag<Item> IRON_DUSTS = ItemTags.createOptional(new ResourceLocation("forge", "dusts/iron"));
+    private static final ITag.INamedTag<Item> IRON_GRITS = ItemTags.createOptional(new ResourceLocation("forge", "grits/iron"));
+    private static final ITag.INamedTag<Item> IRON_CLUSTERS = ItemTags.createOptional(new ResourceLocation("forge", "clusters/iron"));
+    private static final ITag.INamedTag<Item> TINY_IRON_DUSTS = ItemTags.createOptional(new ResourceLocation("forge", "dusts/tiny/iron"));
+
+    private static ItemStack conversionOutput(ItemStack input) {
+        if (input.isEmpty()) return ItemStack.EMPTY;
+        Item item = input.getItem();
+        if (IRON_ORES.contains(item)) return new ItemStack(ModItems.COLD_IRON_INGOT.get());
+        if (IRON_CLUSTERS.contains(item)) return new ItemStack(ModItems.COLD_IRON_NUGGET.get(), 18);
+        if (IRON_DUSTS.contains(item) || IRON_GRITS.contains(item)) return new ItemStack(ModItems.COLD_IRON_INGOT.get());
+        if (TINY_IRON_DUSTS.contains(item)) return new ItemStack(ModItems.COLD_IRON_NUGGET.get());
+        return ItemStack.EMPTY;
+    }
+
     public FrostfireBlock() {
         super(Properties.of(Material.FIRE).noCollission().noOcclusion().strength(0).sound(SoundType.SNOW)
                 .lightLevel(state -> 7).noDrops());
@@ -54,8 +69,9 @@ public final class FrostfireBlock extends Block {
         if (!canSurvive(state, world, pos)) { world.removeBlock(pos, false); return; }
         for (ItemEntity entity : world.getEntitiesOfClass(ItemEntity.class, new AxisAlignedBB(pos))) {
             ItemStack input = entity.getItem();
-            if (entity.isAlive() && IRON_ORES.contains(input.getItem())) {
-                boolean converted = FrostfireConversion.convert(input, new ItemStack(ModItems.COLD_IRON_INGOT.get()), stack -> {
+            ItemStack result = conversionOutput(input);
+            if (entity.isAlive() && !result.isEmpty()) {
+                boolean converted = FrostfireConversion.convert(input, result, stack -> {
                     ItemEntity output = new ItemEntity(world, pos.getX() + 0.5, pos.getY() + 0.1, pos.getZ() + 0.5, stack);
                     output.setDefaultPickUpDelay();
                     return world.addFreshEntity(output);

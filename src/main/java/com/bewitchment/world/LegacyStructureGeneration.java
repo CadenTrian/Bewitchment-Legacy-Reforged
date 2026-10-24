@@ -38,12 +38,21 @@ public final class LegacyStructureGeneration {
                     return placed;
                 }
             });
+    private static final RegistryObject<Feature<BlockStateFeatureConfig>> SAFE_LAKE =
+            FEATURES.register("structure_safe_lake", StructureSafeLakes::new);
     private static ConfiguredFeature<?, ?> configured;
     public static void register() {
         configured = FEATURE.get().configured(NoFeatureConfig.INSTANCE);
         Registry.register(WorldGenRegistries.CONFIGURED_FEATURE, new ResourceLocation("bewitchment", "legacy_surface_structures"), configured);
     }
     public static void biomes(BiomeLoadingEvent event) {
+        // Keep vanilla lake placement decorators and chances, replacing only their leaf feature.
+        for (GenerationStage.Decoration stage : GenerationStage.Decoration.values())
+            event.getGeneration().getFeatures(stage).replaceAll(supplier -> {
+                ConfiguredFeature<?, ?> original = supplier.get();
+                ConfiguredFeature<?, ?> replacement = StructureSafeLakes.protect(original, SAFE_LAKE.get());
+                return replacement == original ? supplier : () -> replacement;
+            });
         // One ordered feature in all biomes; runtime checks preserve modded biome tags and exact dimension scope.
         // Legacy placed these after trees and moss, so templates clear their space after vegetation.
         if (configured != null) event.getGeneration().addFeature(GenerationStage.Decoration.TOP_LAYER_MODIFICATION, configured);
@@ -90,6 +99,7 @@ public final class LegacyStructureGeneration {
         for (int x : new int[]{bounds.x0, bounds.x1}) for (int z : new int[]{bounds.z0, bounds.z1})
             if (!LegacyStructureRules.levelCorner(ground.getY(), ground(world, x, z))) return false;
         if (!template.placeInWorld(world, base, base, settings, random, 2)) return false;
+        StructurePlacementData.get(world.getLevel()).record(bounds);
         if (kind == Kind.WICKERMAN && !burned) {
             inhabitant(world, base, settings, EntityType.VILLAGER, new Vector3d(6, 10, 3));
             int count = random.nextInt(5);
@@ -111,6 +121,11 @@ public final class LegacyStructureGeneration {
         Entity entity = type.create(world.getLevel());
         if (entity == null) return;
         entity.moveTo(pos.x, pos.y, pos.z, 0, 0);
+        // Newly created occupants need vanilla initialization (variants and attributes).
+        // Template entities already carry saved state and do not pass through this path.
+        if (entity instanceof MobEntity)
+            ((MobEntity)entity).finalizeSpawn(world, world.getCurrentDifficultyAt(entity.blockPosition()),
+                    SpawnReason.STRUCTURE, null, null);
         world.addFreshEntity(entity);
     }
     private LegacyStructureGeneration() {}

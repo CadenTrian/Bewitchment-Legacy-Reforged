@@ -1,4 +1,6 @@
 {
+  "block.bewitchment.blessed_stone": "Blessed Stone",
+  "tooltip.bewitchment.blessed_stone": "Creative only. Place on an altar for 32,767 capacity and a full refill each second.",
     "itemGroup.bewitchment":  "Bewitchment Legacy Reforged",
     "item.bewitchment.amethyst":  "Amethyst",
     "item.bewitchment.garnet":  "Garnet",

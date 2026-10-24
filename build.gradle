@@ -1086,3 +1086,18 @@ tasks.register('verifyConfigIoGuard', JavaExec) {
     mainClass = 'com.bewitchment.config.ConfigIoGuardCheck'
 }
 tasks.named('check').configure { dependsOn tasks.named('verifyConfigIoGuard') }
+
+// Opt-in read-only inspection; never opens or generates a Minecraft world.
+tasks.register('inspectGeneratedStructures', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.bewitchment.world.GeneratedStructureAudit'
+    doFirst {
+        if (!project.hasProperty('structureWorld')) {
+            throw new GradleException('Supply -PstructureWorld=<test world directory>')
+        }
+        args project.file(project.property('structureWorld')).absolutePath
+        args project.findProperty('structureTemplate') ?: 'burnedwickerman'
+        if (project.hasProperty('structureArea')) args project.property('structureArea')
+    }
+}

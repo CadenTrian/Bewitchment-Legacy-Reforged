@@ -1,6 +1,15 @@
 {
     "pages":  [
                   {
+                      "type": "patchouli:crafting",
+                      "recipe": "bewitchment:ritual_chalk",
+                      "text": "Collect Birch Soul from Birch Saplings in the Witches Oven with Empty Jars available. Oven byproducts are chance-based; bring spare saplings and jars."
+                  },
+                  {
+                      "type": "patchouli:text",
+                      "text": "Make Focal Chalk in a hot, water-filled Witches Cauldron near a charged altar: add one Ritual Chalk, one Liquid Witchcraft and one Gold Nugget. Receive Focal Chalk and an Empty Jar. Collect Liquid Witchcraft by processing Mandrake Root in the Oven with Empty Jars. Keep another Ritual Chalk for the surrounding circle and another Liquid Witchcraft for the Grimoire ritual."
+                  },
+                  {
                       "item":  "bewitchment:focal_chalk",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw one Focal Chalk glyph at the center of a flat 7 by 7 area. Sixteen Ritual Chalk glyphs form the surrounding small circle. All glyphs must lie at the same height. Keep a formed, powered Witches\u0027 Altar within 24 blocks of the focal glyph."

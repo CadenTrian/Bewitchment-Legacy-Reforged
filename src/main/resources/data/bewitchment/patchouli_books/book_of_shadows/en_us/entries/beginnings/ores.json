@@ -6,7 +6,7 @@
                       "text":  "Find Silver, Amethyst, Garnet, Opal and Salt in newly generated eligible Overworld chunks. Silver needs a stone pickaxe; gems need iron. Salt can be mined with a wooden pickaxe."
                   },
                   {
-                      "text":  "Smelt Silver Ore into ingots. Gems support Fortune and Silk Touch. Nine matching resources form a storage block and can be unpacked. Cold Iron comes from iron ore exposed to Frostfire; Perpetual Ice is available from Iceworld brews.",
+                      "text":  "Smelt Silver Ore into ingots. Gems support Fortune and Silk Touch. Nine matching resources form a storage block and can be unpacked. Cold Iron comes from iron ore exposed to Frostfire. Compatible iron dust or grit also yields one ingot; iron clusters yield 18 nuggets and tiny iron dust yields one nugget. These optional inputs require matching Forge item tags supplied by another mod or datapack. Perpetual Ice is available from Iceworld brews.",
                       "type":  "patchouli:text"
                   }
               ],

@@ -29,6 +29,8 @@ import javax.annotation.Nullable;
 public final class OvenTile extends TileEntity implements ITickableTileEntity, INamedContainerProvider {
     private int burnTime, fuelTime, progress;
     private ItemStack processingInput = ItemStack.EMPTY;
+    private net.minecraft.item.crafting.IRecipe<? super Inventory> activeRecipe;
+    private CompoundNBT savedRecipe;
     public final ItemStackHandler inventory = new ItemStackHandler(5) {
         @Override public boolean isItemValid(int slot, ItemStack stack) {
             return slot == 0 ? ForgeHooks.getBurnTime(stack, IRecipeType.SMELTING) > 0
@@ -41,8 +43,8 @@ public final class OvenTile extends TileEntity implements ITickableTileEntity, I
             setChanged();
         }
     };
-    private final LazyOptional<IItemHandler> inputs = LazyOptional.of(() -> new RangedWrapper(inventory, 0, 3));
-    private final LazyOptional<IItemHandler> outputs = LazyOptional.of(() -> new RangedWrapper(inventory, 3, 5));
+    private LazyOptional<IItemHandler> inputs = LazyOptional.of(() -> new RangedWrapper(inventory, 0, 3));
+    private LazyOptional<IItemHandler> outputs = LazyOptional.of(() -> new RangedWrapper(inventory, 3, 5));
     public final IIntArray data = new IIntArray() {
         public int get(int index) { return index == 0 ? burnTime : index == 1 ? fuelTime : progress; }
         public void set(int index, int value) { if (index == 0) burnTime = value; else if (index == 1) fuelTime = value; else progress = value; }
@@ -73,9 +75,13 @@ public final class OvenTile extends TileEntity implements ITickableTileEntity, I
         Inventory recipeInput = new Inventory(input);
         OvenRecipe recipe = level.getRecipeManager().getRecipeFor(OvenRecipe.TYPE, recipeInput, level).orElse(null);
         ItemStack byproduct = recipe == null ? ItemStack.EMPTY : recipe.getByproduct();
-        ItemStack output = input.isEmpty() ? ItemStack.EMPTY : recipe != null ? recipe.assemble(recipeInput)
-                : level.getRecipeManager().getRecipeFor(IRecipeType.SMELTING, recipeInput, level)
-                    .map(smelting -> smelting.assemble(recipeInput)).orElse(ItemStack.EMPTY);
+        net.minecraft.item.crafting.IRecipe<? super Inventory> selected = recipe;
+        if (selected == null && !input.isEmpty()) selected = level.getRecipeManager().getRecipeFor(IRecipeType.SMELTING, recipeInput, level).orElse(null);
+        ItemStack output = selected == null ? ItemStack.EMPTY : selected.assemble(recipeInput);
+        if (savedRecipe != null) {
+            if (selected == null || !savedRecipe.equals(recipeSnapshot(selected, output))) progress = 0;
+            activeRecipe = selected; savedRecipe = null;
+        } else if (selected != activeRecipe) { progress = 0; activeRecipe = selected; }
         boolean canProcess = !output.isEmpty() && fits(3, output)
                 && (byproduct.isEmpty() || fits(4, byproduct));
         if (canProcess && burnTime == 0) {
@@ -105,14 +111,32 @@ public final class OvenTile extends TileEntity implements ITickableTileEntity, I
         if (wasLit || burnTime > 0 || progress > 0) setChanged();
     }
 
+    private static CompoundNBT recipeSnapshot(net.minecraft.item.crafting.IRecipe<? super Inventory> recipe, ItemStack output) {
+        CompoundNBT tag = new CompoundNBT();
+        tag.putString("Id", recipe.getId().toString());
+        tag.putString("Type", recipe.getType().toString());
+        tag.put("Output", output.save(new CompoundNBT()));
+        if (recipe instanceof OvenRecipe) {
+            OvenRecipe oven = (OvenRecipe) recipe;
+            tag.put("Byproduct", oven.getByproduct().save(new CompoundNBT()));
+            tag.putFloat("Chance", oven.chance); tag.putBoolean("RequiresJar", oven.requiresJar);
+        }
+        return tag;
+    }
     @Override public CompoundNBT save(CompoundNBT tag) {
         super.save(tag); tag.put("Inventory", inventory.serializeNBT());
         tag.putInt("BurnTime", burnTime); tag.putInt("FuelTime", fuelTime); tag.putInt("Progress", progress);
+        if (savedRecipe != null) tag.put("RecipeSnapshot", savedRecipe.copy());
+        else if (activeRecipe != null) tag.put("RecipeSnapshot", recipeSnapshot(activeRecipe, activeRecipe.assemble(new Inventory(inventory.getStackInSlot(2)))));
+        else tag.remove("RecipeSnapshot");
         return tag;
     }
     @Override public void load(BlockState state, CompoundNBT tag) {
         super.load(state, tag); inventory.deserializeNBT(tag.getCompound("Inventory"));
-        burnTime = tag.getInt("BurnTime"); fuelTime = tag.getInt("FuelTime"); progress = tag.getInt("Progress");
+        burnTime = Math.max(0, tag.getInt("BurnTime")); fuelTime = Math.max(0, tag.getInt("FuelTime"));
+        savedRecipe = tag.contains("RecipeSnapshot", 10) ? tag.getCompound("RecipeSnapshot").copy() : null;
+        progress = savedRecipe == null ? 0 : Math.max(0, Math.min(199, tag.getInt("Progress")));
+        activeRecipe = null;
         processingInput = inventory.getStackInSlot(2).copy();
     }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
@@ -121,6 +145,11 @@ public final class OvenTile extends TileEntity implements ITickableTileEntity, I
         return super.getCapability(capability, side);
     }
     @Override public void invalidateCaps() { super.invalidateCaps(); inputs.invalidate(); outputs.invalidate(); }
+    @Override public void reviveCaps() {
+        super.reviveCaps();
+        inputs = LazyOptional.of(() -> new RangedWrapper(inventory, 0, 3));
+        outputs = LazyOptional.of(() -> new RangedWrapper(inventory, 3, 5));
+    }
     @Override public ITextComponent getDisplayName() { return new TranslationTextComponent("block.bewitchment.witches_oven"); }
     @Override public Container createMenu(int id, PlayerInventory playerInventory, PlayerEntity player) { return new OvenMenu(id, playerInventory, this); }
 }

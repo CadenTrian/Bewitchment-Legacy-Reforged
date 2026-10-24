@@ -13,8 +13,11 @@ public final class AltarItemUpgrades {
         public final Kind kind; public final int gain, bonus; public final double multiplier;
         Upgrade(Kind kind, int gain, double multiplier, int bonus) { this.kind = kind; this.gain = gain; this.multiplier = multiplier; this.bonus = bonus; }
     }
-    private static final List<ITag.INamedTag<Item>> STRONG = tags("gems/diamond", "gems/emerald", "gems/prismarine", "gems/garnet", "gems/amethyst");
-    private static final List<ITag.INamedTag<Item>> SIMPLE = tags("gems/quartz", "gems/lapis", "gems/opal", "dusts/redstone", "dusts/salt");
+    private static final List<ITag.INamedTag<Item>> STRONG = tags("gems/diamond", "gems/emerald", "gems/prismarine", "gems/garnet", "gems/amethyst",
+            "gems/psi", "gems/life_crystal", "gems/bloodstone", "gems/nuummite", "gems/tourmaline",
+            "gems/jasper", "gems/tigers_eye", "gems/malachite", "gems/alexandrite", "gems/moldavite");
+    private static final List<ITag.INamedTag<Item>> SIMPLE = tags("gems/quartz", "gems/lapis", "gems/opal", "dusts/redstone", "dusts/salt",
+            "gems/ruby", "gems/sapphire", "gems/peridot", "gems/amber", "gems/topaz", "gems/aquamarine", "fossils");
     private static List<ITag.INamedTag<Item>> tags(String... names) {
         List<ITag.INamedTag<Item>> result = new ArrayList<>();
         for (String name : names) result.add(ItemTags.createOptional(new ResourceLocation("forge", name)));
@@ -23,6 +26,9 @@ public final class AltarItemUpgrades {
     public static void init() {}
     public static Upgrade get(ItemStack stack) {
         Item item = stack.getItem();
+        if (item instanceof BlockItem && ((BlockItem)item).getBlock() instanceof com.bewitchment.block.StatueBlock
+                && ((com.bewitchment.block.StatueBlock)((BlockItem)item).getBlock()).idol)
+            return new Upgrade(Kind.PENTACLE, 2, 1, 0);
         if (item == ModItems.FLYING_OINTMENT.get()) return new Upgrade(Kind.CUP, 1, 1.17, 0);
         if (item == com.bewitchment.registry.ModAccessories.GRIMOIRE.get()) return new Upgrade(Kind.PENTACLE, 2, 1, 0);
         if (item == ModItems.CLEAVER_SWORD.get()) return new Upgrade(Kind.SWORD, 0, 1.35, 0);

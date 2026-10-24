@@ -3,11 +3,23 @@
                   {
                       "item":  "bewitchment:distillery",
                       "type":  "patchouli:spotlight",
-                      "text":  "Place the Distillery near a formed, charged altar. Add Blaze Powder as fuel, then the recipe ingredients. Its six ingredient slots and six output slots support complete recipe batches."
+                      "text":  "Place the Distillery near a formed, charged altar. Add Blaze Powder as fuel, then the recipe ingredients. Its six ingredient slots and six output slots support complete recipe batches. Saved progress resumes only when the recipe is unchanged; changed recipes restart safely. Older saves without recipe details also restart partial work, retaining fuel and ingredients."
                   },
                   {
                       "text":  "An operation takes ten working seconds and draws 20 altar power each second. Leave output space for every result. For Bottled Frostfire use a Glass Bottle, Perpetual Ice, Cleansing Balm and Fiery Unguent; receive the bottle and two Empty Jars. Iceworld brews can convert stone and leaves into Perpetual Ice.",
                       "type":  "patchouli:text"
+                  },
+                  {
+                      "type": "patchouli:text",
+                      "text": "For Cleansing Balm, distill Acacia Resin, White Sage, Salt and Garlic together. Collect Acacia Resin by burning Acacia Saplings in the Witches Oven with Empty Jars available. Grow White Sage and Garlic from seeds found while breaking grass; mine Salt underground. The batch also produces Wood Ash."
+                  },
+                  {
+                      "type": "patchouli:text",
+                      "text": "For Fiery Unguent, distill Blaze Powder, Cloudy Oil and Tallow together. The Oven can collect Cloudy Oil from Wheat with Empty Jars available, and Tallow from raw Beef without a jar. These are chance byproducts, so bring spare ingredients. Keep additional Blaze Powder in the Distillery fuel slot."
+                  },
+                  {
+                      "type": "patchouli:text",
+                      "text": "For Perpetual Ice, first brew Mandrake Root, then a Snow Block and Gunpowder in a hot, water-filled Cauldron near a charged altar. Bottle the splash Iceworld brew and use it on terrain to convert stone or leaves into Perpetual Ice. This route needs no Cold Iron, so Frostfire can be made before your first Cold Iron ingot."
                   },
                   {
                       "type":  "patchouli:crafting",

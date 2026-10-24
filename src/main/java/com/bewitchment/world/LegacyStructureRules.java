@@ -43,8 +43,7 @@ public final class LegacyStructureRules {
     public static int groundY(int height, IntFunction<BlockState> stateAt) {
         for (int y = Math.min(255, height); y >= 30; y--) {
             BlockState state = stateAt.apply(y);
-            net.minecraft.fluid.Fluid fluid = state.getFluidState().getType();
-            if (fluid == net.minecraft.fluid.Fluids.WATER || fluid == net.minecraft.fluid.Fluids.FLOWING_WATER) return -1;
+            if (!state.getFluidState().isEmpty()) return -1;
             if (ground(state.getBlock())) return y;
         }
         return -1;

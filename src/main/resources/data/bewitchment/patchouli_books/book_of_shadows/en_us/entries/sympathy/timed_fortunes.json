@@ -7,7 +7,7 @@
                   {
                       "type":  "patchouli:text",
                       "title":  "Timed Fortunes",
-                      "text":  "All twenty-nine legacy fortunes are available through a $(l:sympathy/crystal_ball)Crystal Ball$() or the operator command. This chapter lists their IDs, effects and conditions. Baphomet acquisition is not implemented. These fortunes are separate from the Fortune\u0027s Favor accessory."
+                      "text":  "All twenty-nine legacy fortunes are available through a $(l:sympathy/crystal_ball)Crystal Ball$() or the operator command. This chapter lists their IDs, effects and conditions. Baphomet grants contracts rather than these fortunes. These fortunes are separate from the Fortune\u0027s Favor accessory."
                   },
                   {
                       "type":  "patchouli:text",
@@ -162,7 +162,7 @@
                   {
                       "type":  "patchouli:text",
                       "title":  "Drop Item",
-                      "text":  "drop_item is negative and waits 30-899 eligible seconds. It attempts to toss the entire selected main-hand stack through the normal Forge player-drop path. Item drop vetoes and toss events apply. An empty hand or rejected toss still consumes the fortune; there is no repeated inventory action."
+                      "text":  "drop_item is negative and waits 30-899 eligible seconds. It attempts to toss the entire selected main-hand stack through the normal Forge player-drop path. Item drop vetoes and toss events apply. An empty hand leaves the fortune pending until an item is held. A rejected toss still consumes the fortune; it does not repeat that inventory action."
                   },
                   {
                       "type":  "patchouli:text",

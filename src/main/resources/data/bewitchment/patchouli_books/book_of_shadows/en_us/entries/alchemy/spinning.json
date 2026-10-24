@@ -3,10 +3,10 @@
                   {
                       "item":  "bewitchment:spinning_wheel",
                       "type":  "patchouli:spotlight",
-                      "text":  "Place a Spinning Wheel within reach of a formed altar. It has four input slots and two output slots, needs no fuel, and works for ten seconds while drawing 20 power each second."
+                      "text":  "Place a Spinning Wheel within reach of a formed altar. It has four input slots and two output slots, needs no fuel, and works for ten seconds while drawing 20 power each second. Partial work survives saving and loading when the recipe is unchanged. Changed recipes restart the batch without consuming its ingredients."
                   },
                   {
-                      "text":  "Two String and two Liquid Witchcraft produce two Witches\u0027 Stitching and two Empty Jars. Witches\u0027 Stitching, Golden Thread, Ectoplasm and Spanish Moss produce two Spirit String. Leave room for all outputs.",
+                      "text":  "Two String and two Liquid Witchcraft produce two Witches\u0027 Stitching and two Empty Jars. Witches\u0027 Stitching, Golden Thread, Ectoplasm and Spanish Moss produce two Spirit String. Leave room for all outputs. Repeated ingredients need separate input slots. Hoppers can insert from the top or sides and extract finished items from below.",
                       "type":  "patchouli:text"
                   },
                   {

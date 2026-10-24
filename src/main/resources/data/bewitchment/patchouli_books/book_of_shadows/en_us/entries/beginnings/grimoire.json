@@ -10,7 +10,7 @@
                       "type":  "patchouli:text"
                   },
                   {
-                      "text":  "Sneak-use a Grimoire on top of a formed altar to place it as a pentacle-category upgrade: +16 power per second, without stacking other pentacles. After each full vegetation scan, a placed book can receive 25 power for 100 altar power. Retrieve it to carry the charge.",
+                      "text":  "Sneak-use a Grimoire on top of a formed altar to place it as a pentacle-category upgrade: +16 power per second, without stacking other pentacles. A placed book can receive 25 power for 100 altar power when a vegetation scan finishes: once on the initial scan, then every 512 altar ticks (about 26 seconds at normal tick speed). Retrieve it to carry the charge.",
                       "type":  "patchouli:text"
                   },
                   {

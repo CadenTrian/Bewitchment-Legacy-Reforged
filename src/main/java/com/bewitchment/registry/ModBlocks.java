@@ -26,6 +26,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 public final class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Bewitchment.MOD_ID);
+    public static final RegistryObject<Block> BLESSED_STONE = blockWithItem("blessed_stone", com.bewitchment.block.BlessedStoneBlock::new);
     public static final RegistryObject<Block> BRAZIER = blockWithItem("brazier", com.bewitchment.block.BrazierBlock::new);
     public static final RegistryObject<Block> CRYSTAL_BALL = blockWithItem("crystal_ball", com.bewitchment.block.CrystalBallBlock::new);
     public static final RegistryObject<Block> SIGIL = BLOCKS.register("sigil", com.bewitchment.block.PlacedSigilBlock::new);

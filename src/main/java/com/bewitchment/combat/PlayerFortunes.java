@@ -15,7 +15,9 @@ public final class PlayerFortunes {
     public static void assign(PlayerEntity player,FortuneData.Kind kind){FortuneData data=new FortuneData();data.assign(kind,player.getRandom().nextInt(kind.maxSeconds-kind.minSeconds));write(player,data);}
     public static boolean execute(PlayerEntity player){
         if(!eligible(player))return false;
-        return FortuneDispatch.executeIf(player.getUUID(),new FortuneDispatch.Store(){public FortuneData read(){return PlayerFortunes.read(player);}public void write(FortuneData data){PlayerFortunes.write(player,data);}},kind->!kind.digging(),kind->FortuneEffects.apply(player,kind));
+        return FortuneDispatch.executeIf(player.getUUID(),new FortuneDispatch.Store(){public FortuneData read(){return PlayerFortunes.read(player);}public void write(FortuneData data){PlayerFortunes.write(player,data);}},
+                kind->!kind.digging() && (kind!=FortuneData.Kind.DROP_ITEM || !player.getMainHandItem().isEmpty()),
+                kind->FortuneEffects.apply(player,kind));
     }
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent event){
         if(event.phase!=TickEvent.Phase.END||!eligible(event.player)||!event.player.getPersistentData().contains(KEY,10))return;
