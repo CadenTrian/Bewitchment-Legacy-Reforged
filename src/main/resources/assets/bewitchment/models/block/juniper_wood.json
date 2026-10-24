@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "bewitchment:block/juniper_wood_end",
-    "side": "bewitchment:block/juniper_wood_side"
-  }
-}

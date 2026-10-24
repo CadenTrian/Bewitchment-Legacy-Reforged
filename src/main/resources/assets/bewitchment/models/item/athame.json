@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/athame"
-                 },
-    "parent":  "minecraft:item/handheld"
-}

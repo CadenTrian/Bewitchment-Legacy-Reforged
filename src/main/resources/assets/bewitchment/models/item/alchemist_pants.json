@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/alchemist_pants"
-                 },
-    "parent":  "minecraft:item/generated"
-}

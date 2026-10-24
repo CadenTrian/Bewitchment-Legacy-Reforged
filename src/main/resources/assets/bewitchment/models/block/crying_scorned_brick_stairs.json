@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/stairs",
-  "textures": {
-    "bottom": "bewitchment:block/crying_scorned_bricks",
-    "top": "bewitchment:block/crying_scorned_bricks",
-    "side": "bewitchment:block/crying_scorned_bricks"
-  }
-}

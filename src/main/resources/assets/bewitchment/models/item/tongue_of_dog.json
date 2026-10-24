@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/tongue_of_dog"
-                 },
-    "parent":  "minecraft:item/generated"
-}

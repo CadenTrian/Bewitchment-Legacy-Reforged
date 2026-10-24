@@ -1,9 +1,0 @@
-{
-    "ingredient":  {
-                       "item":  "bewitchment:garnet_ore"
-                   },
-    "result":  "bewitchment:garnet",
-    "cookingtime":  100,
-    "experience":  0.85,
-    "type":  "minecraft:blasting"
-}

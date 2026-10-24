@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "all":  "bewitchment:block/scorned_bricks_small_tiles"
-                 },
-    "parent":  "minecraft:block/cube_all"
-}

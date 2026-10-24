@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/sanguine_cloth"
-                 },
-    "parent":  "minecraft:item/generated"
-}

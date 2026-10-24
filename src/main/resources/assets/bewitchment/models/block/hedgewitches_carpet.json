@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "wool":  "bewitchment:block/greenwitch_fleece"
-                 },
-    "parent":  "minecraft:block/carpet"
-}

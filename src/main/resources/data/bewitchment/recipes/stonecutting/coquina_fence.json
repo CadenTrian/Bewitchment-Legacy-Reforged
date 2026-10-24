@@ -1,8 +1,0 @@
-{
-  "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "bewitchment:coquina"
-  },
-  "result": "bewitchment:coquina_fence",
-  "count": 1
-}

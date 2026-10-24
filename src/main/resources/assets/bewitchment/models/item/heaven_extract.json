@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/heaven_extract"
-                 },
-    "parent":  "minecraft:item/generated"
-}

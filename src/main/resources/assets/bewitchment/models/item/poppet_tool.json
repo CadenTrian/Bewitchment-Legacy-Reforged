@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/poppet_tool"
-                 },
-    "parent":  "minecraft:item/generated"
-}

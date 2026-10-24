@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/green_witch_robes"
-                 },
-    "parent":  "minecraft:item/generated"
-}

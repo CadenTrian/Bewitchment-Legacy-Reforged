@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/inner_stairs",
-  "textures": {
-    "bottom": "bewitchment:block/coquina",
-    "top": "bewitchment:block/coquina",
-    "side": "bewitchment:block/coquina"
-  }
-}

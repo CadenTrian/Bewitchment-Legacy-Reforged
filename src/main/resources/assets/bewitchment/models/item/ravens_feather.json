@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/ravens_feather"
-                 },
-    "parent":  "minecraft:item/generated"
-}

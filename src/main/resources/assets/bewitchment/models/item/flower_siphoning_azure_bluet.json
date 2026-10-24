@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "minecraft:block/azure_bluet"
-                 },
-    "parent":  "minecraft:item/generated"
-}

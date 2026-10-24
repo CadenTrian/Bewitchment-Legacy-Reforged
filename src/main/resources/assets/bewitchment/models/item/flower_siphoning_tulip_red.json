@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "minecraft:block/red_tulip"
-                 },
-    "parent":  "minecraft:item/generated"
-}

@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/bastardus_grimoira"
-                 },
-    "parent":  "minecraft:item/generated"
-}

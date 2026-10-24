@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/diabolical_vein"
-                 },
-    "parent":  "minecraft:item/generated"
-}

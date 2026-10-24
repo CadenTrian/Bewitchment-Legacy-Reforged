@@ -1,7 +1,0 @@
-{
-    "replace":  false,
-    "values":  [
-                   "#forge:plates/cold_iron",
-                   "#forge:plates/silver"
-               ]
-}

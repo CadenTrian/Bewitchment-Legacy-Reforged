@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/silver_ingot"
-                 },
-    "parent":  "minecraft:item/generated"
-}

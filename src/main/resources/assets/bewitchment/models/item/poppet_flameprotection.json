@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/poppet_flameprotection"
-                 },
-    "parent":  "minecraft:item/generated"
-}

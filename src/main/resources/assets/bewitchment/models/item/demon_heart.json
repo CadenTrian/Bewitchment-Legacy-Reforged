@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/demon_heart"
-                 },
-    "parent":  "minecraft:item/generated"
-}

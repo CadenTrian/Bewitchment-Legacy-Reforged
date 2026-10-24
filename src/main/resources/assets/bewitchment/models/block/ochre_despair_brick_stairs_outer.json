@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/outer_stairs",
-  "textures": {
-    "bottom": "bewitchment:block/ochre_despair_bricks",
-    "top": "bewitchment:block/ochre_despair_bricks",
-    "side": "bewitchment:block/ochre_despair_bricks"
-  }
-}

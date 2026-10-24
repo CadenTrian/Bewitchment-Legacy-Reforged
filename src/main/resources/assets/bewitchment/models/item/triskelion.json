@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/triskelion_amulet"
-                 },
-    "parent":  "minecraft:item/generated"
-}

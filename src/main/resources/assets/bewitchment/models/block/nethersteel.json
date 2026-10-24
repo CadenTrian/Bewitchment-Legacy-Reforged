@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "all":  "bewitchment:block/nethersteel"
-                 },
-    "parent":  "minecraft:block/cube_all"
-}

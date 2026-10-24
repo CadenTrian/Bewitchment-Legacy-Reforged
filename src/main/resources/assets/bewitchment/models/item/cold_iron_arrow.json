@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/cold_iron_arrow"
-                 },
-    "parent":  "minecraft:item/generated"
-}

@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab",
-  "textures": {
-    "bottom": "bewitchment:block/scorned_bricks",
-    "top": "bewitchment:block/scorned_bricks",
-    "side": "bewitchment:block/scorned_bricks"
-  }
-}

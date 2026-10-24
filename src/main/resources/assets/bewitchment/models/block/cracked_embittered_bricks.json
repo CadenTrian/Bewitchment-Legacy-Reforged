@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "all":  "bewitchment:block/cracked_embittered_bricks"
-                 },
-    "parent":  "minecraft:block/cube_all"
-}

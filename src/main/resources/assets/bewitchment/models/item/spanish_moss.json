@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:block/spanish_moss"
-                 },
-    "parent":  "minecraft:item/generated"
-}

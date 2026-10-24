@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "all":  "bewitchment:block/scorned_bricks_hellish"
-                 },
-    "parent":  "minecraft:block/cube_all"
-}

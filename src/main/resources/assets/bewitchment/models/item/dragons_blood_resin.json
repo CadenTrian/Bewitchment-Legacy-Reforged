@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/dragons_blood_resin"
-                 },
-    "parent":  "minecraft:item/generated"
-}

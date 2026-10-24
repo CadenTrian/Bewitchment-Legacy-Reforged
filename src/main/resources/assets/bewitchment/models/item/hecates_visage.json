@@ -1,6 +1,0 @@
-{
-    "textures":  {
-                     "layer0":  "bewitchment:item/hecates_visage"
-                 },
-    "parent":  "minecraft:item/generated"
-}

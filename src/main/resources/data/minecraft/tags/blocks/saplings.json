@@ -1,9 +1,0 @@
-{
-    "replace":  false,
-    "values":  [
-                   "bewitchment:elder_sapling",
-                   "bewitchment:juniper_sapling",
-                   "bewitchment:cypress_sapling",
-                   "bewitchment:dragons_blood_sapling"
-               ]
-}
