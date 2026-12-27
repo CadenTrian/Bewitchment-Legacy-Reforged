@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:witches_stitching"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "bewitchment:witches_robes"
+    ]
+  }
+}

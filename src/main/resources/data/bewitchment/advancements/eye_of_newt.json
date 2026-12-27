@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "bewitchment:witches_cauldron"
+    },
+    "title": {
+      "translate": "advancements.bewitchment.cauldron.title"
+    },
+    "description": {
+      "translate": "advancements.bewitchment.cauldron.description"
+    }
+  },
+  "parent": "bewitchment:crafted_altar",
+  "criteria": {
+    "cauldron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:witches_cauldron"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

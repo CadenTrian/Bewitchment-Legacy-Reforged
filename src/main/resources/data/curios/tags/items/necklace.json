@@ -1,0 +1,8 @@
+{
+    "replace":  false,
+    "values":  [
+                   "bewitchment:nazar",
+                   "bewitchment:triskelion",
+                   "bewitchment:vampiric_amulet"
+               ]
+}

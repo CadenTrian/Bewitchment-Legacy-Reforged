@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:redstone_wire",
+    "bewitchment:salt_barrier",
+    "bewitchment:glyph"
+  ]
+}

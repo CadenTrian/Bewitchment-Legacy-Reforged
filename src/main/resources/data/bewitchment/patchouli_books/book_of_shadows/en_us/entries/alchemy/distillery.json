@@ -1,0 +1,49 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:distillery",
+        "type": "patchouli:spotlight",
+        "text": "Place the Distillery near a charged altar. Put Blaze Powder in the fuel slot. Use one input slot per ingredient, including repeats. There are six inputs and six outputs."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "One Blaze Powder fuels 60 loaded seconds, even while idle. A steady ten-second batch uses 20 altar power per second, 200 in total. If fuel or power runs out, progress slips back. A blocked output resets it. Saves retain progress if the recipe stays the same."
+      },
+      {
+        "text": "For Bottled Frostfire, distill a Glass Bottle, Perpetual Ice, Cleansing Balm and Fiery Unguent. Recover two Empty Jars. For Bottled Hellfire, use a Glass Bottle, two Tallow, Fiery Unguent and Dragon's Blood Resin. Recover one Empty Jar.",
+        "type": "patchouli:text"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Cleansing Balm, distill Acacia Resin, White Sage, Salt and Garlic. Burn Acacia Saplings in the Witches' Oven with Empty Jars for resin. Mine Salt and grow $(l:nature/herbs)White Sage from dead bushes and Garlic from grass or alliums$(). Each batch also yields Wood Ash."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Fiery Unguent, distill Blaze Powder, Cloudy Oil and Tallow together. The Oven can collect Cloudy Oil from Wheat with Empty Jars available, and Tallow from raw Beef without a jar. These are chance byproducts, so bring spare ingredients. Keep additional Blaze Powder in the Distillery fuel slot."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Perpetual Ice, first brew Mandrake Root, then a Snow Block and Gunpowder in a hot, water-filled Cauldron near a charged altar. Bottle the splash Iceworld brew and use it on terrain to convert stone or leaves into Perpetual Ice. This route needs no Cold Iron, so Frostfire can be made before your first Cold Iron ingot."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Distill a Heart with three Glass Bottles for three Bottles of Blood. Distill a Demon Heart, Fiery Unguent and two Empty Jars for three Demonic Elixirs. Use the elixir in the $(l:alchemy/cauldron)Witches' Cauldron$() for Stew of the Grotesque."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Start with Cloudy Oil for each batch. Add Birch Soul, a Feather and an Owlet's Wing for Heaven Extract and an Empty Jar. Add raw Cod, Coquina and a Water Bottle for Swirl of Depths and a Glass Bottle."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Stone Ichor, combine Cloudy Oil, Stone, an Iron Nugget and Gravel. For Oil of Vitriol, combine Cloudy Oil, an Iron Nugget, Gunpowder and Dragon's Blood Resin. For Otherworldly Tears, use Cloudy Oil, Dimensional Sand, an Ender Pearl and Glowstone Dust."
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:distillery"
+      }
+    ],
+    "icon":  "bewitchment:distillery",
+    "category":  "bewitchment:alchemy",
+    "name":  "Distilling",
+    "sortnum":  7
+}

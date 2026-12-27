@@ -1,0 +1,8 @@
+{
+    "replace":  false,
+    "values":  [
+                   "bewitchment:greenwitch_fleece",
+                   "bewitchment:alchemists_fleece",
+                   "bewitchment:besmirched_fleece"
+               ]
+}

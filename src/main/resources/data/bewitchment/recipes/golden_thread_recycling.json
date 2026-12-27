@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {"item": "bewitchment:golden_thread"},
+  "result": "minecraft:gold_nugget",
+  "cookingtime": 200,
+  "experience": 0.15
+}

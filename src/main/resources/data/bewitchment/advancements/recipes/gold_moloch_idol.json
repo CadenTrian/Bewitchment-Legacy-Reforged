@@ -1,0 +1,22 @@
+{
+  "criteria": {
+    "has_ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:liquid_witchcraft"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "bewitchment:gold_moloch_idol"
+    ]
+  }
+}

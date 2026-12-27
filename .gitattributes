@@ -1,0 +1,9 @@
+* text=auto eol=lf
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+*.jar binary
+# Keep the bundled assets and data byte-for-byte identical across platforms.
+src/main/resources/** -text
+*.png binary
+*.ogg binary
+*.nbt binary

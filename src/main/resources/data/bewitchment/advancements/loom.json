@@ -1,0 +1,28 @@
+{
+  "display": {
+    "icon": {
+      "item": "bewitchment:spinning_wheel"
+    },
+    "title": {
+      "translate": "advancements.bewitchment.loom.title"
+    },
+    "description": {
+      "translate": "advancements.bewitchment.loom.description"
+    }
+  },
+  "parent": "bewitchment:distillery",
+  "criteria": {
+    "loom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:spinning_wheel"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:silver_ingot",
+        "type": "patchouli:spotlight",
+        "text": "Look for Silver, Amethyst, Garnet, Opal and Salt in the Overworld. Mine Salt with a wooden pickaxe or better, Silver with stone and gems with iron. Fortune and Silk Touch work on gem ores."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Smelt Silver Ore into ingots. Three Silver Ingots in a row make three Silver Plates. Nine matching ingots or gems make a storage block. Craft the block back into its contents when you need them."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Drop Raw Iron into $(l:alchemy/fires)Frostfire$() to make a Cold Iron Ingot. You can also use Silk Touch to collect Iron Ore or Deepslate Iron Ore and drop the block into the flame. Iron Ingots won't work. $(l:alchemy/iceworld)Iceworld$() brews supply the Perpetual Ice needed for Frostfire."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Other mods or data packs can supply iron materials with matching Forge tags. Frostfire turns iron dust or grit into one Cold Iron Ingot, an iron cluster into 18 Cold Iron Nuggets and tiny iron dust into one nugget."
+      }
+    ],
+    "icon":  "bewitchment:silver_ingot",
+    "category":  "bewitchment:beginnings",
+    "name":  "Gems, Silver and Salt",
+    "sortnum":  2
+}

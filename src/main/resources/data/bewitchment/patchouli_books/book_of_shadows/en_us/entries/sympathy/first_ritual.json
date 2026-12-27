@@ -1,0 +1,42 @@
+{
+    "pages":  [
+                  {
+                      "type": "patchouli:crafting",
+                      "recipe": "bewitchment:ritual_chalk",
+                      "text": "Collect Birch Soul from Birch Saplings in the $(l:alchemy/oven)Witches' Oven$() with Empty Jars ready. Bring spare saplings for failed rolls."
+                  },
+                  {
+                      "type": "patchouli:text",
+                      "text": "In a hot, water-filled $(l:alchemy/cauldron)Witches' Cauldron$(), add Ritual Chalk, Liquid Witchcraft and a Gold Nugget. Recover Focal Chalk and an Empty Jar. Keep another Ritual Chalk for the ring. Make Liquid Witchcraft from Mandrake Root with Empty Jars in the Oven."
+                  },
+                  {
+                      "item":  "bewitchment:focal_chalk",
+                      "type":  "patchouli:spotlight",
+                      "text":  "Draw one Focal Chalk glyph at the center of a flat 7 by 7 area. Sixteen Ritual Chalk glyphs form the surrounding small circle. All glyphs must lie at the same height. Keep a formed, powered Witches\u0027 Altar within 24 blocks of the focal glyph."
+                  },
+                  {
+                      "text":  "Count offsets from the center. At north/south distance 3, mark the middle three blocks (east/west offsets -1, 0, +1). At north/south distance 2, mark east/west offsets -2 and +2. On each of the middle three rows, mark east/west offsets -3 and +3. This makes sixteen white marks.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Right-click the center with an item to offer one. Give repeats separately. Up to ten offerings fit. While idle, sneak and right-click to retrieve the last one. An empty main hand starts a matching rite. Grimoire Magia needs the small ring. Purifying Earth also needs a medium ring.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Offer two Leather, three Paper, one Liquid Witchcraft and one Opal. Pay 150 power to start and 20 each second for five seconds, 250 in all. The nearest formed altar pays first. If it cannot pay, one carried Grimoire must cover that whole payment.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Sneak and right-click the center to cancel your ritual. Failed payments, losing the caster or losing a required ring glyph stop it too. Spent power stays spent. Retrieve unused offerings from the center. Hungry Flames and continuous rituals use theirs at startup.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Success uses the offerings, including the jar, and drops one empty $(l:beginnings/grimoire)Grimoire Magia$(). Charge it near an altar. If the center unloads, the cast pauses. Keep the entire circle loaded. An unloaded ring glyph counts as missing while the center is ticking.",
+                      "type":  "patchouli:text"
+                  }
+              ],
+    "icon":  "bewitchment:focal_chalk",
+    "category":  "bewitchment:sympathy",
+    "name":  "First Rituals",
+    "sortnum":  31
+}

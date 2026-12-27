@@ -1,0 +1,33 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:witches_oven",
+        "type": "patchouli:spotlight",
+        "text": "Feed the Witches' Oven a suitable ingredient and furnace fuel. Put Empty Jars in its jar slot to collect bottled byproducts. An oven can make its primary output even when a byproduct roll fails."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Craft three Clay Balls into three Unfired Jars and smelt them into Empty Jars. Each oven batch takes ten working seconds. It accepts ordinary smelting recipes too. Leave room in both output slots. Only a successful bottled byproduct uses a jar."
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:witches_oven"
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:unfired_jar"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Oven byproducts that need no jar include Tallow from raw Beef, Chicken, Mutton, Porkchop or Rabbit (35%). Bones have a 65% chance to yield one Ectoplasm and Rotten Flesh has the same chance to yield three."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Dimensional Sand, bake an Eye of Ender for an 80% chance of two, a Chorus Fruit for a 75% chance of two, or a Shulker Shell for four guaranteed. Leave room for the main output too. See $(l:alchemy/fumes)Fumes$() for bottled byproducts."
+      }
+    ],
+    "icon":  "bewitchment:witches_oven",
+    "category":  "bewitchment:alchemy",
+    "name":  "The Witches\u0027 Oven",
+    "sortnum":  5
+}

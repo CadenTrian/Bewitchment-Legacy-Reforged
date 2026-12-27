@@ -1,0 +1,46 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:witches_cauldron",
+        "type": "patchouli:spotlight",
+        "text": "Fill a Witches' Cauldron with a water bucket. Put fire, lava, magma or a lit campfire underneath, and allow five seconds to heat. Keep a formed, charged altar nearby. Empty-hand right-click reports its state."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Drop ingredients into hot water. For each addition the altar pays 16 power per ingredient already in the water. The first still needs an altar. Each second the mixture costs another 16 per ingredient until finished. Losing power spoils it."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "A crafting recipe finishes as soon as it matches and uses up the water. Add an ingredient shared with a smaller recipe last. Unfinished crafting spoils after 20 seconds. Clear a mixture with Wood Ash. For $(l:alchemy/cauldron_brewing)potion brewing$(), add Mandrake Root first."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Start with $(l:alchemy/distillery)Demonic Elixir$(). Add a Heart, raw Mutton, a Slimeball, a Lizard Leg, a Toe of Frog, an Adder's Fork, Belladonna and Hellebore. A leg or toe added first makes a different recipe. Recover an Empty Jar. Take the stew to make $(l:sympathy/demon_pledges)pledges$().",
+        "title": "Stew of the Grotesque"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Two Rotten Flesh make Tallow. One log makes four Catechu Brown. Two Oak Apple Galls and one Iron Nugget make three Iron Gall Ink. One Blue Ink Cap makes four Ink Cap Dye. One Lizard Leg makes three Green Dye."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "One Hoof makes four Slimeballs. One Toe of Frog makes one. For a Bottle of Blood, combine a Glass Bottle with four Adder's Forks or two Tongues of Dog. The second recipe also yields a Slimeball."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Elderberry Jelly, combine three Elderberries, Sugar and a Glass Bottle. Swap the berries for three Juniper Berries to make Juniper Tea. For Beetroot Soup, use a Bowl, Salt and three Beetroot. Swap the Beetroot for a Red and a Brown Mushroom for Mushroom Stew."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Combine a Potato and a Fermented Spider Eye for a Poisonous Potato. Four Potatoes with Snake Venom yield four Poisonous Potatoes and a Glass Bottle. See $(l:nature/spreading_plants)Cultivating Magical Plants$() for other recipes."
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:witches_cauldron"
+      }
+    ],
+    "icon":  "bewitchment:witches_cauldron",
+    "category":  "bewitchment:alchemy",
+    "name":  "Cauldron Crafting",
+    "sortnum":  8
+}

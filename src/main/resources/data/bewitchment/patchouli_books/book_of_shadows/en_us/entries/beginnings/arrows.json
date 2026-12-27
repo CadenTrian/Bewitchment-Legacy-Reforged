@@ -1,0 +1,25 @@
+{
+    "pages":  [
+                  {
+                      "item":  "bewitchment:cold_iron_arrow",
+                      "type":  "patchouli:spotlight",
+                      "text":  "Silver and Cold Iron Arrows work with bows, crossbows and dispensers. The picked-up arrow retains its material. Infinity does not grant unlimited metal arrows."
+                  },
+                  {
+                      "text":  "A matching nugget, a stick and a Raven\u0027s Feather make four arrows. Gather shed feathers, use a Boline on a raven or collect its drops. Try Silver against werewolves and Cold Iron against blazes. A hit on a creature weak to the metal gains 1.5 damage before armor, or 2.25 for vulnerable players.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "type":  "patchouli:crafting",
+                      "recipe":  "bewitchment:silver_arrow"
+                  },
+                  {
+                      "type":  "patchouli:crafting",
+                      "recipe":  "bewitchment:cold_iron_arrow"
+                  }
+              ],
+    "icon":  "bewitchment:cold_iron_arrow",
+    "category":  "bewitchment:beginnings",
+    "name":  "Metal Arrows",
+    "sortnum":  13
+}

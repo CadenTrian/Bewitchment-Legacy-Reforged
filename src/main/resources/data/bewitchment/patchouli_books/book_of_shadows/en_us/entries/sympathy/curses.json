@@ -1,0 +1,33 @@
+{
+    "pages":  [
+                  {
+                      "item":  "bewitchment:taglock",
+                      "type":  "patchouli:spotlight",
+                      "text":  "There are five lesser and six greater harmful curses. Return to Sender is a greater ward. Five lesser contracts grant benefits. Timers pause offline. Mahapadma acts once. The rest survive respawn."
+                  },
+                  {
+                      "text":  "Darkness and Misfortune each have a 0.05 percent chance per server player tick to act. Darkness gives its player one hundred ticks of Blindness and nearby living mobs two hundred ticks. The mob search extends four blocks in each direction from the player, without a line-of-sight requirement. It does not spread the curse itself.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Misfortune chooses a harmful, non-instant potion effect from the current registry. Poison, Wither, Mortal Coil and Wednesday are excluded. The selected effect lasts two hundred to five hundred eighty ticks at level one. An empty eligible pool produces no potion rather than an error. Modded harmful effects may qualify.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Duration is measured in Minecraft days of twenty-four thousand ticks. It decreases by twenty on each twenty-player-tick boundary while online. Sleeping and changing world time do not skip it. Reapplying an already active curse keeps its remaining duration. Spectators receive no curse procs, but their online timer continues.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Operators can use /curse \u003cplayer\u003e get, /curse \u003cplayer\u003e clear, /curse \u003cplayer\u003e add bewitchment:darkness \u003cdays\u003e, or /curse \u003cplayer\u003e remove bewitchment:darkness. Use any restored curse identity, including bewitchment:misfortune or bewitchment:solar_hatred. Add accepts one to 89478 days; unknown curses and invalid durations are rejected. Permission level two is required.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Try the $(l:sympathy/brazier)Brazier$() for ten curse recipes, including $(l:sympathy/return_to_sender)Return to Sender$(). Mahapadma comes from a contract. A pledged Baphomet sells positive contracts for six levels. Milk can clear potion effects. Use $(l:sympathy/purity_sigil)Purity$() or $(l:sympathy/curse_cleansing)Curse Cleansing$() to lift curses.",
+                      "type":  "patchouli:text"
+                  }
+              ],
+    "icon":  "bewitchment:taglock",
+    "category":  "bewitchment:sympathy",
+    "name":  "Curses",
+    "sortnum":  94
+}

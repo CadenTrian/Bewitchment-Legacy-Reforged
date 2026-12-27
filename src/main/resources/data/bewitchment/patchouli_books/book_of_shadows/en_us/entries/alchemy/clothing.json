@@ -1,0 +1,43 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:witches_hat",
+        "type": "patchouli:spotlight",
+        "text": "Craft base Witch garments, then use the Spinning Wheel to upgrade them into Alchemist, Besmirched or Green Witch clothing. Sets use a hat or hood, robes and pants; no matching boots are required."
+      },
+      {
+        "text": "A full Alchemist set clears Poison and Wither periodically and reduces indirect magic damage. A full Green Witch set can improve mature-crop loot and grants regeneration while standing on grass in a forest by day.",
+        "type": "patchouli:text"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "At the $(l:alchemy/spinning)Spinning Wheel$(), start with the matching Witches' garment. Use a Cowl for any hood. For Alchemist clothing, add Witches' Stitching, Light Gray Wool and the correct $(l:alchemy/distillery)distilled ingredient$(). Each upgrade returns an Empty Jar."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Use Heaven Extract for the Alchemist Hat, Fiery Unguent for the Hood, Swirl of Depths for the Robes and Stone Ichor for the Pants. Owls supply the Owlet's Wing for Heaven Extract."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Hedgewitches clothing, spin the base garment, Pure Filament, Blue Wool and a Sapling. For the Hood, spin a Cowl with Pure Filament and two Blue Wool."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For Besmirched clothing, spin the base garment, Diabolical Vein, Golden Thread and Sanguine Cloth. For the Hood, use a Cowl, Diabolical Vein and two Sanguine Cloth. The full set discourages Feuerwurms. See $(l:sympathy/demon_pledges)Greater Demon Pledges$() for further protection."
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:witches_hat",
+        "recipe2": "bewitchment:witches_cowl"
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:witches_robes",
+        "recipe2": "bewitchment:witches_pants"
+      }
+    ],
+    "icon":  "bewitchment:witches_hat",
+    "category":  "bewitchment:alchemy",
+    "name":  "Witches\u0027 Clothing",
+    "sortnum":  12
+}

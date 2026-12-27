@@ -1,0 +1,25 @@
+{
+    "pages":  [
+                  {
+                      "item":  "bewitchment:bottled_frostfire",
+                      "type":  "patchouli:spotlight",
+                      "text":  "Use Bottled Frostfire on solid ground to place the flame and recover a Glass Bottle. Drop Raw Iron into the flame to make a Cold Iron Ingot. Iron Ingots won't work."
+                  },
+                  {
+                      "text":  "Bottled Hellfire leaves a flame that burns and damages creatures without spreading. Frostfire deals two points of magic damage to creatures weak to Cold Iron, including demons and spirits. Make both bottled fires in the $(l:alchemy/distillery)Distillery$().",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Stand upright and use a Glass Bottle on either flame to collect it. You must be able to build and interact there. The filled bottle replaces your last empty bottle, goes into your inventory or drops if full. In Creative, you keep the empty bottle.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Frostfire accepts Raw Iron tagged as forge:raw_materials/iron. You can also mine Iron Ore or Deepslate Iron Ore with Silk Touch and drop the block into the flame. It converts one item from each stack per second. See $(l:beginnings/ores)Gems, Silver and Salt$() for other compatible materials.",
+                      "type":  "patchouli:text"
+                  }
+              ],
+    "icon":  "bewitchment:bottled_frostfire",
+    "category":  "bewitchment:alchemy",
+    "name":  "Frostfire and Hellfire",
+    "sortnum":  10
+}

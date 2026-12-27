@@ -1,0 +1,22 @@
+{
+    "parent":  "minecraft:recipes/root",
+    "criteria":  {
+                     "has_elder":  {
+                                       "trigger":  "minecraft:inventory_changed",
+                                       "conditions":  {
+                                                          "items":  [
+                                                                        {
+                                                                            "items":  [
+                                                                                          "bewitchment:dragons_blood_wood"
+                                                                                      ]
+                                                                        }
+                                                                    ]
+                                                      }
+                                   }
+                 },
+    "rewards":  {
+                    "recipes":  [
+                                    "bewitchment:dragons_blood_planks"
+                                ]
+                }
+}

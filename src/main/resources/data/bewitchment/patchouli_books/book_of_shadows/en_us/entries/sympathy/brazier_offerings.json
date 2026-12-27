@@ -1,0 +1,62 @@
+{
+    "pages":  [
+      {
+        "text": "Each recipe below also needs exactly one Taglock bound to the intended online player. Insert each listed item separately, including repeated ingredients. Item order does not matter. Use Flint and Steel after all offerings are inserted.",
+        "type": "patchouli:text"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Fiery Unguent, Hellebore, Bottled Hellfire and Charcoal. Add one bound Taglock. See $(l:alchemy/distillery)Distilling$() for both bottled ingredients.",
+        "title": "Conflagration"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Oil of Vitriol, an Oak Apple Gall, Iron Gall Ink, Belladonna and Aconitum. Add one bound Taglock. Make the ink in a $(l:alchemy/cauldron)Witches' Cauldron$().",
+        "title": "Darkness"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Oil of Vitriol, two Coquina, Stone, an Ink Sac and a Prismarine Shard. Add one bound Taglock. Both Coquina offerings accept the forge:coquina tag.",
+        "title": "Hydrophobia"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "An Iron Nugget, a Gold Nugget, Redstone Dust and Oil of Vitriol. Add one bound Taglock. Compatible Forge nugget and redstone dust tags also work.",
+        "title": "Lightning Rod"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Oil of Vitriol, two Elderberries, Belladonna, Snake Venom and a Raven's Feather. Add one bound Taglock.",
+        "title": "Misfortune"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Oil of Vitriol, Fiery Unguent, Tallow and two Bones. Add one bound Taglock.",
+        "title": "Overheating"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Aconitum, Hellebore, Snake Venom and Belladonna. Add one bound Taglock.",
+        "title": "Palor Pestilence"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "An Eye of Ender, Blaze Powder, Dragon's Blood Resin, Snake Venom, a Ghast Tear, Ectoplasm and Demonic Elixir. Add one bound Taglock.",
+        "title": "Paranoia"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "White Sage, Salt, a Silver Nugget and an Iron Nugget. Add one bound Taglock. Compatible Forge nugget tags also work. See $(l:sympathy/return_to_sender)Return to Sender$() for reflection rules.",
+        "title": "Return to Sender"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Snake Venom, a Gold Nugget, Fiery Unguent, Salt and Rotten Flesh. Add one bound Taglock. Compatible gold nuggets also work.",
+        "title": "Solar Hatred"
+      }
+    ],
+    "icon":  "bewitchment:taglock",
+    "category":  "bewitchment:sympathy",
+    "name":  "Brazier Offerings",
+    "sortnum":  101
+}

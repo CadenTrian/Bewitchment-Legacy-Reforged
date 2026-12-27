@@ -1,0 +1,25 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:liquid_witchcraft",
+        "type": "patchouli:spotlight",
+        "text": "Burn Mandrake Root in a Witches' Oven with an Empty Jar available. It produces Wood Ash and has a 75 percent chance to bottle Liquid Witchcraft. This is a foundation for altars, shelves and magical threads."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "With an Empty Jar in the oven, each sapling has a 75% chance to yield a fume alongside Wood Ash. Oak and Dark Oak give Oak Spirit, Birch gives Birch Soul, Spruce gives Spruce Heart, Acacia gives Acacia Resin and Jungle gives Cloudy Oil."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Juniper gives Essence of Vitality, Elder gives Droplet of Wisdom and Cypress gives Ebb of Death. Try these in $(l:sympathy/incense_offerings)Incense$() and $(l:sympathy/brooms)Broom rituals$(). Ordinary crafting returns an Empty Jar from fumes. Machine recipes return only their listed outputs."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Cloudy Oil can also be collected from Cactus (55%) or from Wheat, Garlic, raw Cod or raw Salmon (35%). Bring an Empty Jar for each successful roll. Use the oil in the $(l:alchemy/distillery)Distillery$() for Fiery Unguent and other mixtures."
+      }
+    ],
+    "icon":  "bewitchment:liquid_witchcraft",
+    "category":  "bewitchment:alchemy",
+    "name":  "Liquid Witchcraft and Fumes",
+    "sortnum":  6
+}

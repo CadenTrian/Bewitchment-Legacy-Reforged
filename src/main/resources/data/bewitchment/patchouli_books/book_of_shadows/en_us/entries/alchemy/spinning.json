@@ -1,0 +1,41 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:spinning_wheel",
+        "type": "patchouli:spotlight",
+        "text": "Place a Spinning Wheel near a charged altar. A batch takes ten working seconds at 20 power per second, 200 in total. There are four input slots and two outputs. No fuel is needed."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Use separate slots for repeated ingredients. Hoppers can insert from the top or sides and extract from below. Progress survives a save if the recipe stays the same. A changed recipe restarts without consuming ingredients."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Spin two String and two Liquid Witchcraft to make two Witches' Stitching and recover two Empty Jars.$(br2)Spin one Gold Nugget, two Wheat and one Liquid Witchcraft to make two Golden Thread and recover one Empty Jar."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Spin Witches' Stitching, Golden Thread, Ectoplasm and Spanish Moss for two Spirit String. For two Pure Filament and an Empty Jar, use Witches' Stitching, Golden Thread, Acacia Resin and White Sage. Three String alone make a Cobweb."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Spin Witches' Stitching, Golden Thread, Fiery Unguent and a Heart for two Diabolical Veins and an Empty Jar. One vein with two Black Wool and a Bottle of Blood makes two Sanguine Cloth and a Glass Bottle. Use the cloth in $(l:sympathy/conjure_baphomet)Conjure Baphomet$()."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Each batch makes three fleece. Spin two Black Wool with Sanguine Cloth and Golden Thread for Besmirched Fleece, or two Blue Wool with Leaves and Leather for Greenwitch Fleece."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "For three Alchemists Fleece and an Empty Jar, spin two Light Gray Wool, Witches' Stitching and a fume. Use Fiery Unguent, Swirl of Depths, Heaven Extract or Stone Ichor. See $(l:alchemy/clothing)Clothing$() to make the matching garments."
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:spinning_wheel"
+      }
+    ],
+    "icon":  "bewitchment:spinning_wheel",
+    "category":  "bewitchment:alchemy",
+    "name":  "Threads and the Spinning Wheel",
+    "sortnum":  11
+}

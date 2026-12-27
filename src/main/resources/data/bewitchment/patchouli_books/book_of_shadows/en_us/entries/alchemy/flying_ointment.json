@@ -1,0 +1,27 @@
+{
+    "name":  "Flying Ointment",
+    "icon":  "bewitchment:flying_ointment",
+    "category":  "bewitchment:alchemy",
+    "sortnum":  139,
+    "pages":  [
+      {
+        "type": "patchouli:text",
+        "title": "Flying Ointment",
+        "text": "Craft Flying Ointment from a Glass Bottle, Mandrake Root, Belladonna, Aconitum, a Poppy and wax in any arrangement. Tallow supplies wax. Matching Forge crop and wax tags work too. Use the ointment in rituals or on an altar."
+      },
+      {
+        "type": "patchouli:crafting",
+        "recipe": "bewitchment:flying_ointment"
+      },
+      {
+        "type": "patchouli:text",
+        "title": "Altar Cup Upgrade",
+        "text": "Sneak-use Flying Ointment on the top of a formed altar section to place one as a cup upgrade. It adds 1 to the gain and multiplies capacity by 1.17. Only one cup-category upgrade counts: bottles, pots and goblets compete with it in altar traversal order. Multiple ointments do not stack their upgrades."
+      },
+      {
+        "type": "patchouli:text",
+        "title": "Ritual Ingredient",
+        "text": "Flying Ointment is used by the restored $(l:sympathy/brooms)flying Broom rituals$(), $(l:sympathy/conjure_leonard)Conjure Leonard$() and $(l:sympathy/conjure_baphomet)Conjure Baphomet$(). The greater-demon rites can start by hand at night; a nearby sheep death is an alternative trigger. See each ritual for its circles, offerings and power costs."
+      }
+    ]
+}

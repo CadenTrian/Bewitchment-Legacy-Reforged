@@ -1,0 +1,8 @@
+{
+    "replace":  false,
+    "values":  [
+                   "bewitchment:elder_leaves",
+                   "bewitchment:cypress_leaves",
+                   "bewitchment:juniper_leaves"
+               ]
+}

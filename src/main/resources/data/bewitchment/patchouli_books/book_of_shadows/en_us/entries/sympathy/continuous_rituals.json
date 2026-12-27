@@ -1,0 +1,21 @@
+{
+    "pages":  [
+                  {
+                      "item":  "bewitchment:focal_chalk",
+                      "type":  "patchouli:spotlight",
+                      "text":  "Sands of Time and Perception keep working while power, circles and the living caster remain available. They consume offerings immediately after a successful startup payment. Failed activation keeps the offerings in the focal glyph. There is no completion item or automatic time limit."
+                  },
+                  {
+                      "text":  "Sneak and right-click your center to stop. Losing a required glyph, missing a payment, dying, disconnecting or leaving the dimension stops the ritual on its next loaded tick. Starting again takes fresh offerings and power.",
+                      "type":  "patchouli:text"
+                  },
+                  {
+                      "text":  "Pay every twenty loaded ticks. The altar gets first chance, then one Grimoire. Hecate discounts startup only. Unloading the center pauses progress, including partial seconds. If the center keeps ticking, a required glyph in an unloaded chunk counts as missing.",
+                      "type":  "patchouli:text"
+                  }
+              ],
+    "icon":  "bewitchment:focal_chalk",
+    "category":  "bewitchment:sympathy",
+    "name":  "Continuous Rituals",
+    "sortnum":  40
+}

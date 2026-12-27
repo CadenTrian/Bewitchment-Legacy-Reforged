@@ -1,0 +1,24 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_coquina": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:coquina",
+              "bewitchment:coquina_bricks"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "bewitchment:chiseled_coquina",
+      "bewitchment:stonecutting/chiseled_coquina"
+    ]
+  }
+}

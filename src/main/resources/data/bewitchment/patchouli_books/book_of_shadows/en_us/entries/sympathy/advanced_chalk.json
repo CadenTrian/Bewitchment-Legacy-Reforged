@@ -1,0 +1,17 @@
+{
+    "pages":  [
+                  {
+                      "item":  "bewitchment:fiery_chalk",
+                      "type":  "patchouli:spotlight",
+                      "text":  "In a heated, filled Witches\u0027 Cauldron, combine Ritual Chalk, Blaze Powder and Netherrack for Fiery Chalk. It draws red nether glyphs with flame particles. Like other chalk, it has 128 uses."
+                  },
+                  {
+                      "text":  "Make Phasing Chalk in the cauldron with Ritual Chalk, Dimensional Sand and Glowstone Dust. It draws purple Ender glyphs with portal particles. Get the sand from the $(l:alchemy/oven)Oven$() or an Athame kill of an Enderman or Endermite. See $(l:sympathy/drawing_circles)Drawing Circles$() to recolor a ring.",
+                      "type":  "patchouli:text"
+                  }
+              ],
+    "icon":  "bewitchment:fiery_chalk",
+    "category":  "bewitchment:sympathy",
+    "name":  "Advanced Chalk",
+    "sortnum":  32
+}

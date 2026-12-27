@@ -1,0 +1,9 @@
+{
+    "replace":  false,
+    "values":  [
+                   "bewitchment:silver_ore",
+                   "bewitchment:candelabra_iron",
+                   "bewitchment:candelabra_gold",
+                   "bewitchment:candelabra_silver"
+               ]
+}

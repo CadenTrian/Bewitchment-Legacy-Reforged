@@ -1,0 +1,76 @@
+{
+  "display": {
+    "icon": {
+      "item": "bewitchment:besmirched_robes"
+    },
+    "title": {
+      "translate": "advancements.bewitchment.wore_besmirched_set.title"
+    },
+    "description": {
+      "translate": "advancements.bewitchment.wore_besmirched_set.description"
+    }
+  },
+  "parent": "bewitchment:loom",
+  "criteria": {
+    "hat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:besmirched_robes"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:besmirched_hat"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:besmirched_pants"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:hellish_bauble"
+            ]
+          }
+        ]
+      }
+    },
+    "hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:besmirched_robes"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:besmirched_hood"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:besmirched_pants"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:hellish_bauble"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hat",
+      "hood"
+    ]
+  ]
+}

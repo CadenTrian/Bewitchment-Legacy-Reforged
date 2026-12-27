@@ -1,0 +1,21 @@
+{
+    "pages":  [
+      {
+        "item": "bewitchment:hellebore",
+        "type": "patchouli:spotlight",
+        "text": "Break grass for a chance to find Mandrake, Hellebore, Belladonna, Aconitum, Wormwood or Garlic Seeds. Plant them on farmland and save some of your harvest for replanting."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Break dead bushes to find White Sage Seeds and alliums to find Garlic Seeds. Each plant has a 15% chance to yield seeds in place of its usual drops. Avoid shears and tools with Silk Touch."
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Process Mandrake Root in a Witches' Oven with Empty Jars for Liquid Witchcraft. Hellebore goes into this book and Voodoo Poppets. White Sage and Garlic help make Voodoo Protection and $(l:alchemy/distillery)Cleansing Balm$()."
+      }
+    ],
+    "icon":  "bewitchment:hellebore",
+    "category":  "bewitchment:nature",
+    "name":  "Herbs",
+    "sortnum":  1
+}

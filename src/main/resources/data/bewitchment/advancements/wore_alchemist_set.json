@@ -1,0 +1,66 @@
+{
+  "display": {
+    "icon": {
+      "item": "bewitchment:alchemist_robes"
+    },
+    "title": {
+      "translate": "advancements.bewitchment.wore_alchemist_set.title"
+    },
+    "description": {
+      "translate": "advancements.bewitchment.wore_alchemist_set.description"
+    }
+  },
+  "parent": "bewitchment:loom",
+  "criteria": {
+    "hat": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:alchemist_robes"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:alchemist_hat"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:alchemist_pants"
+            ]
+          }
+        ]
+      }
+    },
+    "hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "bewitchment:alchemist_robes"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:alchemist_hood"
+            ]
+          },
+          {
+            "items": [
+              "bewitchment:alchemist_pants"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hat",
+      "hood"
+    ]
+  ]
+}

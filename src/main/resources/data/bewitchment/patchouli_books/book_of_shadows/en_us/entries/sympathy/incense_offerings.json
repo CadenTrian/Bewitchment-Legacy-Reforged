@@ -1,0 +1,47 @@
+{
+    "pages":  [
+      {
+        "text": "Insert each item separately, including repeated resin. Deftness accepts Forge feathers, including Raven's Feathers. Use the exact flowers listed. No Taglock is needed. See $(l:sympathy/incense)Incense$() for the effects.",
+        "type": "patchouli:text"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Dragon's Blood Resin, an Oak Apple Gall, Essence of Vitality, Catechu Brown and an Iron Nugget. Bake Juniper Saplings with Empty Jars for the essence. Add a log to a $(l:alchemy/cauldron)hot cauldron$() for the dye.",
+        "title": "Vitality"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Dragon's Blood Resin, Sugar, a Feather, Ectoplasm and Essence of Vitality.",
+        "title": "Deftness"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Dragon's Blood Resin, Sugar, a Potato, a Dandelion and Juniper Berries.",
+        "title": "Invigorating"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Dragon's Blood Resin, Glowstone Dust, a Poppy and a Carrot.",
+        "title": "Cat's Eye"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Dragon's Blood Resin, Elderberries, Salt, a Potato and a Dandelion.",
+        "title": "Fullness"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Two Dragon's Blood Resin, Glowstone Dust, Juniper Berries, Charcoal and Salt.",
+        "title": "Intensity"
+      },
+      {
+        "type": "patchouli:text",
+        "text": "Two Dragon's Blood Resin, Redstone Dust, Elderberries, Charcoal and Salt.",
+        "title": "Concentration"
+      }
+    ],
+    "icon":  "bewitchment:dragons_blood_resin",
+    "category":  "bewitchment:sympathy",
+    "name":  "Incense Offerings",
+    "sortnum":  103
+}
