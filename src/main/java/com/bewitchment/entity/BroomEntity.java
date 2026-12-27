@@ -22,7 +22,7 @@ public final class BroomEntity extends Entity {
     private static final DataParameter<ItemStack> ITEM=EntityDataManager.defineId(BroomEntity.class,DataSerializers.ITEM_STACK);
     private static final java.lang.reflect.Field JUMP=ObfuscationReflectionHelper.findField(LivingEntity.class,"field_70703_bu");
     public final BroomRules.Kind kind;
-    private int paidTicks,lerpSteps; private java.util.UUID riderId;
+    private int paidTicks,positionSteps,rotationSteps; private java.util.UUID riderId;
     private double targetX,targetY,targetZ; private float targetYaw,targetPitch;
     public BroomEntity(EntityType<? extends BroomEntity> type,World world,BroomRules.Kind kind){super(type,world);this.kind=kind;setNoGravity(true);}
     @Override protected void defineSynchedData(){entityData.define(ITEM,ItemStack.EMPTY);}
@@ -42,12 +42,34 @@ public final class BroomEntity extends Entity {
     @Override public boolean isPickable(){return !removed;}
     @Override public boolean isPushable(){return !removed;}
     @Override public boolean canRiderInteract(){return true;}
-    @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int steps,boolean teleport){targetX=x;targetY=y;targetZ=z;targetYaw=yaw;targetPitch=pitch;lerpSteps=Math.max(1,steps);}
+    @Override public void lerpTo(double x,double y,double z,float yaw,float pitch,int steps,boolean teleport){
+        // Partial movement packets supply the current interpolated values for omitted fields.
+        if (teleport || x != getX() || y != getY() || z != getZ()) {
+            targetX = x;
+            targetY = y;
+            targetZ = z;
+            positionSteps = Math.max(1, steps);
+        }
+        if (teleport || yaw != yRot || pitch != xRot) {
+            targetYaw = yaw;
+            targetPitch = pitch;
+            rotationSteps = Math.max(1, steps);
+        }
+    }
     @Override public void tick(){
         super.tick();
         if(level.isClientSide){
-            if(lerpSteps>0){setPos(getX()+(targetX-getX())/lerpSteps,getY()+(targetY-getY())/lerpSteps,getZ()+(targetZ-getZ())/lerpSteps);
-                yRot+=MathHelper.wrapDegrees(targetYaw-yRot)/lerpSteps;xRot+=(targetPitch-xRot)/lerpSteps;lerpSteps--;}
+            if (positionSteps > 0) {
+                setPos(getX() + (targetX - getX()) / positionSteps,
+                        getY() + (targetY - getY()) / positionSteps,
+                        getZ() + (targetZ - getZ()) / positionSteps);
+                positionSteps--;
+            }
+            if (rotationSteps > 0) {
+                yRot += MathHelper.wrapDegrees(targetYaw - yRot) / rotationSteps;
+                xRot += (targetPitch - xRot) / rotationSteps;
+                rotationSteps--;
+            }
             return;
         }
         Entity passenger=getControllingPassenger(); PlayerEntity player=passenger instanceof PlayerEntity?(PlayerEntity)passenger:null;

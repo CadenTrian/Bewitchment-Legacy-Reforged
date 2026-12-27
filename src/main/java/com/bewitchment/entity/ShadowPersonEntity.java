@@ -15,14 +15,12 @@ import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.*;
 import net.minecraft.world.server.ServerWorld;
-import java.util.UUID;
 
 /** Legacy temporary demon. Its four skin values intentionally share two textures. */
-public final class ShadowPersonEntity extends MonsterEntity {
+public final class ShadowPersonEntity extends SummonableMonster {
     private static final DataParameter<Integer> SKIN=EntityDataManager.defineId(ShadowPersonEntity.class,DataSerializers.INT);
     private static final DataParameter<Boolean> SPECTRAL=EntityDataManager.defineId(ShadowPersonEntity.class,DataSerializers.BOOLEAN);
     private int lifeTime;
-    private UUID summoner;
     public ShadowPersonEntity(EntityType<? extends ShadowPersonEntity> type,World world) {
         super(type,world);xpReward=45;
         lifeTime=ShadowPersonRules.lifetime(random.nextInt(31));
@@ -42,13 +40,12 @@ public final class ShadowPersonEntity extends MonsterEntity {
     }
     @Override public void addAdditionalSaveData(CompoundNBT tag) {
         super.addAdditionalSaveData(tag);tag.putInt("skin",skin());tag.putBoolean("spectral",spectral());
-        tag.putInt("lifeTimeTick",lifeTime);tag.putString("summoner",summoner==null?"":summoner.toString());
+        tag.putInt("lifeTimeTick",lifeTime);
     }
     @Override public void readAdditionalSaveData(CompoundNBT tag) {
         super.readAdditionalSaveData(tag);entityData.set(SKIN,ShadowPersonRules.skin(tag.getInt("skin")));
         entityData.set(SPECTRAL,ShadowPersonRules.savedSpectral(tag));
         lifeTime=ShadowPersonRules.savedLifetime(tag,lifeTime);
-        summoner=FeuerwurmRules.summoner(tag.getString("summoner"));
     }
     private boolean prey(LivingEntity target) {
         return target!=this && !target.getUUID().equals(summoner) && ShadowPersonRules.prey(target instanceof PlayerEntity,
@@ -69,7 +66,6 @@ public final class ShadowPersonEntity extends MonsterEntity {
         targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,PlayerEntity.class,10,false,false,this::prey));
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,LivingEntity.class,10,false,false,e->!(e instanceof PlayerEntity) && prey(e)));
     }
-    @Override public void setTarget(LivingEntity target) {super.setTarget(target!=null && target.getUUID().equals(summoner)?null:target);}
     @Override public boolean causeFallDamage(float distance,float multiplier) {return false;}
     @Override public boolean canBreatheUnderwater() {return true;}
     @Override public boolean removeWhenFarAway(double distance) {return !hasCustomName();}
@@ -82,13 +78,7 @@ public final class ShadowPersonEntity extends MonsterEntity {
             ((ServerWorld)level).sendParticles(ParticleTypes.SMOKE,getX(),getY(),getZ(),20,.3,.3,.3,0);remove();return;
         }
         if(spectral())lifeTime--;
-        if(summoner!=null && tickCount%60==0) {
-            PlayerEntity owner=level.getPlayerByUUID(summoner);
-            if(owner!=null) {
-                LivingEntity target=owner.getLastHurtByMob()!=null?owner.getLastHurtByMob():owner.getLastHurtMob();
-                if(target!=null && target!=this && target.isAlive())setTarget(target);
-            }
-        }
+        guardSummoner();
     }
     @Override protected SoundEvent getHurtSound(DamageSource source) {return SoundEvents.ENDERMAN_SCREAM;}
     @Override protected SoundEvent getDeathSound() {return SoundEvents.ENDERMAN_DEATH;}

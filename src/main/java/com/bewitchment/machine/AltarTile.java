@@ -104,14 +104,31 @@ public final class AltarTile extends TileEntity implements ITickableTileEntity, 
             power = Math.min(power, capacity); setChanged();
         }
     }
+    private boolean validFootprint() {
+        return origin != null && ((width == 3 && depth == 2) || (width == 2 && depth == 3));
+    }
     public boolean contains(BlockPos pos) {
-        return origin != null && pos.getY() == origin.getY() && pos.getX() >= origin.getX() && pos.getX() < origin.getX() + width
+        return validFootprint() && pos.getY() == origin.getY() && pos.getX() >= origin.getX() && pos.getX() < origin.getX() + width
                 && pos.getZ() >= origin.getZ() && pos.getZ() < origin.getZ() + depth;
     }
+    private boolean footprintLoaded() {
+        if (level == null || dismantling || !contains(worldPosition)) return false;
+        // At a chunk corner both diagonals can be present while either side is missing.
+        // Check actual availability before reading any blocks, without waiting for generation.
+        for (int x = origin.getX() >> 4; x <= (origin.getX() + width - 1) >> 4; x++) {
+            for (int z = origin.getZ() >> 4; z <= (origin.getZ() + depth - 1) >> 4; z++) {
+                if (level instanceof ServerWorld) {
+                    if (((ServerWorld) level).getChunkSource().getChunkNow(x, z) == null) return false;
+                } else if (!level.hasChunk(x, z)) return false;
+            }
+        }
+        return true;
+    }
     public boolean intact() {
-        if (level == null || origin == null || dismantling || !((width == 3 && depth == 2) || (width == 2 && depth == 3))) return false;
+        return footprintLoaded() && matchesFootprint();
+    }
+    private boolean matchesFootprint() {
         for (BlockPos p : BlockPos.betweenClosed(origin, origin.offset(width - 1, 0, depth - 1))) {
-            if (!level.hasChunkAt(p)) return false;
             BlockState state = level.getBlockState(p);
             if (!state.is(getBlockState().getBlock()) || !(state.getBlock() instanceof WitchesAltarBlock)
                     || state.getValue(WitchesAltarBlock.TYPE) != (p.equals(worldPosition) ? 2 : 1)) return false;
@@ -119,7 +136,7 @@ public final class AltarTile extends TileEntity implements ITickableTileEntity, 
         return true;
     }
     public void dismantle(BlockPos removed) {
-        if (dismantling || origin == null || level == null) return;
+        if (dismantling || level == null || !contains(worldPosition)) return;
         dismantling = true; power = 0;
         Block.popResource(level, worldPosition, carpet); carpet = ItemStack.EMPTY;
         for (BlockPos p : BlockPos.betweenClosed(origin, origin.offset(width - 1, 0, depth - 1))) {
@@ -153,10 +170,8 @@ public final class AltarTile extends TileEntity implements ITickableTileEntity, 
         }
     }
     @Override public void tick() {
-        if (level == null || level.isClientSide || origin == null) return;
-        // Never load a missing structure chunk just to validate it.
-        if (!level.hasChunkAt(origin) || !level.hasChunkAt(origin.offset(width - 1, 0, depth - 1))) return;
-        if (!intact()) { dismantle(null); return; }
+        if (level == null || level.isClientSide || !footprintLoaded()) return;
+        if (!matchesFootprint()) { dismantle(null); return; }
         scan(initialScan ? 32768 : 64); initialScan = false;
         if (level.getGameTime() % 100 == 0) chargeCarriedGrimoires();
         if (level.getGameTime() % 20 == 0) {

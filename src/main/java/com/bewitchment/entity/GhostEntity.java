@@ -23,11 +23,10 @@ import net.minecraft.world.server.ServerWorld;
 import java.util.*;
 
 /** Legacy Ghost by Joseph: phasing flight, charge attacks and periodic local ward checks. */
-public final class GhostEntity extends MonsterEntity {
+public final class GhostEntity extends SummonableMonster {
     private static final DataParameter<Integer> SKIN=EntityDataManager.defineId(GhostEntity.class,DataSerializers.INT);
     private static final DataParameter<Boolean> SPECTRAL=EntityDataManager.defineId(GhostEntity.class,DataSerializers.BOOLEAN);
     private int lifeTime;
-    private UUID summoner;
     private boolean charging;
     public GhostEntity(EntityType<? extends GhostEntity> type,World world){super(type,world);xpReward=35;moveControl=new GhostMoveControl();setNoGravity(true);noPhysics=true;}
     public static AttributeModifierMap.MutableAttribute attributes(){return MonsterEntity.createMonsterAttributes()
@@ -37,8 +36,8 @@ public final class GhostEntity extends MonsterEntity {
     public int skin(){return GhostRules.skin(entityData.get(SKIN));}
     public boolean spectral(){return entityData.get(SPECTRAL);}
     @Override public ILivingEntityData finalizeSpawn(IServerWorld world,DifficultyInstance difficulty,SpawnReason reason,ILivingEntityData data,CompoundNBT tag){entityData.set(SKIN,random.nextInt(5));return super.finalizeSpawn(world,difficulty,reason,data,tag);}
-    @Override public void addAdditionalSaveData(CompoundNBT tag){super.addAdditionalSaveData(tag);tag.putInt("skin",skin());tag.putBoolean("spectral",spectral());tag.putInt("lifeTimeTick",lifeTime);tag.putString("summoner",summoner==null?"":summoner.toString());}
-    @Override public void readAdditionalSaveData(CompoundNBT tag){super.readAdditionalSaveData(tag);entityData.set(SKIN,GhostRules.skin(tag.getInt("skin")));entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));summoner=FeuerwurmRules.summoner(tag.getString("summoner"));setNoGravity(true);noPhysics=true;}
+    @Override public void addAdditionalSaveData(CompoundNBT tag){super.addAdditionalSaveData(tag);tag.putInt("skin",skin());tag.putBoolean("spectral",spectral());tag.putInt("lifeTimeTick",lifeTime);}
+    @Override public void readAdditionalSaveData(CompoundNBT tag){super.readAdditionalSaveData(tag);entityData.set(SKIN,GhostRules.skin(tag.getInt("skin")));entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));setNoGravity(true);noPhysics=true;}
     @Override protected void registerGoals(){
         goalSelector.addGoal(0,new SwimGoal(this));goalSelector.addGoal(1,new ChargeGoal());goalSelector.addGoal(3,new WanderGoal());
         goalSelector.addGoal(3,new LookRandomlyGoal(this));goalSelector.addGoal(2,new LookAtGoal(this,PlayerEntity.class,3,1));
@@ -46,7 +45,6 @@ public final class GhostEntity extends MonsterEntity {
         targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,PlayerEntity.class,10,true,false,e->!e.getUUID().equals(summoner)));
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,LivingEntity.class,10,false,false,e->!e.getUUID().equals(summoner) && (e instanceof VillagerEntity || e instanceof AbstractIllagerEntity || e instanceof WitchEntity || e instanceof IronGolemEntity)));
     }
-    @Override public void setTarget(LivingEntity target){super.setTarget(target!=null && target.getUUID().equals(summoner)?null:target);}
     /** At most 17 cubed loaded block reads per second, with early exit on a ward. */
     private boolean warded(){
         BlockPos center=blockPosition();
@@ -77,7 +75,7 @@ public final class GhostEntity extends MonsterEntity {
         super.aiStep();if(level.isClientSide)return;
         if(spectral() && lifeTime--<=0){((ServerWorld)level).sendParticles(ParticleTypes.SMOKE,getX(),getY(),getZ(),20,.3,.3,.3,0);remove();return;}
         if(BlackDogRules.vanishes(level.isDay(),level.isRaining(),hasCustomName())){remove();return;}
-        if(summoner!=null && tickCount%60==0){PlayerEntity owner=level.getPlayerByUUID(summoner);if(owner!=null){LivingEntity target=owner.getLastHurtByMob()!=null?owner.getLastHurtByMob():owner.getLastHurtMob();if(target!=null && target!=this && target.isAlive())setTarget(target);}}
+        guardSummoner();
         if(tickCount%20==0 && warded())setTarget(null);
     }
     private final class GhostMoveControl extends MovementController {

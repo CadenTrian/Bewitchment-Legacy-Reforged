@@ -1087,6 +1087,27 @@ tasks.register('verifyConfigIoGuard', JavaExec) {
 }
 tasks.named('check').configure { dependsOn tasks.named('verifyConfigIoGuard') }
 
+tasks.register('verifyCzechTranslations') {
+    def lang = file('src/main/resources/assets/bewitchment/lang')
+    inputs.files(new File(lang, 'cs_cz.json'), new File(lang, 'en_us.json'))
+    doLast {
+        def parser = new groovy.json.JsonSlurper()
+        def cs = parser.parse(new File(lang, 'cs_cz.json'), 'UTF-8')
+        def en = parser.parse(new File(lang, 'en_us.json'), 'UTF-8')
+        if (!cs['fortune.bewitchment.vitality']) {
+            throw new GradleException('Missing Czech Vitality fortune')
+        }
+        cs.each { key, value ->
+            if (value.contains('\uFFFD')) throw new GradleException("Damaged Czech translation: $key")
+            def placeholder = ~/%(?:\d+\$)?[sd]/
+            if (en[key] && value.findAll(placeholder).sort() != en[key].findAll(placeholder).sort()) {
+                throw new GradleException("Czech placeholder mismatch: $key")
+            }
+        }
+    }
+}
+tasks.named('check').configure { dependsOn tasks.named('verifyCzechTranslations') }
+
 // Opt-in read-only inspection; never opens or generates a Minecraft world.
 tasks.register('inspectGeneratedStructures', JavaExec) {
     dependsOn tasks.named('testClasses')

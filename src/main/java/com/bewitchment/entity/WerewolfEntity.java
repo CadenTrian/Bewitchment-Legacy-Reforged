@@ -16,13 +16,11 @@ import net.minecraft.particles.ParticleTypes;
 import net.minecraft.util.*;
 import net.minecraft.world.*;
 import net.minecraft.world.server.ServerWorld;
-import java.util.UUID;
 
-public final class WerewolfEntity extends MonsterEntity {
+public final class WerewolfEntity extends SummonableMonster {
     private static final DataParameter<Integer> SKIN=EntityDataManager.defineId(WerewolfEntity.class,DataSerializers.INT);
     private static final DataParameter<Boolean> SPECTRAL=EntityDataManager.defineId(WerewolfEntity.class,DataSerializers.BOOLEAN);
     private int lifeTime;
-    private UUID summoner;
     public WerewolfEntity(EntityType<? extends WerewolfEntity> type,World world){
         super(type,world);xpReward=35;
 
@@ -48,11 +46,11 @@ public final class WerewolfEntity extends MonsterEntity {
     }
     @Override public void addAdditionalSaveData(CompoundNBT tag){
         super.addAdditionalSaveData(tag);tag.putInt("WerewolfType",skin());tag.putBoolean("spectral",spectral());
-        tag.putInt("lifeTimeTick",lifeTime);tag.putString("summoner",summoner==null?"":summoner.toString());
+        tag.putInt("lifeTimeTick",lifeTime);
     }
     @Override public void readAdditionalSaveData(CompoundNBT tag){
         super.readAdditionalSaveData(tag);entityData.set(SKIN,WerewolfRules.skin(tag.getInt("WerewolfType")));
-        entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));summoner=FeuerwurmRules.summoner(tag.getString("summoner"));
+        entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));
     }
     private boolean prey(LivingEntity target){
         return target!=this && !target.getUUID().equals(summoner) && (target instanceof net.minecraft.entity.merchant.villager.VillagerEntity
@@ -73,7 +71,6 @@ public final class WerewolfEntity extends MonsterEntity {
 
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,LivingEntity.class,10,false,false,this::prey));
     }
-    @Override public void setTarget(LivingEntity target){super.setTarget(target!=null && target.getUUID().equals(summoner)?null:target);}
     @Override public boolean doHurtTarget(Entity target){
         boolean hit=target.hurt(DamageSource.mobAttack(this),WerewolfRules.damage(getAttributeValue(Attributes.ATTACK_DAMAGE)));
         if(hit){doEnchantDamageEffects(this,target);setLastHurtMob(target);}return hit;
@@ -86,10 +83,7 @@ public final class WerewolfEntity extends MonsterEntity {
         if(spectral() && lifeTime--<=0){((ServerWorld)level).sendParticles(ParticleTypes.SMOKE,getX(),getY(),getZ(),20,.3,.3,.3,0);remove();return;}
         if(WerewolfRules.vanishes(level.isDay(),hasCustomName())){remove();return;}
         if(WerewolfRules.heals(tickCount,getHealth()<getMaxHealth()))heal(4);
-        if(summoner!=null && tickCount%60==0){
-            PlayerEntity owner=level.getPlayerByUUID(summoner);
-            if(owner!=null){LivingEntity target=owner.getLastHurtByMob()!=null?owner.getLastHurtByMob():owner.getLastHurtMob();if(target!=this && target!=null && target.isAlive())setTarget(target);}
-        }
+        guardSummoner();
     }
     @Override protected void dropCustomDeathLoot(DamageSource source,int looting,boolean recentlyHit){if(!spectral())super.dropCustomDeathLoot(source,looting,recentlyHit);}
     @Override protected float getSoundVolume(){return 5;}

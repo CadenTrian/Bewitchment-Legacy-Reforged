@@ -39,25 +39,34 @@ public final class VoodooPoppetItem extends PoppetItem {
         if (binding(stack) == null || !player.isShiftKeyDown()) return super.use(world, player, hand);
         if (world.isClientSide) return ActionResult.success(stack);
         if (stack.getDamageValue() >= Kind.VOODOO.uses) return ActionResult.fail(stack);
-        ItemStack needle = ItemStack.EMPTY;
-        for (int slot = 0; slot < player.inventory.getContainerSize(); slot++) {
-            ItemStack candidate = player.inventory.getItem(slot);
-            if (candidate.getItem() == ModItems.BONE_NEEDLE.get()) { needle = candidate; break; }
+        int slot = 0;
+        while (slot < player.inventory.getContainerSize()
+                && player.inventory.getItem(slot).getItem() != ModItems.BONE_NEEDLE.get()) slot++;
+        if (slot == player.inventory.getContainerSize()) {
+            message(player, "need_needle"); return ActionResult.fail(stack);
         }
-        if (needle.isEmpty()) { message(player, "need_needle"); return ActionResult.fail(stack); }
+        ItemStack needle = player.inventory.getItem(slot);
         LivingEntity target = target((ServerWorld)world, stack);
         if (target == null) { message(player, "not_found"); return ActionResult.fail(stack); }
         if (!allowed((ServerWorld)world, player, target)) { message(player, "pvp_blocked"); return ActionResult.fail(stack); }
+        int selected = player.inventory.selected;
+        ItemStack beforePoppet = stack.copy(), beforeNeedle = needle.copy();
         if (MinecraftForge.EVENT_BUS.post(new VoodooEvent(player, target))) {
-            message(player, "protect"); return ActionResult.fail(stack);
+            message(player, "protect"); return ActionResult.fail(player.getItemInHand(hand));
         }
+        // A listener may replace a stack with an identical copy, edit it in place or move the target.
+        if ((hand == Hand.MAIN_HAND && player.inventory.selected != selected)
+                || player.getItemInHand(hand) != stack || player.inventory.getItem(slot) != needle
+                || !ItemStack.matches(stack, beforePoppet) || !ItemStack.matches(needle, beforeNeedle)
+                || player.level != world || !player.isAlive() || target.level != world
+                || target((ServerWorld)world, stack) != target || !allowed((ServerWorld)world, player, target)
+                || !spend(stack, Kind.VOODOO, target.getUUID())) return ActionResult.fail(player.getItemInHand(hand));
         // Pay before damage: self-targeting can otherwise drop the unpaid inventory on death.
-        if (needle.isEmpty() || needle.getItem() != ModItems.BONE_NEEDLE.get()
-                || !spend(stack, Kind.VOODOO, target.getUUID())) return ActionResult.fail(stack);
         needle.shrink(1);
         player.inventory.setChanged();
         target.hurt(DamageSource.indirectMagic(player, player), 2);
-        return ActionResult.consume(stack);
+        // The interaction manager writes this result back even if damage moved the paid poppet.
+        return ActionResult.consume(player.getItemInHand(hand));
     }
     /** Once per dropped entity, including across saving, so lava cannot drain a ward every tick. */
     public static boolean markLavaAttempt(net.minecraft.nbt.CompoundNBT data) {

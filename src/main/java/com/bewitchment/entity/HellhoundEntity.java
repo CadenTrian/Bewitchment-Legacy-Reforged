@@ -16,13 +16,11 @@ import net.minecraft.potion.*;
 import net.minecraft.util.*;
 import net.minecraft.world.*;
 import net.minecraft.world.server.ServerWorld;
-import java.util.UUID;
 
-public final class HellhoundEntity extends MonsterEntity {
+public final class HellhoundEntity extends SummonableMonster {
     private static final DataParameter<Integer> SKIN=EntityDataManager.defineId(HellhoundEntity.class,DataSerializers.INT);
     private static final DataParameter<Boolean> SPECTRAL=EntityDataManager.defineId(HellhoundEntity.class,DataSerializers.BOOLEAN);
     private int lifeTime;
-    private UUID summoner;
     public HellhoundEntity(EntityType<? extends HellhoundEntity> type,World world){
         super(type,world);xpReward=20;
         setPathfindingMalus(PathNodeType.WATER,-1);setPathfindingMalus(PathNodeType.LAVA,8);
@@ -37,11 +35,11 @@ public final class HellhoundEntity extends MonsterEntity {
     @Override public ILivingEntityData finalizeSpawn(IServerWorld world,DifficultyInstance difficulty,SpawnReason reason,ILivingEntityData data,CompoundNBT tag){entityData.set(SKIN,random.nextInt(4));return super.finalizeSpawn(world,difficulty,reason,data,tag);}
     @Override public void addAdditionalSaveData(CompoundNBT tag){
         super.addAdditionalSaveData(tag);tag.putInt("skin",skin());tag.putBoolean("spectral",spectral());
-        tag.putInt("lifeTimeTick",lifeTime);tag.putString("summoner",summoner==null?"":summoner.toString());
+        tag.putInt("lifeTimeTick",lifeTime);
     }
     @Override public void readAdditionalSaveData(CompoundNBT tag){
         super.readAdditionalSaveData(tag);entityData.set(SKIN,CreatureRules.skin(tag.getInt("skin")));
-        entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));summoner=FeuerwurmRules.summoner(tag.getString("summoner"));
+        entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));
     }
     private int attackTimer;
     public int attackTimer(){return attackTimer;}
@@ -64,7 +62,6 @@ public final class HellhoundEntity extends MonsterEntity {
 
         targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,LivingEntity.class,10,false,false,this::prey));
     }
-    @Override public void setTarget(LivingEntity target){super.setTarget(target!=null && target.getUUID().equals(summoner)?null:target);}
     @Override public boolean doHurtTarget(Entity target){
         boolean hit=super.doHurtTarget(target);
         if(hit && target instanceof LivingEntity){
@@ -87,10 +84,7 @@ public final class HellhoundEntity extends MonsterEntity {
         if(isInWaterRainOrBubble()){
             if(hurt(DamageSource.MAGIC,2.5F)){((ServerWorld)level).sendParticles(ParticleTypes.SMOKE,getX(),getY(),getZ(),20,.5,.4,.5,0);playSound(SoundEvents.FIRE_EXTINGUISH,1,1);}
         }else if(FeuerwurmRules.lavaHeals(tickCount,false,isInLava()))heal(2);
-        if(summoner!=null && tickCount%60==0){
-            PlayerEntity owner=level.getPlayerByUUID(summoner);
-            if(owner!=null){LivingEntity target=owner.getLastHurtByMob()!=null?owner.getLastHurtByMob():owner.getLastHurtMob();if(target!=this && target!=null && target.isAlive())setTarget(target);}
-        }
+        guardSummoner();
     }
     @Override protected SoundEvent getAmbientSound(){return SoundEvents.WOLF_GROWL;}
     @Override protected SoundEvent getHurtSound(DamageSource source){return SoundEvents.WOLF_HURT;}

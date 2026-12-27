@@ -56,7 +56,8 @@ public final class SiphoningFlowerBlock extends BushBlock {
         }
         if (!player.isShiftKeyDown() && player.getMainHandItem().getItem() == ModItems.BOLINE.get() && TaglockItem.empty(player.getOffhandItem())) {
             if (!world.isClientSide) {
-                TaglockItem.giveBound(player, Hand.OFF_HAND, tile.boundId, tile.boundName);
+                if (!TaglockItem.tryGiveBound(player, Hand.OFF_HAND, tile.boundId, tile.boundName))
+                    return ActionResultType.FAIL;
                 tile.clear();
                 player.getMainHandItem().hurtAndBreak(1, player, wearer -> wearer.broadcastBreakEvent(Hand.MAIN_HAND));
             }

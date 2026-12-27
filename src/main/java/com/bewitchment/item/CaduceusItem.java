@@ -5,7 +5,6 @@ import com.bewitchment.entity.FeuerwurmEntity;
 import com.bewitchment.registry.ModCreatures;
 import com.bewitchment.registry.ModItems;
 import net.minecraft.enchantment.Enchantment;
-import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.potion.*;
@@ -39,11 +38,10 @@ public final class CaduceusItem extends Item {
         ServerWorld world=(ServerWorld)context.getLevel();BlockPos pos=context.getClickedPos();
         if(!player.abilities.mayBuild || !world.mayInteract(player,pos) || !player.mayUseItemAt(pos.relative(context.getClickedFace()),context.getClickedFace(),held))return ActionResultType.FAIL;
         if(world.getDifficulty()==Difficulty.PEACEFUL){player.displayClientMessage(new TranslationTextComponent("item.bewitchment.caduceus.peaceful"),true);return ActionResultType.FAIL;}
-        LivingEntity target=player.getLastHurtByMob()!=null?player.getLastHurtByMob():player.getLastHurtMob();
         int spawned=CaduceusRules.spawn(world.random.nextInt(3),()->{
             FeuerwurmEntity entity=ModCreatures.FEUERWURM.get().create(world);if(entity==null)return null;
             entity.summon(player.getUUID(),CaduceusRules.LIFETIME,world.random.nextInt(9));
-            if(target!=null && target.isAlive())entity.setTarget(target);
+            entity.assistSummoner(player);
             entity.moveTo(pos.getX()+world.random.nextGaussian()*.8,pos.getY()+1,pos.getZ()+world.random.nextGaussian()*.8,0,0);
             return entity;
         },entity->fits(world,entity) && world.addFreshEntity(entity));

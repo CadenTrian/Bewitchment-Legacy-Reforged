@@ -3,6 +3,7 @@ package com.bewitchment.item;
 import com.bewitchment.registry.ModItems;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.entity.*;
+import net.minecraft.entity.item.ItemEntity;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.tags.*;
@@ -27,7 +28,8 @@ public final class TaglockItem extends Item {
         net.minecraft.util.math.BlockPos foot = head.relative(state.getValue(net.minecraft.block.BedBlock.FACING).getOpposite());
         for (net.minecraft.entity.player.ServerPlayerEntity target : world.getServer().getPlayerList().getPlayers()) {
             if (target.getRespawnDimension().equals(world.dimension()) && (head.equals(target.getRespawnPosition()) || foot.equals(target.getRespawnPosition()))) {
-                giveBound(player, context.getHand(), target.getUUID(), target.getName().getString());
+                if (!tryGiveBound(player, context.getHand(), target.getUUID(), target.getName().getString()))
+                    return ActionResultType.FAIL;
                 world.playSound(null, context.getClickedPos(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundCategory.PLAYERS, 1, 1);
                 return ActionResultType.CONSUME;
             }
@@ -35,18 +37,39 @@ public final class TaglockItem extends Item {
         return ActionResultType.PASS;
     }
     public static void giveBound(PlayerEntity player, Hand hand, UUID id, String name) {
+        tryGiveBound(player, hand, id, name);
+    }
+    public static boolean tryGiveBound(PlayerEntity player, Hand hand, UUID id, String name) {
         ItemStack held = player.getItemInHand(hand);
-        if (!empty(held)) return;
-        ItemStack result = new ItemStack(ModItems.TAGLOCK.get());
+        if (player.level.isClientSide || !empty(held) || id == null || name == null || name.isEmpty()) return false;
+        // PlayerEntity.interactOn clears the hand if the original stack reaches zero.
+        boolean creative = player.abilities.instabuild;
+        boolean single = !creative && held.getCount() == 1;
+        ItemStack result = single ? held : held.copy();
+        result.setCount(1);
         result.getOrCreateTag().putString("boundId", id.toString());
         result.getOrCreateTag().putString("boundName", name);
-        if (!player.abilities.instabuild) held.shrink(1);
-        if (held.isEmpty()) player.setItemInHand(hand, result);
-        else if (!player.inventory.add(result)) player.drop(result, false);
+        if (!single) {
+            // A full creative inventory can report success while discarding the item.
+            boolean fits = player.inventory.getFreeSlot() >= 0 || player.inventory.getSlotWithRemainingSpace(result) >= 0;
+            if (!fits || !player.inventory.add(result)) {
+                ItemStack before = held.copy();
+                ItemEntity drop = player.drop(result, false);
+                if (drop == null || drop.removed || !drop.isAddedToWorld()) return false;
+                if (player.getItemInHand(hand) != held || !ItemStack.matches(held, before)) {
+                    drop.remove();
+                    return false;
+                }
+            }
+            if (!creative) held.shrink(1);
+        }
+        player.inventory.setChanged();
+        return true;
     }
     @Override public ActionResultType interactLivingEntity(ItemStack stack, PlayerEntity player, LivingEntity target, Hand hand) {
         if (!empty(stack) || !eligible(target)) return ActionResultType.PASS;
-        if (!player.level.isClientSide) giveBound(player, hand, target.getUUID(), target.getName().getString());
+        if (!player.level.isClientSide && !tryGiveBound(player, hand, target.getUUID(), target.getName().getString()))
+            return ActionResultType.FAIL;
         return ActionResultType.sidedSuccess(player.level.isClientSide);
     }
     @Override public void appendHoverText(ItemStack stack, World world, List<ITextComponent> tooltip, ITooltipFlag flag) {

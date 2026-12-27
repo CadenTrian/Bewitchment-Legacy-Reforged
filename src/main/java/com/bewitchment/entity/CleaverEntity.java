@@ -17,14 +17,12 @@ import net.minecraft.potion.*;
 import net.minecraft.util.*;
 import net.minecraft.world.*;
 import net.minecraft.world.server.ServerWorld;
-import java.util.UUID;
 
 /** Port of Joseph's legacy Cleaver, with server-authoritative combat and safe player packets. */
-public final class CleaverEntity extends MonsterEntity {
+public final class CleaverEntity extends SummonableMonster {
     private static final DataParameter<Integer> SKIN=EntityDataManager.defineId(CleaverEntity.class,DataSerializers.INT);
     private static final DataParameter<Boolean> SPECTRAL=EntityDataManager.defineId(CleaverEntity.class,DataSerializers.BOOLEAN);
     private int lifeTime,attackTimer;
-    private UUID summoner;
     public CleaverEntity(EntityType<? extends CleaverEntity> type,World world){
         super(type,world);xpReward=25;setPathfindingMalus(PathNodeType.LAVA,8);
         setPathfindingMalus(PathNodeType.DANGER_FIRE,0);setPathfindingMalus(PathNodeType.DAMAGE_FIRE,0);
@@ -49,11 +47,11 @@ public final class CleaverEntity extends MonsterEntity {
     @Override protected void pickUpItem(net.minecraft.entity.item.ItemEntity item){if(CambionRules.canPickUp(item.getItem().getItem()))super.pickUpItem(item);}
     @Override public void addAdditionalSaveData(CompoundNBT tag){
         super.addAdditionalSaveData(tag);tag.putInt("skin",skin());tag.putBoolean("spectral",spectral());
-        tag.putInt("lifeTimeTick",lifeTime);tag.putString("summoner",summoner==null?"":summoner.toString());
+        tag.putInt("lifeTimeTick",lifeTime);
     }
     @Override public void readAdditionalSaveData(CompoundNBT tag){
         super.readAdditionalSaveData(tag);entityData.set(SKIN,CleaverRules.skin(tag.getInt("skin")));entityData.set(SPECTRAL,tag.getBoolean("spectral"));
-        lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));summoner=FeuerwurmRules.summoner(tag.getString("summoner"));
+        lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));
     }
     private boolean prey(LivingEntity target){return target!=this && !target.getUUID().equals(summoner) && BafometyrRules.prey(target instanceof PlayerEntity,
         target instanceof FeuerwurmEntity || target instanceof HellhoundEntity || target instanceof BafometyrEntity,target.fireImmune(),
@@ -64,7 +62,6 @@ public final class CleaverEntity extends MonsterEntity {
         goalSelector.addGoal(3,new RandomWalkingGoal(this,.55*2/3));goalSelector.addGoal(5,new WaterAvoidingRandomWalkingGoal(this,.8));
         targetSelector.addGoal(0,new HurtByTargetGoal(this));targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,LivingEntity.class,10,false,false,this::prey));
     }
-    @Override public void setTarget(LivingEntity target){super.setTarget(target!=null && target.getUUID().equals(summoner)?null:target);}
     @Override public boolean doHurtTarget(Entity target){
         if(level.isClientSide)return false;
         boolean hit=target.hurt(DamageSource.mobAttack(this),CleaverRules.damage(getAttributeValue(Attributes.ATTACK_DAMAGE)));
@@ -96,7 +93,7 @@ public final class CleaverEntity extends MonsterEntity {
             level.playSound(null,blockPosition(),ModCreatures.CLEAVER_IDLE.get(),SoundCategory.HOSTILE,1,1);
             attackTimer=Integer.MAX_VALUE-1;level.broadcastEntityEvent(this,(byte)5);
         }
-        if(summoner!=null && tickCount%60==0){PlayerEntity owner=level.getPlayerByUUID(summoner);if(owner!=null){LivingEntity target=owner.getLastHurtByMob()!=null?owner.getLastHurtByMob():owner.getLastHurtMob();if(target!=null && target!=this && target.isAlive())setTarget(target);}}
+        guardSummoner();
     }
     @Override protected SoundEvent getAmbientSound(){return ModCreatures.CLEAVER_IDLE.get();}
     @Override protected SoundEvent getHurtSound(DamageSource source){return ModCreatures.CLEAVER_HURT.get();}

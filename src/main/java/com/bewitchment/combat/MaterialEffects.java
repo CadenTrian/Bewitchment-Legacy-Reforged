@@ -1,5 +1,7 @@
 package com.bewitchment.combat;
 
+import com.bewitchment.entity.MetalArrowEntity;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.player.PlayerEntity;
@@ -32,10 +34,21 @@ public final class MaterialEffects {
 
     private static void onHurt(LivingHurtEvent event) {
         LivingEntity target = event.getEntityLiving();
+        if (target.level.isClientSide || event.isCanceled()) return;
+        Entity direct = event.getSource().getDirectEntity();
+        if (direct instanceof MetalArrowEntity && event.getSource().isProjectile()) {
+            // A separate second hit can be rejected by the first hit's damage cooldown.
+            float damage = event.getAmount();
+            if (damage > 0 && Float.isFinite(damage)) {
+                boolean cold = ((MetalArrowEntity) direct).isColdIron();
+                boolean weak = (cold ? COLD_IRON_WEAK : SILVER_WEAK).contains(target.getType());
+                event.setAmount(damage + MaterialDamageRules.arrow(weak, target instanceof PlayerEntity));
+            }
+            return;
+        }
         // Retaliation must not trigger another retaliation between two armored entities.
-        if (target.level.isClientSide || "thorns".equals(event.getSource().getMsgId())
-                || !(event.getSource().getDirectEntity() instanceof LivingEntity)) return;
-        LivingEntity attacker = (LivingEntity) event.getSource().getDirectEntity();
+        if ("thorns".equals(event.getSource().getMsgId()) || !(direct instanceof LivingEntity)) return;
+        LivingEntity attacker = (LivingEntity) direct;
         float damage = apply(event.getAmount(), target, attacker, SILVER_WEAK, SILVER_TOOLS, SILVER_ARMOR);
         event.setAmount(apply(damage, target, attacker, COLD_IRON_WEAK, COLD_IRON_TOOLS, COLD_IRON_ARMOR));
     }

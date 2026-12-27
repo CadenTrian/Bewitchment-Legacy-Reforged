@@ -16,13 +16,11 @@ import net.minecraft.potion.*;
 import net.minecraft.util.*;
 import net.minecraft.world.*;
 import net.minecraft.world.server.ServerWorld;
-import java.util.UUID;
 
-public final class DrudenEntity extends MonsterEntity {
+public final class DrudenEntity extends SummonableMonster {
     private static final DataParameter<Integer> SKIN=EntityDataManager.defineId(DrudenEntity.class,DataSerializers.INT);
     private static final DataParameter<Boolean> SPECTRAL=EntityDataManager.defineId(DrudenEntity.class,DataSerializers.BOOLEAN);
     private int lifeTime;
-    private UUID summoner;
     public DrudenEntity(EntityType<? extends DrudenEntity> type,World world){
         super(type,world);xpReward=45;
     }
@@ -42,11 +40,11 @@ public final class DrudenEntity extends MonsterEntity {
     }
     @Override public void addAdditionalSaveData(CompoundNBT tag){
         super.addAdditionalSaveData(tag);tag.putInt("skin",skin());tag.putBoolean("spectral",spectral());
-        tag.putInt("lifeTimeTick",lifeTime);tag.putString("summoner",summoner==null?"":summoner.toString());
+        tag.putInt("lifeTimeTick",lifeTime);
     }
     @Override public void readAdditionalSaveData(CompoundNBT tag){
         super.readAdditionalSaveData(tag);entityData.set(SKIN,CreatureRules.skin(tag.getInt("skin")));
-        entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));summoner=FeuerwurmRules.summoner(tag.getString("summoner"));
+        entityData.set(SPECTRAL,tag.getBoolean("spectral"));lifeTime=Math.max(0,tag.getInt("lifeTimeTick"));
     }
     private boolean prey(LivingEntity target){
         boolean explicit=target instanceof net.minecraft.entity.merchant.villager.VillagerEntity || target instanceof net.minecraft.entity.monster.EndermanEntity || target instanceof net.minecraft.entity.passive.GolemEntity;
@@ -64,7 +62,6 @@ public final class DrudenEntity extends MonsterEntity {
 
         targetSelector.addGoal(2,new NearestAttackableTargetGoal<>(this,LivingEntity.class,10,false,false,e->!(e instanceof PlayerEntity) && prey(e)));
     }
-    @Override public void setTarget(LivingEntity target){super.setTarget(target!=null && target.getUUID().equals(summoner)?null:target);}
     @Override public boolean doHurtTarget(Entity target){
         boolean hit=super.doHurtTarget(target);
         if(hit && target instanceof LivingEntity){
@@ -93,10 +90,7 @@ public final class DrudenEntity extends MonsterEntity {
             ((ServerWorld)level).sendParticles(ParticleTypes.LARGE_SMOKE,getX(),getY()+getBbHeight()/2,getZ(),20,getBbWidth()/2,getBbHeight()/2,getBbWidth()/2,0);
             playSound(SoundEvents.GHAST_HURT,1.3F,1);
         }
-        if(summoner!=null && tickCount%60==0){
-            PlayerEntity owner=level.getPlayerByUUID(summoner);
-            if(owner!=null){LivingEntity target=owner.getLastHurtByMob()!=null?owner.getLastHurtByMob():owner.getLastHurtMob();if(target!=this && target!=null && target.isAlive())setTarget(target);}
-        }
+        guardSummoner();
     }
     @Override public boolean removeWhenFarAway(double distance){return !hasCustomName();}
     @Override public int getMaxSpawnClusterSize(){return 2;}
