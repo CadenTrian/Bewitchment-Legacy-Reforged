@@ -1,12 +1,13 @@
 package com.bewitchment.block;
 
+import net.minecraft.network.chat.Component;
+
 import com.bewitchment.combat.PlayerFortunes;
 import com.bewitchment.item.GrimoireMagiaItem;
 import com.bewitchment.machine.*;
 import com.bewitchment.registry.ModItems;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -84,12 +85,12 @@ public final class CrystalBallBlock extends Block {
                         });
         FortuneData.Kind fortune = PlayerFortunes.read(player).kind();
         player.displayClientMessage(
-                new TranslatableComponent(
+                Component.translatable(
                         "crystal_ball.bewitchment."
                                 + result.name().toLowerCase(java.util.Locale.ROOT),
                         fortune == null
                                 ? ""
-                                : new TranslatableComponent("fortune.bewitchment." + fortune.id)),
+                                : Component.translatable("fortune.bewitchment." + fortune.id)),
                 true);
         return InteractionResult.CONSUME;
     }

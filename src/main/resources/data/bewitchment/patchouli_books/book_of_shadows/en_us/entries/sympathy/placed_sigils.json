@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:sigil_mending",
+                      "title":  "Placed Sigils",
                       "type":  "patchouli:spotlight",
                       "text":  "Use any restored sigil item on a sturdy, dry block face to draw it on the floor, wall or ceiling. Placement consumes one item in survival; creative placement does not. The same items still install in Dragon\u0027s Blood Chests when used on those chests."
                   },

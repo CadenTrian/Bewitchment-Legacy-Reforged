@@ -40,7 +40,7 @@ public final class JuniperKeyItem extends Item {
         return net.minecraft.world.InteractionResult.sidedSuccess(context.getLevel().isClientSide);
     }
     @Override public void appendHoverText(ItemStack stack,@Nullable Level world,List<Component> lines,TooltipFlag flag){
-        List<CompoundTag> keys=bindings(stack);if(keys.isEmpty())lines.add(new TranslatableComponent("tooltip.bewitchment.juniper_key.unbound"));
-        for(CompoundTag tag:keys){BlockPos pos=BlockPos.of(tag.getLong("location"));lines.add(new TranslatableComponent("tooltip.bewitchment.juniper_key",pos.getX(),pos.getY(),pos.getZ(),tag.getString("dimension")));}
+        List<CompoundTag> keys=bindings(stack);if(keys.isEmpty())lines.add(Component.translatable("tooltip.bewitchment.juniper_key.unbound"));
+        for(CompoundTag tag:keys){BlockPos pos=BlockPos.of(tag.getLong("location"));lines.add(Component.translatable("tooltip.bewitchment.juniper_key",pos.getX(),pos.getY(),pos.getZ(),tag.getString("dimension")));}
     }
 }

@@ -1,5 +1,6 @@
 package com.bewitchment.item;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.entity.*;
 import com.bewitchment.registry.ModBrooms;
 import com.bewitchment.registry.ModItems;
@@ -38,7 +39,7 @@ public final class BroomItem extends Item {
         if (player == null
                 || player.isSpectator()
                 || !player.getAbilities().mayBuild
-                || !context.getLevel().hasChunkAt(pos)
+                || !LoadedChunks.at(context.getLevel(), pos)
                 || !context.getLevel().mayInteract(player, pos)
                 || !player.mayUseItemAt(pos, context.getClickedFace(), context.getItemInHand()))
             return InteractionResult.FAIL;
@@ -106,7 +107,7 @@ public final class BroomItem extends Item {
                 stack.hasTag() ? BroomRules.sigil(stack.getTag().getString("sigil")) : null;
         if (sigil != null)
             lines.add(
-                    new net.minecraft.network.chat.TranslatableComponent(
+                    net.minecraft.network.chat.Component.translatable(
                             "item." + sigil.id().replace(':', '.')));
     }
 }

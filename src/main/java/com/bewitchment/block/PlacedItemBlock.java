@@ -18,7 +18,7 @@ import net.minecraft.world.*;
 public final class PlacedItemBlock extends Block implements EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public PlacedItemBlock() {
-        super(Properties.copy(Blocks.STONE).strength(0).noCollission().noOcclusion().noDrops());
+        super(Properties.copy(Blocks.STONE).strength(0).noCollission().noOcclusion().noLootTable());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING); }

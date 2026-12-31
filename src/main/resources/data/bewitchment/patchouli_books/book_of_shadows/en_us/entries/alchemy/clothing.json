@@ -2,11 +2,12 @@
     "pages":  [
       {
         "item": "bewitchment:witches_hat",
+        "title": "Witches' Clothing",
         "type": "patchouli:spotlight",
-        "text": "Craft base Witch garments, then use the Spinning Wheel to upgrade them into Alchemist, Besmirched or Green Witch clothing. Sets use a hat or hood, robes and pants; no matching boots are required."
+        "text": "Craft base Witch garments, then use the Spinning Wheel to upgrade them into Alchemist, Besmirched or Hedgewitch clothing. Each set needs a hat or hood, robes and pants. Boots are optional."
       },
       {
-        "text": "A full Alchemist set clears Poison and Wither periodically and reduces indirect magic damage. A full Green Witch set can improve mature-crop loot and grants regeneration while standing on grass in a forest by day.",
+        "text": "A full Alchemist set clears Poison and Wither periodically and reduces indirect magic damage. A full Hedgewitch set can improve mature-crop loot and grants regeneration while standing on grass in a forest by day.",
         "type": "patchouli:text"
       },
       {
@@ -19,7 +20,7 @@
       },
       {
         "type": "patchouli:text",
-        "text": "For Hedgewitches clothing, spin the base garment, Pure Filament, Blue Wool and a Sapling. For the Hood, spin a Cowl with Pure Filament and two Blue Wool."
+        "text": "For Hedgewitch clothing, spin the base garment, Pure Filament, Blue Wool and a Sapling. For the Hood, spin a Cowl with Pure Filament and two Blue Wool."
       },
       {
         "type": "patchouli:text",

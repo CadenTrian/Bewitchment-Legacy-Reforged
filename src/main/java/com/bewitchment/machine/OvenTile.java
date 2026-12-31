@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import com.bewitchment.block.WitchesOvenBlock;
 import com.bewitchment.registry.ModItems;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,7 +19,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.core.Direction;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraftforge.common.ForgeHooks;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
@@ -88,7 +88,7 @@ public final class OvenTile extends BlockEntity implements MenuProvider {
             ItemStack fuel = inventory.getStackInSlot(0);
             int time = ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
             if (time > 0) {
-                ItemStack remainder = fuel.getContainerItem();
+                ItemStack remainder = fuel.getCraftingRemainingItem();
                 ItemStack rest = fuel.copy(); rest.shrink(1);
                 inventory.setStackInSlot(0, rest.isEmpty() ? remainder : rest);
                 burnTime = fuelTime = time;
@@ -140,7 +140,7 @@ public final class OvenTile extends BlockEntity implements MenuProvider {
         processingInput = inventory.getStackInSlot(2).copy();
     }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
-        if (!isRemoved() && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+        if (!isRemoved() && capability == ForgeCapabilities.ITEM_HANDLER)
             return (side == Direction.DOWN ? outputs : inputs).cast();
         return super.getCapability(capability, side);
     }
@@ -150,6 +150,6 @@ public final class OvenTile extends BlockEntity implements MenuProvider {
         inputs = LazyOptional.of(() -> new RangedWrapper(inventory, 0, 3));
         outputs = LazyOptional.of(() -> new RangedWrapper(inventory, 3, 5));
     }
-    @Override public Component getDisplayName() { return new TranslatableComponent("block.bewitchment.witches_oven"); }
+    @Override public Component getDisplayName() { return Component.translatable("block.bewitchment.witches_oven"); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory playerInventory, Player player) { return new OvenMenu(id, playerInventory, this); }
 }

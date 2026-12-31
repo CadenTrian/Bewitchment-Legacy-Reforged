@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:garlic_bread",
+                      "title":  "Food and Materials",
                       "type":  "patchouli:spotlight",
                       "text":  "Garlic Bread restores seven hunger points with a saturation modifier of 0.8. Craft it from two Wheat, Garlic, Salt and an herb. Garlic is the built-in herb option, so this normally needs two Garlic. Other mods or data packs may extend the herb tag. Player vampirism and its original garlic-burning penalty remain unported."
                   },

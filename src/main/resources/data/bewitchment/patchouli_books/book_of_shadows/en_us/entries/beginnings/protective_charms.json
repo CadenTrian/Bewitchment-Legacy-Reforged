@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:nazar",
+                      "title":  "Protective Charms",
                       "type":  "patchouli:spotlight",
                       "text":  "Nazar checks every two seconds and spends 20 Grimoire power to remove Bad Luck, then separately 20 to remove Fear if present. It can also spend 20 power per magic-damage hit to reduce the damage by ten percent. Equip it in Necklace or general Curio. Craft it below, or seek a random master Hedge Witch offer at a base 8-16 emeralds."
                   },

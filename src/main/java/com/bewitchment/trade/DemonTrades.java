@@ -1,5 +1,7 @@
 package com.bewitchment.trade;
 
+import net.minecraft.util.RandomSource;
+
 import com.bewitchment.machine.ContractTasks;
 import com.google.gson.*;
 import net.minecraft.world.item.enchantment.*;
@@ -33,7 +35,7 @@ public final class DemonTrades {
         Map<String,List<List<Entry>>> table=new LinkedHashMap<>();
         try(InputStream in=DemonTrades.class.getResourceAsStream("/data/bewitchment/legacy/demon_trades.json")){
             if(in==null)throw new IllegalStateException("Missing demon trade table");
-            JsonObject root=new JsonParser().parse(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
+            JsonObject root=JsonParser.parseReader(new InputStreamReader(in,StandardCharsets.UTF_8)).getAsJsonObject();
             for(String career:new String[]{"noble","despot","apocryphal_teacher"}){
                 JsonArray levels=root.getAsJsonArray(career);if(levels==null || levels.size()!=5)throw new IllegalArgumentException("Five career levels required");
                 List<List<Entry>> parsed=new ArrayList<>();for(JsonElement level:levels){List<Entry> entries=new ArrayList<>();for(JsonElement entry:level.getAsJsonArray())entries.add(new Entry(entry.getAsJsonObject()));if(entries.isEmpty())throw new IllegalArgumentException("Empty trade level");parsed.add(Collections.unmodifiableList(entries));}
@@ -44,22 +46,24 @@ public final class DemonTrades {
     }
     public static Set<String> careers(){return TABLE.keySet();}
     public static List<Entry> entries(String career,int level){if(!TABLE.containsKey(career) || level<1 || level>5)throw new IllegalArgumentException("Unknown career or level");return TABLE.get(career).get(level-1);}
-    public static List<Entry> select(String career,int level,Random random){
-        List<Entry> pool=new ArrayList<>(entries(career,level));Collections.shuffle(pool,random);
+    public static List<Entry> select(String career,int level,RandomSource random){
+        var pool = new it.unimi.dsi.fastutil.objects.ObjectArrayList<>(entries(career, level));
+        net.minecraft.Util.shuffle(pool, random);
         return Collections.unmodifiableList(new ArrayList<>(pool.subList(0,Math.min(level<5?2:1,pool.size()))));
     }
-    public static ItemStack price(Random random,boolean reduced){
+    public static ItemStack price(RandomSource random,boolean reduced){
         Item[] items={Items.BLAZE_ROD,Items.DIAMOND,Items.GOLD_INGOT,Items.MAGMA_CREAM};
         int[] min={4,5,15,8},max={15,7,30,18};int choice=random.nextInt(4),count=min[choice]+random.nextInt(max[choice]-min[choice]+1);
         return new ItemStack(items[choice],reduced?count/2:count);
     }
     private static Item required(Function<String,Item> resolve,String id){Item item=resolve.apply(id);if(item==null || item==Items.AIR)throw new IllegalArgumentException("Missing demon trade item: "+id);return item;}
-    public static MerchantOffer generate(Entry entry,Random random,boolean reduced){return generate(entry,random,reduced,id->ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(id)));}
-    public static MerchantOffer generate(Entry entry,Random random,boolean reduced,Function<String,Item> resolve){
+    public static MerchantOffer generate(Entry entry,RandomSource random,boolean reduced){return generate(entry,random,reduced,id->ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(id)));}
+    public static MerchantOffer generate(Entry entry,RandomSource random,boolean reduced,Function<String,Item> resolve){
         ItemStack result;ItemStack cost;
         if(entry.type.equals("item") || entry.type.equals("enchant")){
             Item item=required(resolve,entry.item);int count=entry.min+random.nextInt(entry.max-entry.min+1);
-            result=new ItemStack(item,Math.min(count,item.getMaxStackSize()));
+            result=new ItemStack(item);
+            result.setCount(Math.min(count,result.getMaxStackSize()));
             if(entry.type.equals("enchant")){
                 Enchantment enchantment=ForgeRegistries.ENCHANTMENTS.getValue(ResourceLocation.parse(entry.enchantment));
                 if(enchantment==null)throw new IllegalArgumentException("Unknown enchantment");

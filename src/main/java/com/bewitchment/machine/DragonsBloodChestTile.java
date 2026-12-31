@@ -28,7 +28,7 @@ public final class DragonsBloodChestTile extends ChestBlockEntity {
         protected boolean isOwnContainer(Player player) { return player.containerMenu instanceof ChestMenu menu && menu.getContainer() == DragonsBloodChestTile.this; }
     };
     public DragonsBloodChestTile(BlockPos pos, BlockState state) { super(ModMachines.DRAGONS_BLOOD_CHEST.get(), pos, state); }
-    @Override protected Component getDefaultName() { return new TranslatableComponent("block.bewitchment.dragons_blood_chest"); }
+    @Override protected Component getDefaultName() { return Component.translatable("block.bewitchment.dragons_blood_chest"); }
     @Override public boolean canOpen(Player player) {
         return level != null && !level.isClientSide && !player.isSpectator() && stillValid(player)
                 && !level.getBlockState(worldPosition.above()).isRedstoneConductor(level, worldPosition.above())
@@ -67,7 +67,7 @@ public final class DragonsBloodChestTile extends ChestBlockEntity {
                 () -> held.shrink(1), kind -> {});
         if (result == DoorSigilInteraction.Result.INSTALLED || result == DoorSigilInteraction.Result.TOGGLED) setChanged();
         String key = switch(result) { case INSTALLED -> "installed"; case TOGGLED -> "toggled"; case INVALID_TAGLOCK -> "invalid"; default -> null; };
-        if (key != null) player.displayClientMessage(new TranslatableComponent("message.bewitchment.chest_sigil_" + key), true);
+        if (key != null) player.displayClientMessage(Component.translatable("message.bewitchment.chest_sigil_" + key), true);
     }
     @Override protected net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inventory) {
         if (SigilEffects.trigger(sigil, inventory.player)) setChanged();

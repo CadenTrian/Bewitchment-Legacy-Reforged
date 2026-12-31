@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:clay_ball",
+                      "title":  "Draw Small Circle",
                       "type":  "patchouli:spotlight",
                       "text":  "Offer one Clay Ball inside any complete small circle. Keep the desired non-focal chalk in your offhand with at least 16 uses left. The ritual repaints all sixteen small-ring glyphs immediately."
                   },

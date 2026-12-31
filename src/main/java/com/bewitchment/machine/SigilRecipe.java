@@ -11,7 +11,6 @@ import net.minecraft.util.GsonHelper;
 import net.minecraft.world.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistryEntry;
 
 /** Fixed-position 5x5 recipe. No shifting, mirroring, power cost or crafting time. */
 public final class SigilRecipe implements Recipe<SimpleContainer> {
@@ -32,7 +31,7 @@ public final class SigilRecipe implements Recipe<SimpleContainer> {
     @Override public RecipeSerializer<?> getSerializer(){return ModMachines.SIGIL_RECIPE.get();}
     @Override public RecipeType<?> getType(){return TYPE;}
     @Override public boolean isSpecial(){return true;}
-    public static final class Serializer extends ForgeRegistryEntry<RecipeSerializer<?>> implements RecipeSerializer<SigilRecipe>{
+    public static final class Serializer implements RecipeSerializer<SigilRecipe>{
         @Override public SigilRecipe fromJson(ResourceLocation id,JsonObject json){
             NonNullList<Ingredient> inputs=NonNullList.create();for(JsonElement value:GsonHelper.getAsJsonArray(json,"ingredients"))inputs.add(Ingredient.fromJson(value));
             return new SigilRecipe(id,inputs,ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json,"result")));

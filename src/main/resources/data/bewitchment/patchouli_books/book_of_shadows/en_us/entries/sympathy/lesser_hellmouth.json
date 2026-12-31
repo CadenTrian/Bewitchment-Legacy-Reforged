@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:magma_cream",
+                      "title":  "Lesser Hellmouth",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw a small circle with Fiery Chalk. Offer an Athame, Netherrack, Hellebore and Charcoal. Coal is not a substitute. A damaged Athame is accepted. Cast outside Peaceful difficulty while the world is not raining."
                   },

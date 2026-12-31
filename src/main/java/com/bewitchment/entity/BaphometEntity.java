@@ -1,8 +1,10 @@
 package com.bewitchment.entity;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.registry.*;
 import com.bewitchment.world.DemonPledges;
 import com.bewitchment.combat.PlayerCurses;
+import com.bewitchment.combat.LevelPayment;
 import com.bewitchment.machine.CurseData;
 
 import net.minecraft.world.entity.*;
@@ -23,7 +25,7 @@ import net.minecraft.world.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.*;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.*;
 import net.minecraft.server.level.*;
 public final class BaphometEntity extends GreaterDemonEntity {
@@ -45,11 +47,15 @@ public final class BaphometEntity extends GreaterDemonEntity {
         if(!isAlive() || !player.isAlive() || player.isSpectator())return InteractionResult.PASS;
         CurseData data=PlayerCurses.read(player);
         String failure=BaphometRules.contractFailure(DemonPledges.get((ServerLevel)level).has(player.getUUID(),patron()),player.experienceLevel,data);
-        if(failure!=null){player.displayClientMessage(new TranslatableComponent("baphomet.bewitchment."+failure),true);return InteractionResult.CONSUME;}
+        if(failure!=null){player.displayClientMessage(Component.translatable("baphomet.bewitchment."+failure),true);return InteractionResult.CONSUME;}
+        var before = data.save();
         CurseData.Kind kind=BaphometRules.grant(data,player.getRandom());
-        if(kind!=null){
-            PlayerCurses.write(player,data);player.giveExperienceLevels(-6);
-            player.displayClientMessage(new TranslatableComponent("baphomet.bewitchment.getcontract",new TranslatableComponent(kind.id.replace(':','.'))),true);
+        if (kind != null && LevelPayment.charge(player, BaphometRules.CONTRACT_LEVELS,
+                () -> isAlive() && player.isAlive() && !player.isSpectator() && player.level == level
+                        && DemonPledges.get((ServerLevel) level).has(player.getUUID(), patron())
+                        && PlayerCurses.read(player).save().equals(before))) {
+            PlayerCurses.write(player,data);
+            player.displayClientMessage(Component.translatable("baphomet.bewitchment.getcontract",Component.translatable(kind.id.replace(':','.'))),true);
             level.playSound(null,player.blockPosition(),SoundEvents.EVOKER_CAST_SPELL,SoundSource.PLAYERS,5,1);
         }
         return InteractionResult.CONSUME;
@@ -82,7 +88,7 @@ public final class BaphometEntity extends GreaterDemonEntity {
             Mob mob=kind==1?ModCreatures.FEUERWURM.get().create(world):ModCreatures.BAFOMETYR.get().create(world);
             if(mob==null)continue;
             mob.moveTo(getX()+random.nextGaussian()*.8,getY()+.5,getZ()+random.nextGaussian()*.8,0,0);
-            if(!world.hasChunkAt(mob.blockPosition()) || !world.getWorldBorder().isWithinBounds(mob.blockPosition()))continue;
+            if(!LoadedChunks.at(world, mob.blockPosition()) || !world.getWorldBorder().isWithinBounds(mob.blockPosition()))continue;
             mob.finalizeSpawn(world,world.getCurrentDifficultyAt(mob.blockPosition()),MobSpawnType.MOB_SUMMONED,null,null);
             mob.setTarget(target);mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED,600,2));
             if(world.addFreshEntity(mob))world.sendParticles(ParticleTypes.FLAME,getX(),getY(),getZ(),16,mob.getBbWidth(),mob.getBbHeight()+1,mob.getBbWidth(),.1);

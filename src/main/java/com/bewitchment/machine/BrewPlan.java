@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
@@ -72,7 +73,7 @@ public final class BrewPlan {
             MobEffectInstance result =
                     new MobEffectInstance(
                             effect.getEffect(), ticks, amp, effect.isAmbient(), !hideParticles);
-            int order = order(effect.getEffect().getRegistryName());
+            int order = order(ForgeRegistries.MOB_EFFECTS.getKey(effect.getEffect()));
             (order < 0 ? first : order > 0 ? last : middle).add(result);
         }
         Collections.reverse(last);

@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:cactus",
+                      "title":  "Drought",
                       "type":  "patchouli:spotlight",
                       "text":  "Offer White Sage, Acacia Resin, Cactus, Sand, two Opals and a Lizard Leg in a small white circle. After five seconds, Drought stops Overworld rain and returns one Empty Jar. Both sand colors are accepted."
                   },

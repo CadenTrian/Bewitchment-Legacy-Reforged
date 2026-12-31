@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:ectoplasm",
+                      "title":  "Spiritual Rift",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw small and medium Ender circles around a focal glyph. Offer two Wormwood crops, two Ectoplasm, one Spectral Dust and one Ender Pearl. Place repeated offerings in separate glyph slots. Activate with an empty main hand when it is not daytime."
                   },

@@ -2,8 +2,9 @@
     "pages":  [
                   {
                       "item":  "bewitchment:cambion_spawn_egg",
+                      "title":  "Cambions",
                       "type":  "patchouli:spotlight",
-                      "text":  "Cambions have four original appearances, using regular and slim bodies. Find them in naturally generated $(l:beginnings/legacy_structures)Cambion homes$(), or through Hellmouth and Spiritual Rift. Structure spawn pools can add them in Nether fortresses and Overworld villages on dry full-moon nights. The Meet Cambion fortune can also produce an encounter; there are no ordinary biome spawn entries."
+                      "text":  "Cambions have four looks across regular and slim builds. Find them in $(l:beginnings/legacy_structures)Cambion homes$() or Nether fortresses. They visit Overworld villages on dry full-moon nights. Hellmouth, Spiritual Rift and the Meet Cambion fortune can bring them too. They have no ordinary biome spawns."
                   },
                   {
                       "text":  "They have thirty-five health, four base attack damage, one armor, one armor toughness and twenty percent knockback resistance. Equipped weapons and armor modify these values. They open wooden doors and do not despawn merely because players are far away. Peaceful difficulty still removes them.",

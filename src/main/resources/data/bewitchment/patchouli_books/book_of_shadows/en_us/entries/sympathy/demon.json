@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:demon_spawn_egg",
+                      "title":  "Demon Merchants",
                       "type":  "patchouli:spotlight",
                       "text":  "Use $(l:sympathy/conjure_demon)Conjure Demon$() or the Meet Demon fortune to encounter a Demon or Demoness. Neither spawns naturally in biomes or structures. The merchant must be alive, grounded, out of water and out of combat to trade."
                   },
@@ -32,7 +33,7 @@
                   {
                       "item":  "bewitchment:demoness_spawn_egg",
                       "type":  "patchouli:spotlight",
-                      "text":  "Demonesses share all three careers, saved stock, discounts and restocking rules with Demons. Their original model has separate hair, horns, lower body and moving loincloth. Both variants use four saved skins and matching Demon loot tables, resist taglock sampling, and persist at distance. Conjure Demon summons either variant with equal chance."
+                      "text":  "Demons and Demonesses share three careers, saved stock, discounts, restocking rules and loot. Both keep their choice of four skins, resist Taglocks and persist at a distance. Demonesses have separate hair, horns, lower body and a moving loincloth. Conjure Demon has equal odds of summoning either."
                   }
               ],
     "icon":  "bewitchment:demon_spawn_egg",

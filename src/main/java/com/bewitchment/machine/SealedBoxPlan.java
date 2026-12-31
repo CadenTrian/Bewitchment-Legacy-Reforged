@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraft.util.RandomSource;
 import java.util.*;
 
 /** Random choices are resolved once before a box's effects are executed. */
@@ -20,8 +21,8 @@ public final class SealedBoxPlan {
         this.outcome=outcome;this.weatherTicks=weatherTicks;this.potions=Collections.unmodifiableList(potions);
         this.gifts=Collections.unmodifiableList(gifts);this.spawns=Collections.unmodifiableList(spawns);
     }
-    public static SealedBoxPlan random(Random random){return create(random.nextInt(OUTCOMES),random);}
-    public static SealedBoxPlan create(int outcome,Random random){
+    public static SealedBoxPlan random(RandomSource random){return create(random.nextInt(OUTCOMES),random);}
+    public static SealedBoxPlan create(int outcome,RandomSource random){
         if(outcome<0 || outcome>=OUTCOMES)throw new IllegalArgumentException("Invalid sealed box outcome");
         Objects.requireNonNull(random,"random");List<Gift> gifts=new ArrayList<>(),spawns=new ArrayList<>();int weather=0;List<Potion> potions=new ArrayList<>();
         switch(outcome){

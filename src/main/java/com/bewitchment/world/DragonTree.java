@@ -1,17 +1,23 @@
 package com.bewitchment.world;
+
 import com.bewitchment.block.DragonsBloodLog;
 import com.bewitchment.registry.*;
+
 import net.minecraft.core.*;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.*;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.registries.RegistryObject;
+
 import java.util.*;
+
 public final class DragonTree extends Feature<NoneFeatureConfiguration> {
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> FEATURE = ElderWorldGeneration.FEATURES.register("dragons_blood", DragonTree::new);
     public static final RegistryObject<ConfiguredFeature<?, ?>> TREE = ElderWorldGeneration.CONFIGURED.register("dragons_blood",
@@ -48,9 +54,9 @@ public final class DragonTree extends Feature<NoneFeatureConfiguration> {
         }
         return true;
     }
-    private static boolean available(WorldGenLevel world, BlockPos pos) { return !world.isOutsideBuildHeight(pos) && world.hasChunkAt(pos); }
+    private static boolean available(WorldGenLevel world, BlockPos pos) { return !world.isOutsideBuildHeight(pos) && LoadedChunks.at(world, pos); }
     private static boolean replaceable(BlockState state) { return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.SAPLINGS) || (state.getMaterial().isReplaceable() && state.getFluidState().isEmpty()); }
     public static final class Grower extends AbstractTreeGrower {
-        @Override protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(Random random, boolean flowers) { return Holder.direct(TREE.get()); }
+        @Override protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) { return Holder.direct(TREE.get()); }
     }
 }

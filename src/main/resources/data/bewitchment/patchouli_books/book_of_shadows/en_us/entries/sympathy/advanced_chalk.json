@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:fiery_chalk",
+                      "title":  "Advanced Chalk",
                       "type":  "patchouli:spotlight",
                       "text":  "In a heated, filled Witches\u0027 Cauldron, combine Ritual Chalk, Blaze Powder and Netherrack for Fiery Chalk. It draws red nether glyphs with flame particles. Like other chalk, it has 128 uses."
                   },

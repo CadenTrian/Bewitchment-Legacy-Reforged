@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import net.minecraft.network.chat.Component;
 import com.bewitchment.Bewitchment;
 import com.bewitchment.machine.FortuneData;
 import com.mojang.brigadier.CommandDispatcher;
@@ -10,7 +11,6 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.selector.EntitySelector;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -34,7 +34,7 @@ public final class FortuneCommands {
                                     FortuneData data = PlayerFortunes.read(target);
                                     ctx.getSource()
                                             .sendSuccess(
-                                                    new TranslatableComponent(
+                                                    Component.translatable(
                                                             "commands.bewitchment.fortune.get",
                                                             target.getDisplayName(),
                                                             data.kind() == null
@@ -79,7 +79,7 @@ public final class FortuneCommands {
                                             PlayerFortunes.assign(target, kind);
                                             ctx.getSource()
                                                     .sendSuccess(
-                                                            new TranslatableComponent(
+                                                            Component.translatable(
                                                                     "commands.bewitchment.fortune.set",
                                                                     target.getDisplayName(),
                                                                     kind.key(),
@@ -96,7 +96,7 @@ public final class FortuneCommands {
 
     private static void feedback(CommandSourceStack source, ServerPlayer target, String outcome) {
         source.sendSuccess(
-                new TranslatableComponent(
+                Component.translatable(
                         "commands.bewitchment.fortune." + outcome, target.getDisplayName()),
                 true);
     }

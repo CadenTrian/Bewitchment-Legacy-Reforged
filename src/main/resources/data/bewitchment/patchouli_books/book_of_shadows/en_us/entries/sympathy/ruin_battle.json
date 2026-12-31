@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:sigil_battle",
+                      "title":  "Ruin and Battle",
                       "type":  "patchouli:spotlight",
                       "text":  "The Sigil of Ruin affects unlisted targets. It applies Hunger I, Blindness, Nausea, Wither I and Magic Weakness I for two hundred ticks. Its chest cooldown is six hundred ticks; placed marks wait that cooldown and pulse on the following tick."
                   },

@@ -33,7 +33,7 @@ public final class SpinningWheelBlock extends Block implements EntityBlock {
     }
     @Override public VoxelShape getShape(BlockState s,BlockGetter world,BlockPos pos,CollisionContext c) {return s.getValue(FACING).getAxis() == Direction.Axis.X ? Block.box(6,0,0,10,16,16) : SHAPE;}
     @Override public InteractionResult use(BlockState s,Level world,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit) {
-        if(!world.isClientSide && world.getBlockEntity(pos) instanceof SpinningWheelTile oven) NetworkHooks.openGui((ServerPlayer)player,oven);
+        if(!world.isClientSide && world.getBlockEntity(pos) instanceof SpinningWheelTile oven) NetworkHooks.openScreen((ServerPlayer)player,oven);
         return InteractionResult.sidedSuccess(world.isClientSide);
     }
     @Override public void onRemove(BlockState state,Level world,BlockPos pos,BlockState replacement,boolean moving) {

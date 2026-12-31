@@ -73,10 +73,10 @@ public class PoppetItem extends Item {
         return InteractionResultHolder.sidedSuccess(stack, world.isClientSide);
     }
     @Override public void appendHoverText(ItemStack stack, Level world, List<Component> tooltip, TooltipFlag flag) {
-        if (binding(stack) != null) tooltip.add(new TranslatableComponent("tooltip.bewitchment.poppet.bound", stack.getTag().getString("boundName")));
-        else tooltip.add(new TranslatableComponent("tooltip.bewitchment.poppet.bind"));
-        tooltip.add(new TranslatableComponent("tooltip.bewitchment.poppet." + kind.suffix));
-        if (kind != Kind.VOODOO && kind != Kind.VAMPIRIC) tooltip.add(new TranslatableComponent("tooltip.bewitchment.poppet."
+        if (binding(stack) != null) tooltip.add(Component.translatable("tooltip.bewitchment.poppet.bound", stack.getTag().getString("boundName")));
+        else tooltip.add(Component.translatable("tooltip.bewitchment.poppet.bind"));
+        tooltip.add(Component.translatable("tooltip.bewitchment.poppet." + kind.suffix));
+        if (kind != Kind.VOODOO && kind != Kind.VAMPIRIC) tooltip.add(Component.translatable("tooltip.bewitchment.poppet."
                 + (kind == Kind.VOODOO_PROTECTION ? "voodoo_storage" : "carried")));
     }
     @Override public boolean isFoil(ItemStack stack) { return binding(stack) != null; }

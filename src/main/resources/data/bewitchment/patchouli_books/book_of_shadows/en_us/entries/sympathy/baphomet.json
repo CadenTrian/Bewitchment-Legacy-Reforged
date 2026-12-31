@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:baphomet_spawn_egg",
+                      "title":  "Baphomet",
                       "type":  "patchouli:spotlight",
                       "text":  "Baphomet is a persistent greater demon with 666 health, seven base attack damage, 13.616 armor, 6.66 toughness and strong knockback resistance. Fire and falling do not hurt him. He targets players, villagers, illagers, witches and iron golems. He does not spawn naturally. Conjure Baphomet provides survival access."
                   },

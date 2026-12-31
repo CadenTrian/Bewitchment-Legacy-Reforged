@@ -78,7 +78,7 @@ public final class SporeCloudEffect extends TerrainBrewEffect {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.WorldTickEvent event) {
+    public static void tick(TickEvent.LevelTickEvent event) {
         BrewTerrain.tick(
                 event,
                 SporeCloudEffect::work,

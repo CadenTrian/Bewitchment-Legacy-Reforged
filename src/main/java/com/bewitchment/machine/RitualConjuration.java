@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.registry.ModCreatures;
 
 import net.minecraft.advancements.CriteriaTriggers;
@@ -30,7 +31,7 @@ public final class RitualConjuration {
                 && box.maxX <= border.getMaxX()
                 && box.minZ >= border.getMinZ()
                 && box.maxZ <= border.getMaxZ()
-                && world.hasChunksAt(
+                && LoadedChunks.cover(world,
                         new BlockPos(box.minX, box.minY, box.minZ),
                         new BlockPos(
                                 Math.nextDown(box.maxX),
@@ -54,7 +55,7 @@ public final class RitualConjuration {
         if (!effect.conjuration()
                 || world.getDifficulty() == Difficulty.PEACEFUL
                 || world.isOutsideBuildHeight(pos)
-                || !world.hasChunkAt(pos)) return null;
+                || !LoadedChunks.at(world, pos)) return null;
         EntityType<? extends Mob> type =
                 switch (effect) {
                     case CONJURE_WITCH -> EntityType.WITCH;
@@ -118,7 +119,7 @@ public final class RitualConjuration {
         BlockPos center = victim.blockPosition();
         for (BlockPos pos :
                 BlockPos.betweenClosed(center.offset(-2, -2, -2), center.offset(2, 2, 2))) {
-            if (!world.hasChunkAt(pos) || !(world.getBlockEntity(pos) instanceof GlyphTile tile))
+            if (!LoadedChunks.at(world, pos) || !(world.getBlockEntity(pos) instanceof GlyphTile tile))
                 continue;
             for (RitualEffect effect : effects) {
                 if (tile.running()) break;

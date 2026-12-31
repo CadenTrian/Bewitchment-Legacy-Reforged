@@ -51,13 +51,13 @@ public class GrimoireMagiaItem extends Item {
         return name.equalsIgnoreCase("The Grimoire of Alice") || name.equalsIgnoreCase("Grimoire of Alice");
     }
     @Override public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items) {
-        if (!allowdedIn(tab)) return;
+        if (!allowedIn(tab)) return;
         for (int amount : new int[]{0, CAPACITY}) { ItemStack stack = new ItemStack(this); setPower(stack, amount); items.add(stack); }
     }
     @Override public boolean isBarVisible(ItemStack stack) { return power(stack) < capacity(stack); }
     @Override public int getBarWidth(ItemStack stack) { return Math.round(13.0F * power(stack) / capacity(stack)); }
     @Override public int getBarColor(ItemStack stack) { return net.minecraft.util.Mth.hsvToRgb((float) power(stack) / capacity(stack) / 3, 1, 1); }
     @Override public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> lines, TooltipFlag flag) {
-        lines.add(new TranslatableComponent("tooltip.bewitchment.grimoire_magia", power(stack), capacity(stack)));
+        lines.add(Component.translatable("tooltip.bewitchment.grimoire_magia", power(stack), capacity(stack)));
     }
 }

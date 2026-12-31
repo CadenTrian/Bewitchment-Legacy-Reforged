@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "credit": "Model made by Ingoleth",
   "parent": "minecraft:block/block",
   "textures": {

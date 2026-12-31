@@ -2,8 +2,9 @@
     "pages":  [
                   {
                       "item":  "bewitchment:bafometyr_spawn_egg",
+                      "title":  "Bafometyrs",
                       "type":  "patchouli:spotlight",
-                      "text":  "Bafometyrs are fire-immune demons that spawn rarely in Nether biome types at monster weight one. The original group range is zero to one, so a selected group can produce no creature. There is no extra darkness check; normal placement, collision and non-Peaceful difficulty rules still apply. Set bafometyrWeight to zero and restart to disable natural spawning."
+                      "text":  "Bafometyrs are fireproof demons. They spawn rarely in Nether biomes at weight 1. A group can contain zero or one, even after selection. They need clear space and valid ground outside Peaceful, in any light. Set bafometyrWeight to 0 and restart to disable natural spawns."
                   },
                   {
                       "text":  "They have thirty health, two attack damage, one armor, one armor toughness and 0.3 knockback resistance. Melee attempts swing the main hand and ignite living targets for twenty-five seconds before damage is attempted, as in the legacy code. A rejected damage attempt can therefore still ignite its target.",

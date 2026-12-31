@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:wither_skeleton_skull",
+                      "title":  "Conjure Wither",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw all three rings with Fiery Chalk. Offer an Athame, one Wither Skeleton Skull, four Soul Sand, three Wormwood and one Ectoplasm, each separately. These fill all ten offering slots. Keep enough clear, dry height above the focal center for the Wither."
                   },

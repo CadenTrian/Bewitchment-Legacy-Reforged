@@ -20,7 +20,7 @@ public final class PurifyingEarthBlock extends Block {
                 entity.getType().is(WEREWOLVES), entity.getType().is(MaterialEffects.COLD_IRON_WEAK), entity.isOnFire())) entity.setSecondsOnFire(25);
         super.stepOn(world, pos, state, entity);
     }
-    @Override public void animateTick(BlockState state, Level world, BlockPos pos, java.util.Random random) {
+    @Override public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
         for (int i = 0; i < 16; i++) if (random.nextBoolean()) world.addParticle(
                 new net.minecraft.core.particles.DustParticleOptions(new com.mojang.math.Vector3f(1, 1, 1), 1),
                 pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(), pos.getZ() + random.nextDouble(), 0, 0, 0);

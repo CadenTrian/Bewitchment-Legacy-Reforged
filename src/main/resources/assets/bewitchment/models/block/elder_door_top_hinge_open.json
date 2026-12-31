@@ -1,0 +1,8 @@
+{
+  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/door_top_right_open",
+  "textures": {
+    "top": "bewitchment:block/elder_door_top",
+    "bottom": "bewitchment:block/elder_door_bottom"
+  }
+}

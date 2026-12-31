@@ -13,7 +13,7 @@ public final class ImpConjurationTrigger {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
         if (event.isCanceled()) return;
-        var victim = event.getEntityLiving();
+        var victim = event.getEntity();
         if (victim instanceof Chicken)
             RitualConjuration.sacrifice(victim, RitualEffect.CONJURE_IMP);
     }

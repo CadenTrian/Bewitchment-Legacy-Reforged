@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:white_sage",
+                      "title":  "Return to Sender",
                       "type":  "patchouli:spotlight",
                       "text":  "Return to Sender is a positive greater ward stored in curse state. It has no periodic potion effect. Its saved duration ticks down like other curses, pauses offline and survives respawn. Purity preserves it. Operators can grant it with /curse \u003cplayer\u003e add bewitchment:return_to_sender \u003cdays\u003e."
                   },

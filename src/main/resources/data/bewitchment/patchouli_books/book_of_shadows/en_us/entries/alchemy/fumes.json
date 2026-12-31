@@ -2,12 +2,13 @@
     "pages":  [
       {
         "item": "bewitchment:liquid_witchcraft",
+        "title": "Witchcraft and Fumes",
         "type": "patchouli:spotlight",
         "text": "Burn Mandrake Root in a Witches' Oven with an Empty Jar available. It produces Wood Ash and has a 75 percent chance to bottle Liquid Witchcraft. This is a foundation for altars, shelves and magical threads."
       },
       {
         "type": "patchouli:text",
-        "text": "With an Empty Jar in the oven, each sapling has a 75% chance to yield a fume alongside Wood Ash. Oak and Dark Oak give Oak Spirit, Birch gives Birch Soul, Spruce gives Spruce Heart, Acacia gives Acacia Resin and Jungle gives Cloudy Oil."
+        "text": "With an Empty Jar in the oven, each sapling listed here has a 75% chance to yield a fume alongside Wood Ash. Oak and Dark Oak give Oak Spirit, Birch gives Birch Soul, Spruce gives Spruce Heart, Acacia gives Acacia Resin and Jungle gives Cloudy Oil."
       },
       {
         "type": "patchouli:text",

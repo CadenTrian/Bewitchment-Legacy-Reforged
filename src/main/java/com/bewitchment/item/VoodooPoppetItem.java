@@ -1,9 +1,10 @@
 package com.bewitchment.item;
 
+import net.minecraft.network.chat.Component;
+
 import com.bewitchment.api.event.VoodooEvent;
 import com.bewitchment.registry.ModItems;
 
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.*;
@@ -45,7 +46,7 @@ public final class VoodooPoppetItem extends PoppetItem {
     }
 
     private static void message(Player player, String key) {
-        player.displayClientMessage(new TranslatableComponent("poppet." + key), true);
+        player.displayClientMessage(Component.translatable("poppet." + key), true);
     }
 
     @Override

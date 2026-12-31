@@ -66,9 +66,9 @@ public class DemonEntity extends Monster implements Merchant {
     public int attackTimer(){return attackTimer;}
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor world,DifficultyInstance difficulty,MobSpawnType reason,SpawnGroupData data,CompoundTag tag){
         entityData.set(SKIN,random.nextInt(4));
-        MutableComponent name=new TextComponent("");
-        if(random.nextInt(3)==0)name.append(new TranslatableComponent("entity.bewitchment.prefix."+random.nextInt(102))).append(" ");
-        name.append(new TranslatableComponent("entity.bewitchment.given_name."+random.nextInt(518)));setCustomName(name);
+        MutableComponent name=Component.empty();
+        if(random.nextInt(3)==0)name.append(Component.translatable("entity.bewitchment.prefix."+random.nextInt(102))).append(" ");
+        name.append(Component.translatable("entity.bewitchment.given_name."+random.nextInt(518)));setCustomName(name);
         return super.finalizeSpawn(world,difficulty,reason,data,tag);
     }
     private boolean prey(LivingEntity target){return buyer==null && target!=this && target.isAlive() && !(target instanceof Player && ((Player)target).isCreative()) && !target.isSpectator()

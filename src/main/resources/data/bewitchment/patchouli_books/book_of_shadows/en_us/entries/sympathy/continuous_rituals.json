@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:focal_chalk",
+                      "title":  "Continuous Rituals",
                       "type":  "patchouli:spotlight",
                       "text":  "Sands of Time and Perception keep working while power, circles and the living caster remain available. They consume offerings immediately after a successful startup payment. Failed activation keeps the offerings in the focal glyph. There is no completion item or automatic time limit."
                   },

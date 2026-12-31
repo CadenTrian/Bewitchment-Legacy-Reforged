@@ -1,5 +1,6 @@
 package com.bewitchment.entity;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.item.*;
 import com.bewitchment.machine.AltarTile;
 import com.bewitchment.registry.ModBrooms;
@@ -219,7 +220,7 @@ public final class BroomEntity extends Entity {
                 && box.maxX <= world.getWorldBorder().getMaxX()
                 && box.minZ >= world.getWorldBorder().getMinZ()
                 && box.maxZ <= world.getWorldBorder().getMaxZ()
-                && world.hasChunksAt(
+                && LoadedChunks.cover(world,
                         new BlockPos(box.minX - 1, box.minY - 1, box.minZ - 1),
                         new BlockPos(box.maxX + 1, box.maxY + 1, box.maxZ + 1));
     }

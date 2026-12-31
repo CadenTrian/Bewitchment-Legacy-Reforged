@@ -2,21 +2,23 @@ package com.bewitchment.world;
 
 import com.bewitchment.config.StructureGenerationConfig;
 import com.bewitchment.world.LegacyStructureRules.Kind;
+import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -25,24 +27,27 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureEntityInfo;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.BiomeDictionary;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
+
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
-import java.util.Random;
 
 public final class LegacyStructureGeneration {
     private static final String NAME = "legacy_surface_structures";
+    private static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =
+            DeferredRegister.create(Registry.STRUCTURE_PROCESSOR_REGISTRY, "bewitchment");
+    private static final RegistryObject<StructureProcessorType<FrameAnchor>> FRAME_ANCHOR =
+            PROCESSORS.register("frame_anchor", () -> () -> FrameAnchor.CODEC);
     private static final DeferredRegister<Feature<?>> FEATURES =
             DeferredRegister.create(ForgeRegistries.FEATURES, "bewitchment");
     private static final DeferredRegister<ConfiguredFeature<?, ?>> CONFIGURED =
@@ -63,27 +68,41 @@ public final class LegacyStructureGeneration {
     static final RegistryObject<StructureSafeLakes> SAFE_LAKE =
             FEATURES.register("structure_safe_lake", StructureSafeLakes::new);
 
-    public static void register(IEventBus bus) {
+    public static void register(FMLJavaModLoadingContext context) {
+        var bus = context.getModEventBus();
+        PROCESSORS.register(bus);
         FEATURES.register(bus);
         CONFIGURED.register(bus);
         PLACEMENTS.register(bus);
-        ModLoadingContext.get()
-                .registerConfig(
-                        ModConfig.Type.COMMON,
-                        StructureGenerationConfig.SPEC,
-                        "bewitchment-structures.toml");
-        MinecraftForge.EVENT_BUS.addListener(EventPriority.LOW, LegacyStructureGeneration::biomes);
+        context.registerConfig(
+                ModConfig.Type.COMMON,
+                StructureGenerationConfig.SPEC,
+                "bewitchment-structures.toml");
     }
 
-    private static void biomes(BiomeLoadingEvent event) {
-        for (var stage : GenerationStep.Decoration.values())
-            event.getGeneration().getFeatures(stage).replaceAll(SAFE_LAKE.get()::protect);
-        // Share one placement across all biomes. Runtime checks use the two actual surface biomes
-        // and keep this last, after trees, moss, and other vegetation.
-        event.getGeneration()
-                .addFeature(
-                        GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
-                        Holder.direct(PLACED.get()));
+    // Forge transforms the entity position, but old structures also store a hanging entity's
+    // absolute attachment coordinates. Minecraft 1.19 validates those while loading the entity.
+    private static final class FrameAnchor extends StructureProcessor {
+        static final FrameAnchor INSTANCE = new FrameAnchor();
+        static final Codec<FrameAnchor> CODEC = Codec.unit(INSTANCE);
+
+        @Override
+        public StructureEntityInfo processEntity(
+                LevelReader level, BlockPos origin, StructureEntityInfo raw, StructureEntityInfo placed,
+                StructurePlaceSettings settings, StructureTemplate template) {
+            if (!"minecraft:item_frame".equals(placed.nbt.getString("id"))) return placed;
+            // Never mutate the cached template. Multiple chunks may place it concurrently.
+            var tag = placed.nbt.copy();
+            tag.putInt("TileX", placed.blockPos.getX());
+            tag.putInt("TileY", placed.blockPos.getY());
+            tag.putInt("TileZ", placed.blockPos.getZ());
+            return new StructureEntityInfo(placed.pos, placed.blockPos, tag);
+        }
+
+        @Override
+        protected StructureProcessorType<?> getType() {
+            return FRAME_ANCHOR.get();
+        }
     }
 
     private static final class SurfaceStructures extends Feature<NoneFeatureConfiguration> {
@@ -105,7 +124,7 @@ public final class LegacyStructureGeneration {
     }
 
     static boolean generate(
-            WorldGenLevel world, BlockPos origin, Random random, StructurePlacementData data) {
+            WorldGenLevel world, BlockPos origin, RandomSource random, StructurePlacementData data) {
         int x = origin.getX() & ~15;
         int z = origin.getZ() & ~15;
         boolean placed = false;
@@ -114,37 +133,30 @@ public final class LegacyStructureGeneration {
             int y = ground(world, x, z);
             if (y == -1) continue;
             BlockPos pos = new BlockPos(x, y, z);
-            ResourceKey<Biome> biome = biome(world, pos);
+            Holder<Biome> biome = biome(world, pos);
             if (!eligible(biome, kind) || !eligible(biome(world, pos.offset(7, 0, 7)), kind))
                 continue;
             boolean burned = kind == Kind.WICKERMAN && random.nextBoolean();
-            String name = LegacyStructureRules.template(kind, biome.location().toString(), burned);
+            String name = LegacyStructureRules.template(kind, biome.unwrapKey().orElseThrow().location().toString(), burned);
             Rotation rotation = kind == Kind.WICKERMAN ? Rotation.getRandom(random) : Rotation.NONE;
             placed |= placeTemplate(world, random, pos, kind, name, burned, rotation, data);
         }
         return placed;
     }
 
-    private static ResourceKey<Biome> biome(WorldGenLevel world, BlockPos pos) {
-        if (!world.hasChunkAt(pos)) return null;
-        Holder<Biome> biome = world.getBiome(pos);
-        return biome.unwrapKey()
-                .orElseGet(
-                        () ->
-                                world.registryAccess()
-                                        .registryOrThrow(Registry.BIOME_REGISTRY)
-                                        .getResourceKey(biome.value())
-                                        .orElse(null));
+    private static Holder<Biome> biome(WorldGenLevel world, BlockPos pos) {
+        return LoadedChunks.at(world, pos) ? world.getBiome(pos) : null;
     }
 
-    private static boolean eligible(ResourceKey<Biome> key, Kind kind) {
-        return key != null
+    private static boolean eligible(Holder<Biome> biome, Kind kind) {
+        return biome != null
+                && biome.unwrapKey().isPresent()
                 && LegacyStructureRules.eligible(
                         kind,
-                        BiomeDictionary.hasType(key, BiomeDictionary.Type.PLAINS),
-                        BiomeDictionary.hasType(key, BiomeDictionary.Type.FOREST),
-                        BiomeDictionary.hasType(key, BiomeDictionary.Type.BEACH),
-                        key.location().toString());
+                        biome.is(Tags.Biomes.IS_PLAINS),
+                        biome.is(BiomeTags.IS_FOREST),
+                        biome.is(BiomeTags.IS_BEACH),
+                        biome.unwrapKey().orElseThrow().location().toString());
     }
 
     private static int ground(WorldGenLevel world, int x, int z) {
@@ -171,9 +183,16 @@ public final class LegacyStructureGeneration {
                         .isWithinBounds(new BlockPos(bounds.maxX(), bounds.maxY(), bounds.maxZ()));
     }
 
+    static StructurePlaceSettings placementSettings(Rotation rotation) {
+        return new StructurePlaceSettings()
+                .setRotation(rotation)
+                .setIgnoreEntities(false)
+                .addProcessor(FrameAnchor.INSTANCE);
+    }
+
     static boolean placeTemplate(
             WorldGenLevel world,
-            Random random,
+            RandomSource random,
             BlockPos ground,
             Kind kind,
             String name,
@@ -189,11 +208,7 @@ public final class LegacyStructureGeneration {
                 || template.getSize().getX() <= 0
                 || template.getSize().getY() <= 0
                 || template.getSize().getZ() <= 0) return false;
-        var settings =
-                new StructurePlaceSettings()
-                        .setRotation(rotation)
-                        .setIgnoreEntities(false)
-                        .setRandom(random);
+        var settings = placementSettings(rotation).setRandom(random);
         BlockPos base = ground.above(LegacyStructureRules.offset(kind, burned));
         BoundingBox bounds = template.getBoundingBox(settings, base);
         if (!writable(world, bounds)) return false;
@@ -240,7 +255,7 @@ public final class LegacyStructureGeneration {
                         .add(base.getX(), base.getY(), base.getZ());
         BlockPos block = new BlockPos(pos);
         if (world.isOutsideBuildHeight(block)
-                || !world.hasChunkAt(block)
+                || !LoadedChunks.at(world, block)
                 || !settings.getBoundingBox().isInside(block)) return;
         Entity entity = type.create(world.getLevel());
         if (entity == null) return;

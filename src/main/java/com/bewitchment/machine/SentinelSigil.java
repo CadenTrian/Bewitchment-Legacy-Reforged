@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.entity.GhostEntity;
 import com.bewitchment.registry.ModCreatures;
 
@@ -74,7 +75,7 @@ public final class SentinelSigil {
                                     world.getWorldBorder().getMaxX(),
                                     world.getWorldBorder().getMinZ(),
                                     world.getWorldBorder().getMaxZ())
-                            || !world.hasChunksAt(
+                            || !LoadedChunks.cover(world,
                                     new BlockPos(box.minX, box.minY, box.minZ),
                                     new BlockPos(box.maxX, box.maxY, box.maxZ))) return false;
                     // Ghosts phase through terrain; no solid-block or fluid rejection is needed.

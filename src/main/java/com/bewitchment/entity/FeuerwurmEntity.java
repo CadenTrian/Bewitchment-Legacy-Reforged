@@ -1,6 +1,7 @@
 package com.bewitchment.entity;
 
 import com.bewitchment.registry.ModClothing;
+import com.bewitchment.registry.ModCreatures;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -100,13 +101,11 @@ public final class FeuerwurmEntity extends SummonableMonster {
     }
 
     private boolean prey(LivingEntity target) {
-        ResourceLocation id = target.getType().getRegistryName();
         return target != this
                 && !target.getUUID().equals(summoner)
                 && FeuerwurmRules.prey(
                         target instanceof Animal,
-                        ResourceLocation.fromNamespaceAndPath("bewitchment", "hellhound")
-                                .equals(id),
+                        target.getType() == ModCreatures.HELLHOUND.get(),
                         target.fireImmune(),
                         target.getType()
                                 .is(
@@ -170,11 +169,6 @@ public final class FeuerwurmEntity extends SummonableMonster {
     @Override
     protected boolean shouldDropLoot() {
         return !spectral() && super.shouldDropLoot();
-    }
-
-    @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
     }
 
     @Override

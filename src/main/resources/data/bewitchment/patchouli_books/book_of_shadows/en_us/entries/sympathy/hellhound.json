@@ -2,8 +2,9 @@
     "pages":  [
                   {
                       "item":  "bewitchment:hellhound_horn",
+                      "title":  "Hellhounds",
                       "type":  "patchouli:spotlight",
-                      "text":  "Hellhounds are fast, hostile demons with four original skins. They spawn in Nether-type biomes in ultrawarm dimensions, with weight six and groups of one to three. Natural spawning needs non-Peaceful difficulty and valid ground, but not darkness. Set hellhoundWeight to zero in bewitchment-creatures.toml and restart to disable natural spawns."
+                      "text":  "Hellhounds are fast, hostile demons with four skins. In Nether biomes of ultrawarm dimensions, groups of 1 to 3 spawn at weight 6. They need valid ground outside Peaceful, in any light. Set hellhoundWeight to 0 in bewitchment-creatures.toml and restart to disable natural spawns."
                   },
                   {
                       "text":  "They have twenty health, four base damage, two and a quarter armor and one armor toughness. A successful bite applies Slowness II for five seconds and ignites the victim for three seconds. The jaw opens briefly with the attack. Fire, lava damage, Poison, Wither and falls do not harm Hellhounds.",

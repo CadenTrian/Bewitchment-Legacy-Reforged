@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.Bewitchment;
 import com.bewitchment.item.PoppetItem;
 
@@ -7,7 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraftforge.event.world.WorldEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -50,7 +51,7 @@ public final class PoppetShelfNetwork {
         Set<BlockPos> shelves = LOADED.get(world);
         if (shelves == null) return null;
         for (BlockPos pos : new ArrayList<>(shelves)) {
-            if (!world.hasChunkAt(pos)) {
+            if (!LoadedChunks.at(world, pos)) {
                 remove(world, pos);
                 continue;
             }
@@ -66,7 +67,7 @@ public final class PoppetShelfNetwork {
                                 && LOADED.get(world) == shelves
                                 && shelves.contains(pos)
                                 && !shelf.isRemoved()
-                                && world.hasChunkAt(pos)
+                                && LoadedChunks.at(world, pos)
                                 && world.getBlockEntity(pos) == shelf
                                 && payment.getAsBoolean();
             }
@@ -75,9 +76,9 @@ public final class PoppetShelfNetwork {
     }
 
     @SubscribeEvent
-    public static void unload(WorldEvent.Unload event) {
-        if (event.getWorld() instanceof Level && !((Level) event.getWorld()).isClientSide)
-            LOADED.remove(event.getWorld());
+    public static void unload(LevelEvent.Unload event) {
+        if (event.getLevel() instanceof Level && !((Level) event.getLevel()).isClientSide)
+            LOADED.remove(event.getLevel());
     }
 
     private PoppetShelfNetwork() {}

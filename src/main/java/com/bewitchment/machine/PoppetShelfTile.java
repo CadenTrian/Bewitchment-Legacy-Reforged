@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
@@ -120,7 +121,7 @@ public final class PoppetShelfTile extends BlockEntity {
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> cap, Direction side) {
-        if (!isRemoved() && cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+        if (!isRemoved() && cap == ForgeCapabilities.ITEM_HANDLER)
             return capability.cast();
         return super.getCapability(cap, side);
     }

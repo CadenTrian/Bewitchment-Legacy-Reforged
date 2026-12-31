@@ -14,13 +14,12 @@ public final class ModVillagers {
     public static final DeferredRegister<PoiType> POIS =
             DeferredRegister.create(ForgeRegistries.POI_TYPES, "bewitchment");
     public static final DeferredRegister<VillagerProfession> PROFESSIONS =
-            DeferredRegister.create(ForgeRegistries.PROFESSIONS, "bewitchment");
+            DeferredRegister.create(ForgeRegistries.VILLAGER_PROFESSIONS, "bewitchment");
     public static final RegistryObject<PoiType> HEDGE_POI =
             POIS.register(
                     "hedge_witch",
                     () ->
                             new PoiType(
-                                    "bewitchment:hedge_witch",
                                     ImmutableSet.copyOf(
                                             ModBlocks.BRAZIER
                                                     .get()
@@ -34,7 +33,8 @@ public final class ModVillagers {
                     () ->
                             new VillagerProfession(
                                     "bewitchment:hedge_witch",
-                                    HEDGE_POI.get(),
+                                    holder -> holder.is(HEDGE_POI.getKey()),
+                                    holder -> holder.is(HEDGE_POI.getKey()),
                                     ImmutableSet.of(),
                                     ImmutableSet.of(),
                                     SoundEvents.VILLAGER_WORK_CLERIC));
@@ -43,7 +43,6 @@ public final class ModVillagers {
                     "alchemist",
                     () ->
                             new PoiType(
-                                    "bewitchment:alchemist",
                                     ImmutableSet.copyOf(
                                             ModBlocks.DISTILLERY
                                                     .get()
@@ -57,7 +56,8 @@ public final class ModVillagers {
                     () ->
                             new VillagerProfession(
                                     "bewitchment:alchemist",
-                                    ALCHEMY_POI.get(),
+                                    holder -> holder.is(ALCHEMY_POI.getKey()),
+                                    holder -> holder.is(ALCHEMY_POI.getKey()),
                                     ImmutableSet.of(),
                                     ImmutableSet.of(),
                                     SoundEvents.VILLAGER_WORK_CLERIC));

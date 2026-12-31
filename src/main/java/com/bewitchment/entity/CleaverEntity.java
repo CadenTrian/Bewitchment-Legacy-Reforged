@@ -7,6 +7,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.*;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.*;
@@ -76,14 +77,14 @@ public final class CleaverEntity extends SummonableMonster {
             CompoundTag tag) {
         data = super.finalizeSpawn(world, difficulty, reason, data, tag);
         entityData.set(SKIN, random.nextInt(2));
-        populateDefaultEquipmentSlots(difficulty);
-        populateDefaultEquipmentEnchantments(difficulty);
+        populateDefaultEquipmentSlots(random, difficulty);
+        populateDefaultEquipmentEnchantments(random, difficulty);
         return data;
     }
 
     @Override
-    protected void populateDefaultEquipmentSlots(DifficultyInstance difficulty) {
-        super.populateDefaultEquipmentSlots(difficulty);
+    protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance difficulty) {
+        super.populateDefaultEquipmentSlots(random, difficulty);
         setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.CLEAVER_SWORD.get()));
         setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.GOLDEN_HELMET));
         setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.GOLDEN_CHESTPLATE));
@@ -118,9 +119,7 @@ public final class CleaverEntity extends SummonableMonster {
                 && BafometyrRules.prey(
                         target instanceof Player,
                         target instanceof FeuerwurmEntity
-                                || net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                                                "bewitchment", "hellhound")
-                                        .equals(target.getType().getRegistryName())
+                                || target.getType() == ModCreatures.HELLHOUND.get()
                                 || target instanceof BafometyrEntity,
                         target.fireImmune(),
                         target.getType()
@@ -224,11 +223,6 @@ public final class CleaverEntity extends SummonableMonster {
     @Override
     protected boolean shouldDropLoot() {
         return !spectral() && super.shouldDropLoot();
-    }
-
-    @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
     }
 
     @Override

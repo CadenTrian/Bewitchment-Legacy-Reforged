@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:elder_sapling",
+                      "title":  "Witch Trees",
                       "type":  "patchouli:spotlight",
                       "text":  "Look for rare Elder, Juniper and Cypress trees in suitable newly generated chunks. Gather saplings and grow your own supply of wood, leaves and oven ingredients. Their planks support familiar building recipes."
                   },

@@ -70,7 +70,7 @@ public final class RuinEffect extends TerrainBrewEffect {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.WorldTickEvent event) {
+    public static void tick(TickEvent.LevelTickEvent event) {
         BrewTerrain.tick(
                 event,
                 RuinEffect::work,

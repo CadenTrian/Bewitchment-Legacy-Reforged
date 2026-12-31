@@ -1,7 +1,7 @@
 {
     "variants":  {
                      "":  {
-                              "model":  "minecraft:block/dandelion"
+                              "model":  "bewitchment:block/flower_siphoning_dandelion"
                           }
                  }
 }

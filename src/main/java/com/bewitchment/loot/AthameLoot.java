@@ -25,7 +25,7 @@ public final class AthameLoot {
     }
 
     private static void drops(LivingDropsEvent event) {
-        LivingEntity victim = event.getEntityLiving();
+        LivingEntity victim = event.getEntity();
         if (victim instanceof com.bewitchment.entity.SpectralCreature summon && summon.spectral())
             return;
         Entity source = event.getSource().getEntity();
@@ -184,20 +184,23 @@ public final class AthameLoot {
                 event,
                 item,
                 AthameRolls.material(
-                        event.getEntityLiving().getRandom(), max, event.getLootingLevel()));
+                        event.getEntity().getRandom(), max, event.getLootingLevel()));
     }
 
     private static void head(LivingDropsEvent event, Item item) {
         spawn(
                 event,
                 item,
-                AthameRolls.head(event.getEntityLiving().getRandom(), event.getLootingLevel()));
+                AthameRolls.head(event.getEntity().getRandom(), event.getLootingLevel()));
     }
 
     private static void spawn(LivingDropsEvent event, Item item, int count) {
-        LivingEntity victim = event.getEntityLiving();
+        LivingEntity victim = event.getEntity();
         while (count > 0) {
-            int size = Math.min(count, item.getMaxStackSize());
+            var drop = new ItemStack(item);
+            int size = Math.min(count, drop.getMaxStackSize());
+            if (size <= 0) return;
+            drop.setCount(size);
             event.getDrops()
                     .add(
                             new ItemEntity(
@@ -205,7 +208,7 @@ public final class AthameLoot {
                                     victim.getX(),
                                     victim.getY() + 0.5,
                                     victim.getZ(),
-                                    new ItemStack(item, size)));
+                                    drop));
             count -= size;
         }
     }

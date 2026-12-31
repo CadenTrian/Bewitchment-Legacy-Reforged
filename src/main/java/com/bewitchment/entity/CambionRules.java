@@ -1,6 +1,7 @@
 package com.bewitchment.entity;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Spider;
@@ -51,6 +52,6 @@ public final class CambionRules {
                 || target instanceof Zombie
                 || target instanceof Skeleton
                 || target instanceof Spider
-                || futurePrey(target.getType().getRegistryName());
+                || futurePrey(EntityType.getKey(target.getType()));
     }
 }

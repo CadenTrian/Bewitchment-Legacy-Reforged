@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -46,7 +47,7 @@ public final class PesticideEffect extends TerrainBrewEffect {
                 amplifier,
                 new BrewTerrain.Terrain() {
                     public boolean loaded(BlockPos pos) {
-                        return world.hasChunkAt(pos);
+                        return LoadedChunks.at(world, pos);
                     }
 
                     public boolean insideBorder(BlockPos pos) {

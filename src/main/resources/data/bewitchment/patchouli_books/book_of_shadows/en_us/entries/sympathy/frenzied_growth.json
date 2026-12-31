@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:elder_sapling",
+                      "title":  "Frenzied Growth",
                       "type":  "patchouli:spotlight",
                       "text":  "Use small and medium white circles. Offer two Oak Apple Galls, two Vines and two Ink Sacs separately. The Ink Sacs preserve the original recipe\u0027s actual dye metadata. Start for 550 power, or 467 with Hecate\u0027s Visage, then pay 40 each second for five seconds."
                   },

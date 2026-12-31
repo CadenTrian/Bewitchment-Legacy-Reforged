@@ -9,7 +9,6 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
-import net.minecraftforge.registries.ForgeRegistryEntry;
 
 public final class OvenRecipe implements Recipe<SimpleContainer> {
     public static final RecipeType<OvenRecipe> TYPE = ModMachines.OVEN_TYPE.get();
@@ -36,7 +35,7 @@ public final class OvenRecipe implements Recipe<SimpleContainer> {
     @Override public RecipeType<?> getType() { return TYPE; }
     @Override public boolean isSpecial() { return true; }
 
-    public static final class Serializer extends ForgeRegistryEntry<RecipeSerializer<?>> implements RecipeSerializer<OvenRecipe> {
+    public static final class Serializer implements RecipeSerializer<OvenRecipe> {
         @Override public OvenRecipe fromJson(ResourceLocation id, JsonObject json) {
             return new OvenRecipe(id, Ingredient.fromJson(json.get("ingredient")), ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result")),
                     json.has("byproduct") ? ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "byproduct")) : ItemStack.EMPTY,

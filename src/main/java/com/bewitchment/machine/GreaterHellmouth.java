@@ -1,5 +1,7 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.util.RandomSource;
 import com.bewitchment.registry.ModCreatures;
 
 import net.minecraft.core.BlockPos;
@@ -52,7 +54,7 @@ public final class GreaterHellmouth {
         }
     }
 
-    static <T> List<T> plan(Random random, IntFunction<T> create, BiPredicate<T, List<T>> place) {
+    static <T> List<T> plan(RandomSource random, IntFunction<T> create, BiPredicate<T, List<T>> place) {
         List<T> planned = new ArrayList<>();
         // Preserve the rerolled bound, including after failed candidates.
         for (int i = 0; i < random.nextInt(6) + 1; i++) {
@@ -94,8 +96,8 @@ public final class GreaterHellmouth {
     public static void verifyPool() {
         for (int i = 0; i < 6; i++) {
             EntityType<?> type = type(i);
-            if (type.getRegistryName() == null
-                    || !type.getRegistryName().getPath().equals(id(i))
+            if (ForgeRegistries.ENTITY_TYPES.getKey(type) == null
+                    || !ForgeRegistries.ENTITY_TYPES.getKey(type).getPath().equals(id(i))
                     || !net.minecraft.world.entity.ai.attributes.DefaultAttributes.hasSupplier(
                             type))
                 throw new IllegalStateException("Invalid Greater Hellmouth creature slot " + i);

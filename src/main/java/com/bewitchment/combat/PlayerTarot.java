@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import net.minecraft.network.chat.Component;
 import com.bewitchment.machine.TarotCompanions;
 import com.bewitchment.machine.TarotHistory;
 import com.bewitchment.machine.TarotProtection;
@@ -8,8 +9,6 @@ import com.bewitchment.registry.ModClothing;
 import com.bewitchment.registry.ModCreatures;
 import com.bewitchment.world.DemonPledges;
 
-import net.minecraft.network.chat.TextComponent;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.stats.Stats;
@@ -58,7 +57,7 @@ public final class PlayerTarot {
                                 String[] armor = new String[4];
                                 for (int i = 0; i < slots.length; i++) {
                                     ItemStack stack = target.getItemBySlot(slots[i]);
-                                    ResourceLocation key = stack.getItem().getRegistryName();
+                                    ResourceLocation key = ForgeRegistries.ITEMS.getKey(stack.getItem());
                                     armor[i] =
                                             stack.isEmpty() || key == null ? null : key.toString();
                                 }
@@ -89,7 +88,7 @@ public final class PlayerTarot {
                                     case MONSTER_KILLS:
                                         count[0] =
                                                 TarotHistory.monsterKills(
-                                                        ForgeRegistries.ENTITIES.getValues(),
+                                                        ForgeRegistries.ENTITY_TYPES.getValues(),
                                                         type ->
                                                                 target.getStats()
                                                                         .getValue(
@@ -186,9 +185,9 @@ public final class PlayerTarot {
                         });
         // Resolve display names from the online player, never from untrusted boundName NBT.
         reader.displayClientMessage(
-                new TranslatableComponent(
+                Component.translatable(
                         "tarot.bewitchment." + outcome,
-                        target == null ? new TextComponent("") : target.getDisplayName(),
+                        target == null ? Component.literal("") : target.getDisplayName(),
                         count[0]),
                 true);
     }

@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:werewolf_spawn_egg",
+                      "title":  "Werewolves",
                       "type":  "patchouli:spotlight",
                       "text":  "Werewolves spawn on full-moon nights in Forest, Coniferous, Snowy, Spooky and Magical biome types, at monster weight one and groups of one to four. They require valid ground and enough room for their tall body, but no extra darkness check. Set werewolfWeight to zero and restart to disable natural spawning."
                   },
@@ -14,7 +15,7 @@
                       "type":  "patchouli:text"
                   },
                   {
-                      "text":  "They hunt players, villagers, illagers, witches, iron golems, livestock, horses and Cambions. Cambions also hunt Werewolves. They leap and alert allies when hurt. Besmirched and Green Witch clothing do not pacify them. Werewolves are living creatures, not demons or spirits; ordinary fire, poison, fall and drowning rules apply.",
+                      "text":  "They hunt players, villagers, illagers, witches, iron golems, livestock, horses and Cambions. Cambions also hunt Werewolves. They leap and alert allies when hurt. Besmirched and Hedgewitch clothing do not pacify them. Werewolves are living creatures, not demons or spirits; ordinary fire, poison, fall and drowning rules apply.",
                       "type":  "patchouli:text"
                   },
                   {

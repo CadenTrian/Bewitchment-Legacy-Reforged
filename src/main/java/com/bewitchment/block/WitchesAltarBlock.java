@@ -1,5 +1,8 @@
 package com.bewitchment.block;
 
+import com.bewitchment.world.LoadedChunks;
+import net.minecraft.network.chat.Component;
+
 import com.bewitchment.machine.AltarTile;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -13,7 +16,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.level.*;
 
 public final class WitchesAltarBlock extends Block implements EntityBlock {
@@ -36,7 +38,7 @@ public final class WitchesAltarBlock extends Block implements EntityBlock {
 
     public static AltarTile core(Level world, BlockPos pos) {
         for (BlockPos p : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 0, 2))) {
-            if (!world.hasChunkAt(p)) continue;
+            if (!LoadedChunks.at(world, p)) continue;
             BlockEntity tile = world.getBlockEntity(p);
             if (tile instanceof AltarTile && ((AltarTile) tile).contains(pos)) return (AltarTile) tile;
         }
@@ -45,7 +47,7 @@ public final class WitchesAltarBlock extends Block implements EntityBlock {
     private boolean rectangle(Level world, BlockPos origin, int width, int depth) {
         for (int x = -1; x <= width; x++) for (int z = -1; z <= depth; z++) {
             BlockPos p = origin.offset(x, 0, z);
-            if (!world.hasChunkAt(p)) return false;
+            if (!LoadedChunks.at(world, p)) return false;
             BlockState s = world.getBlockState(p);
             boolean inside = x >= 0 && x < width && z >= 0 && z < depth;
             if (inside ? !s.is(this) || s.getValue(TYPE) != 0 : s.getBlock() instanceof WitchesAltarBlock) return false;
@@ -61,7 +63,7 @@ public final class WitchesAltarBlock extends Block implements EntityBlock {
         if (tile != null) {
             if (carpet instanceof WoolCarpetBlock && hit.getDirection() == Direction.UP && tile.recolor(stack)
                     && !player.getAbilities().instabuild) stack.shrink(1);
-            if (stack.isEmpty()) player.displayClientMessage(new TranslatableComponent("altar.bewitchment.power", tile.getPower(), tile.getCapacity(), tile.getRegeneration()), true);
+            if (stack.isEmpty()) player.displayClientMessage(Component.translatable("altar.bewitchment.power", tile.getPower(), tile.getCapacity(), tile.getRegeneration()), true);
             return InteractionResult.CONSUME;
         }
         if (carpet instanceof WoolCarpetBlock && hit.getDirection() == Direction.UP) {
@@ -80,7 +82,7 @@ public final class WitchesAltarBlock extends Block implements EntityBlock {
                 }
             }
         }
-        player.displayClientMessage(new TranslatableComponent("altar.bewitchment.form"), true);
+        player.displayClientMessage(Component.translatable("altar.bewitchment.form"), true);
         return InteractionResult.CONSUME;
     }
     @Override public void onRemove(BlockState state, Level world, BlockPos pos, BlockState replacement, boolean moving) {

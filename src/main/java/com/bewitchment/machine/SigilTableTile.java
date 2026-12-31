@@ -16,7 +16,7 @@ public final class SigilTableTile extends BlockEntity implements MenuProvider {
     public SigilTableTile(net.minecraft.core.BlockPos pos, BlockState state) { super(ModMachines.SIGIL_TABLE.get(), pos, state); matrix.addListener(inventory -> setChanged()); }
     public SigilRecipe recipe(){return level==null?null:level.getRecipeManager().getAllRecipesFor(SigilRecipe.TYPE).stream()
         .filter(recipe->recipe.matches(matrix,level)).sorted(java.util.Comparator.comparing(recipe->recipe.getId().toString())).findFirst().orElse(null);}
-    @Override public Component getDisplayName(){return new TranslatableComponent("block.bewitchment.sigil_table");}
+    @Override public Component getDisplayName(){return Component.translatable("block.bewitchment.sigil_table");}
     @Override public AbstractContainerMenu createMenu(int id,Inventory inventory,Player player){return new SigilTableMenu(id,inventory,this);}
     @Override protected void saveAdditional(CompoundTag tag){super.saveAdditional(tag);NonNullList<ItemStack> items=NonNullList.withSize(25,ItemStack.EMPTY);for(int i=0;i<25;i++)items.set(i,matrix.getItem(i));ContainerHelper.saveAllItems(tag,items);}
     @Override public void load(CompoundTag tag){super.load(tag);NonNullList<ItemStack> items=NonNullList.withSize(25,ItemStack.EMPTY);ContainerHelper.loadAllItems(tag,items);for(int i=0;i<25;i++)matrix.setItem(i,items.get(i));}

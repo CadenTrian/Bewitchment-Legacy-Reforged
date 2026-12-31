@@ -2,8 +2,9 @@
     "pages":  [
                   {
                       "item":  "bewitchment:oak_spirit",
+                      "title":  "Call of the Wild",
                       "type":  "patchouli:spotlight",
-                      "text":  "Draw small and medium Normal circles around a focal glyph. Offer one Oak Spirit, one Birch Soul, two Oak Apple Galls and two Grass items, then activate with an empty main hand. Grass means the short grass plant, obtained with shears, not a Grass Block. The ritual lasts ten seconds and costs 780 starting power plus 30 per second: 1080 total before existing modifiers."
+                      "text":  "Draw small and medium Normal circles around a focal glyph. Offer one Oak Spirit, one Birch Soul, two Oak Apple Galls and two Grass plants cut with shears. Use an empty main hand to start. The ten-second rite costs 780 power plus 30 per second, or 1,080 before modifiers."
                   },
                   {
                       "text":  "The original pool has eighteen equal slots: Lizard twice, then Owl, Raven, Snake, Ocelot, Wolf, Parrot, Druden, Werewolf, Horse, Llama, Donkey, Sheep, Cow, Pig, Chicken and Toad. This doubles the Lizard chance. Choices can repeat. Summoned creatures use their normal spawn initialization and behavior; they do not become tame or owned by the caster.",

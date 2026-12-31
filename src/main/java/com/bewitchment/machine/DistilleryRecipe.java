@@ -10,7 +10,6 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.RecipeMatcher;
-import net.minecraftforge.registries.ForgeRegistryEntry;
 import java.util.*;
 
 public final class DistilleryRecipe implements Recipe<SimpleContainer> {
@@ -41,7 +40,7 @@ public final class DistilleryRecipe implements Recipe<SimpleContainer> {
     @Override public RecipeSerializer<?> getSerializer() { return ModMachines.DISTILLERY_RECIPE.get(); }
     @Override public RecipeType<?> getType() { return TYPE; }
     @Override public boolean isSpecial() { return true; }
-    public static final class Serializer extends ForgeRegistryEntry<RecipeSerializer<?>> implements RecipeSerializer<DistilleryRecipe> {
+    public static final class Serializer implements RecipeSerializer<DistilleryRecipe> {
         @Override public DistilleryRecipe fromJson(ResourceLocation id, JsonObject json) {
             NonNullList<Ingredient> inputs = NonNullList.create();
             for (JsonElement input : GsonHelper.getAsJsonArray(json, "ingredients")) inputs.add(Ingredient.fromJson(input));

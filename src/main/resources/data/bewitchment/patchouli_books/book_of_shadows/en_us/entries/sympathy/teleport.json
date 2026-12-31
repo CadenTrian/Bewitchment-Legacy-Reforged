@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:waystone",
+                      "title":  "Teleport",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw a small circle with Phasing Chalk. Offer either one bound Waystone or one bound Taglock. A Waystone targets its saved position; a Taglock targets its living, loaded owner at completion. Both destinations must be in the current dimension."
                   },

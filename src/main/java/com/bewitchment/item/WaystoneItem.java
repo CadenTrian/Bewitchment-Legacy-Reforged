@@ -55,7 +55,7 @@ public final class WaystoneItem extends Item {
     @Override public boolean isFoil(ItemStack stack) { return location(stack)!=null || super.isFoil(stack); }
     @Override public void appendHoverText(ItemStack stack, Level world, List<Component> tooltip, TooltipFlag flag) {
         BlockPos pos=location(stack);
-        tooltip.add(pos==null ? new TranslatableComponent("tooltip.bewitchment.waystone.unbound")
-                : new TranslatableComponent("tooltip.bewitchment.waystone",pos.getX(),pos.getY(),pos.getZ(),dimension(stack).toString()));
+        tooltip.add(pos==null ? Component.translatable("tooltip.bewitchment.waystone.unbound")
+                : Component.translatable("tooltip.bewitchment.waystone",pos.getX(),pos.getY(),pos.getZ(),dimension(stack).toString()));
     }
 }

@@ -19,8 +19,8 @@ public final class HorseshoeEffects {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void hurt(LivingHurtEvent event) {
         if (event.isCanceled()
-                || event.getEntityLiving().level.isClientSide
-                || !(event.getEntityLiving() instanceof Player player)
+                || event.getEntity().level.isClientSide
+                || !(event.getEntity() instanceof Player player)
                 || !Float.isFinite(event.getAmount())
                 || event.getAmount() <= 0
                 || !(event.getSource().getEntity() instanceof LivingEntity attacker)

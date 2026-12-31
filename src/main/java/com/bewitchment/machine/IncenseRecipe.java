@@ -14,7 +14,6 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.RecipeMatcher;
-import net.minecraftforge.registries.ForgeRegistryEntry;
 
 import java.util.*;
 
@@ -90,7 +89,7 @@ public final class IncenseRecipe implements Recipe<SimpleContainer> {
         return true;
     }
 
-    public static final class Serializer extends ForgeRegistryEntry<RecipeSerializer<?>>
+    public static final class Serializer
             implements RecipeSerializer<IncenseRecipe> {
         @Override
         public IncenseRecipe fromJson(ResourceLocation id, JsonObject json) {

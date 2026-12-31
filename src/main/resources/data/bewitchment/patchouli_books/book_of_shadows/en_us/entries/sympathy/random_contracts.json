@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:contract",
+                      "title":  "Random Contracts",
                       "type":  "patchouli:spotlight",
                       "text":  "Operators can use /contract \u003cplayer\u003e random to give one unsigned task selected with equal chances from Berserker, Desiccation, Devouring Rage, Ignition, Salamandrine Tolerance and Mahapadma. Selecting a task does not activate its effect. Sign it and complete its objective before redemption."
                   },

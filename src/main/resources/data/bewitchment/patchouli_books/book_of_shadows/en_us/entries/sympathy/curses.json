@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:taglock",
+                      "title":  "Curses",
                       "type":  "patchouli:spotlight",
                       "text":  "There are five lesser and six greater harmful curses. Return to Sender is a greater ward. Five lesser contracts grant benefits. Timers pause offline. Mahapadma acts once. The rest survive respawn."
                   },

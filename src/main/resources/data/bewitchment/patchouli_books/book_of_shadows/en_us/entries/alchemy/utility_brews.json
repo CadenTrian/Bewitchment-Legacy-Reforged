@@ -6,7 +6,7 @@
     "pages":  [
                   {
                       "type":  "patchouli:text",
-                      "text":  "Seven more instant effects bring cauldron brewing to 63 effects: 25 vanilla and thirty-eight custom. Add Mandrake Root first in a hot, powered water cauldron, then an ingredient below. These recipes have one base tick. Milk Bucket: Absence; Melon Slice: Purification; Fermented Spider Eye: Corruption; Poppy: Sleeping; Toe of Frog: Cursed Leaps; Cloudy Oil: Butterfingers; Tallow: Disrobing."
+                      "text":  "These seven instant brews last one tick. In hot water with altar power, add Mandrake Root, then a Milk Bucket for Absence, Melon Slice for Purification, Fermented Spider Eye for Corruption, Poppy for Sleeping, Toe of Frog for Cursed Leaps, Cloudy Oil for Butterfingers or Tallow for Disrobing. There are 63 effects in all, 25 vanilla and 38 custom."
                   },
                   {
                       "type":  "patchouli:text",

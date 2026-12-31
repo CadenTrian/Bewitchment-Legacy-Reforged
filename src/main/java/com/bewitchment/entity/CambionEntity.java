@@ -104,9 +104,9 @@ public final class CambionEntity extends SummonableMonster {
             setItemSlot(
                     net.minecraft.world.entity.EquipmentSlot.OFFHAND,
                     new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SHIELD));
-        else if (c > 2) populateDefaultEquipmentSlots(difficulty);
+        else if (c > 2) populateDefaultEquipmentSlots(random, difficulty);
         setCanPickUpLoot(random.nextFloat() < .55F * difficulty.getSpecialMultiplier());
-        populateDefaultEquipmentEnchantments(difficulty);
+        populateDefaultEquipmentEnchantments(random, difficulty);
         return data;
     }
 
@@ -207,11 +207,6 @@ public final class CambionEntity extends SummonableMonster {
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
         if (!spectral()) super.dropCustomDeathLoot(source, looting, recentlyHit);
-    }
-
-    @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
     }
 
     @Override

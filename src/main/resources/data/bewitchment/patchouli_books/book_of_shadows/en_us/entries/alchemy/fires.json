@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:bottled_frostfire",
+                      "title":  "Frostfire and Hellfire",
                       "type":  "patchouli:spotlight",
                       "text":  "Use Bottled Frostfire on solid ground to place the flame and recover a Glass Bottle. Drop Raw Iron into the flame to make a Cold Iron Ingot. Iron Ingots won't work."
                   },

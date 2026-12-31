@@ -1,7 +1,10 @@
 package com.bewitchment.world;
 
 import com.bewitchment.registry.ModElder;
+
 import net.minecraft.core.Holder;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -10,13 +13,11 @@ import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSi
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
-import net.minecraft.util.valueproviders.ConstantInt;
-import java.util.Random;
 
 public final class ElderTreeGrower extends AbstractTreeGrower {
     // Only resolved on growth, after the block registry has completed.
     @Override
-    protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(Random random, boolean flowers) {
+    protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
         return Holder.direct(ElderWorldGeneration.TREE.get());
     }
     static ConfiguredFeature<?, ?> createFeature() {

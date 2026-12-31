@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import net.minecraft.util.RandomSource;
 import com.bewitchment.Bewitchment;
 import com.bewitchment.registry.ModEffects;
 import net.minecraft.server.level.ServerPlayer;
@@ -8,12 +9,11 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import java.util.Random;
 
 /** Legacy random horizontal movement, applied once on the authoritative server. */
 @Mod.EventBusSubscriber(modid = Bewitchment.MOD_ID)
 public final class FearMovement {
-    public static Vec3 jitter(Vec3 motion, Random random) {
+    public static Vec3 jitter(Vec3 motion, RandomSource random) {
         return motion.add(random.nextGaussian() / 4.0, 0, random.nextGaussian() / 4.0);
     }
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent event) {

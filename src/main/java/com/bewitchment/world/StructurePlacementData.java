@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.minecraftforge.event.world.WorldEvent;
+import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -42,15 +42,15 @@ public final class StructurePlacementData extends SavedData {
     }
 
     @SubscribeEvent
-    public static void onLoad(WorldEvent.Load event) {
+    public static void onLoad(LevelEvent.Load event) {
         // Resolve SavedData on the server thread before decoration starts on worker threads.
-        if (event.getWorld() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD)
+        if (event.getLevel() instanceof ServerLevel level && level.dimension() == Level.OVERWORLD)
             get(level);
     }
 
     @SubscribeEvent
-    public static synchronized void onUnload(WorldEvent.Unload event) {
-        CACHE.remove(event.getWorld());
+    public static synchronized void onUnload(LevelEvent.Unload event) {
+        CACHE.remove(event.getLevel());
     }
 
     /**

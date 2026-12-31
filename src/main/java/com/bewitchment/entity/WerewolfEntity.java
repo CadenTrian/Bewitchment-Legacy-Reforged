@@ -2,6 +2,7 @@ package com.bewitchment.entity;
 
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraftforge.common.Tags;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -77,24 +78,17 @@ public final class WerewolfEntity extends SummonableMonster {
             SpawnGroupData data,
             CompoundTag tag) {
         data = super.finalizeSpawn(world, difficulty, reason, data, tag);
-        net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> key =
-                world.getBiome(blockPosition()).unwrapKey().orElse(null);
+        var biome = world.getBiome(blockPosition());
         int variant =
                 WerewolfRules.variant(
-                        hasBiome(key, net.minecraftforge.common.BiomeDictionary.Type.SNOWY),
-                        hasBiome(key, net.minecraftforge.common.BiomeDictionary.Type.CONIFEROUS),
-                        hasBiome(key, net.minecraftforge.common.BiomeDictionary.Type.SWAMP),
+                        biome.is(Tags.Biomes.IS_SNOWY),
+                        biome.is(Tags.Biomes.IS_CONIFEROUS),
+                        biome.is(Tags.Biomes.IS_SWAMP),
                         random.nextBoolean());
         if (data instanceof GroupData) variant = ((GroupData) data).variant;
         else data = new GroupData(variant);
         entityData.set(SKIN, WerewolfRules.skin(variant));
         return data;
-    }
-
-    private static boolean hasBiome(
-            net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> key,
-            net.minecraftforge.common.BiomeDictionary.Type type) {
-        return key != null && net.minecraftforge.common.BiomeDictionary.hasType(key, type);
     }
 
     public static final class GroupData implements SpawnGroupData {
@@ -174,11 +168,6 @@ public final class WerewolfEntity extends SummonableMonster {
     @Override
     protected boolean shouldDropLoot() {
         return !spectral() && super.shouldDropLoot();
-    }
-
-    @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
     }
 
     @Override

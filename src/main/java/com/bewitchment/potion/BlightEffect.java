@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -103,7 +103,7 @@ public final class BlightEffect extends TerrainBrewEffect {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.WorldTickEvent event) {
+    public static void tick(TickEvent.LevelTickEvent event) {
         BrewTerrain.tick(
                 event,
                 BlightEffect::work,

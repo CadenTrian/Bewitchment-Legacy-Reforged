@@ -1,5 +1,7 @@
 package com.bewitchment.trade;
 
+import net.minecraft.util.RandomSource;
+
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -43,9 +45,9 @@ public final class VillageTrades {
             default:if(name.startsWith("#"))throw new IllegalArgumentException("Unknown trade pool: "+name);return Collections.singletonList(name);
         }
     }
-    public static int price(Random random,int min,int max){return min==max?min:min+random.nextInt(max-min+1);}
-    public static MerchantOffer offer(Entry entry,int level,Random random){return offer(entry,level,random,key->{ResourceLocation id=ResourceLocation.parse(key);if(!ForgeRegistries.ITEMS.containsKey(id))throw new IllegalStateException("Missing village trade item: "+id);return ForgeRegistries.ITEMS.getValue(id);});}
-    static MerchantOffer offer(Entry entry,int level,Random random,Function<String,Item> items){
+    public static int price(RandomSource random,int min,int max){return min==max?min:min+random.nextInt(max-min+1);}
+    public static MerchantOffer offer(Entry entry,int level,RandomSource random){return offer(entry,level,random,key->{ResourceLocation id=ResourceLocation.parse(key);if(!ForgeRegistries.ITEMS.containsKey(id))throw new IllegalStateException("Missing village trade item: "+id);return ForgeRegistries.ITEMS.getValue(id);});}
+    static MerchantOffer offer(Entry entry,int level,RandomSource random,Function<String,Item> items){
         int amount=price(random,entry.quantityMin,entry.quantityMax);
         List<String> pool=pool(entry.item);String selected=pool.get(pool.size()==1?0:random.nextInt(pool.size()));
         ItemStack goods=new ItemStack(items.apply(id(selected)),amount);

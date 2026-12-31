@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +21,7 @@ public final class EverflameCurse {
         return result;
     }
     private static boolean allowed(ServerLevel world,Player player,BlockPos pos){
-        if(!world.hasChunkAt(pos) || pos.getY()<world.getMinBuildHeight() || pos.getY()>=world.getMaxBuildHeight())return false;
+        if(!LoadedChunks.at(world, pos) || pos.getY()<world.getMinBuildHeight() || pos.getY()>=world.getMaxBuildHeight())return false;
         return eligible(true,world.isEmptyBlock(pos),world.getBlockState(pos.below()).isFlammable(world,pos.below(),Direction.UP),
             player.getAbilities().mayBuild,world.mayInteract(player,pos) && player.mayUseItemAt(pos,Direction.DOWN,ItemStack.EMPTY));
     }

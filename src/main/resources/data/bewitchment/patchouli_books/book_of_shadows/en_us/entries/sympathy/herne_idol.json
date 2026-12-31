@@ -6,6 +6,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:stone_herne_idol",
+                      "title":  "Herne Idol",
                       "type":  "patchouli:spotlight",
                       "text":  "Craft this idol using Liquid Witchcraft and an Arrow, with Stone, Gold, Nether Brick or Scorned Brick as the body material. The following pages show all four recipes."
                   },

@@ -1,11 +1,11 @@
 package com.bewitchment.machine;
 
+import net.minecraft.network.chat.Component;
 import com.bewitchment.item.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -44,7 +44,7 @@ public final class DragonsBloodSigilTile extends BlockEntity {
             case INVALID_TAGLOCK -> "invalid";
             default -> null;
         };
-        if (key != null) player.displayClientMessage(new TranslatableComponent("message.bewitchment.chest_sigil_" + key), true);
+        if (key != null) player.displayClientMessage(Component.translatable("message.bewitchment.chest_sigil_" + key), true);
     }
     public void tick() { if (level != null && !level.isClientSide && sigil.cooldown() > 0) { sigil.tick(); setChanged(); } }
     @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); tag.put("DoorSigil", sigil.save()); }

@@ -3,45 +3,42 @@ package com.bewitchment;
 import com.mojang.logging.LogUtils;
 
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import org.slf4j.Logger;
 
-/** Entry point for Bewitchment Legacy Reforged on Forge 1.18.2. */
+/** Entry point for Bewitchment Legacy Reforged on Forge 1.19.2. */
 @Mod(Bewitchment.MOD_ID)
 public final class Bewitchment {
     public static final String MOD_ID = "bewitchment";
     private static final Logger LOGGER = LogUtils.getLogger();
 
-    public Bewitchment() {
-        var bus = FMLJavaModLoadingContext.get().getModEventBus();
+    public Bewitchment(FMLJavaModLoadingContext context) {
+        var bus = context.getModEventBus();
         com.bewitchment.registry.ModCreatures.init();
         com.bewitchment.registry.ModBrooms.init();
         com.bewitchment.registry.ModEnchantments.ENCHANTMENTS.register(bus);
-        com.bewitchment.world.LegacyStructureGeneration.register(bus);
-        net.minecraftforge.fml.ModLoadingContext.get()
-                .registerConfig(
-                        net.minecraftforge.fml.config.ModConfig.Type.COMMON,
-                        com.bewitchment.config.RitualConfig.SPEC,
-                        "bewitchment-rituals.toml");
+        com.bewitchment.world.LegacyStructureGeneration.register(context);
+        context.registerConfig(
+                ModConfig.Type.COMMON,
+                com.bewitchment.config.RitualConfig.SPEC,
+                "bewitchment-rituals.toml");
         com.bewitchment.machine.CauldronTile.init();
-        com.bewitchment.world.CreatureSpawning.register();
+        com.bewitchment.world.CreatureSpawning.register(context);
         com.bewitchment.registry.ModVillagers.register(bus);
         com.bewitchment.registry.ModEffects.EFFECTS.register(bus);
         bus.addListener(this::curioSlots);
         com.bewitchment.registry.ModSounds.SOUNDS.register(bus);
         com.bewitchment.machine.PlacedItemInteraction.register();
         com.bewitchment.loot.AthameLoot.register();
-        net.minecraftforge.fml.ModLoadingContext.get()
-                .registerConfig(
-                        net.minecraftforge.fml.config.ModConfig.Type.COMMON,
-                        com.bewitchment.config.ToolConfig.SPEC,
-                        "bewitchment-tools.toml");
-        net.minecraftforge.fml.ModLoadingContext.get()
-                .registerConfig(
-                        net.minecraftforge.fml.config.ModConfig.Type.COMMON,
-                        com.bewitchment.world.WorldGenerationConfig.SPEC);
+        context.registerConfig(
+                ModConfig.Type.COMMON,
+                com.bewitchment.config.ToolConfig.SPEC,
+                "bewitchment-tools.toml");
+        context.registerConfig(
+                ModConfig.Type.COMMON, com.bewitchment.world.WorldGenerationConfig.SPEC);
         com.bewitchment.world.ElderWorldGeneration.register(bus);
         com.bewitchment.world.ModOreGeneration.init();
         com.bewitchment.world.CoquinaGeneration.init();
@@ -98,11 +95,10 @@ public final class Bewitchment {
     private void setup(final FMLCommonSetupEvent event) {
         event.enqueueWork(com.bewitchment.world.WorldGenerationConfig::capture);
         event.enqueueWork(com.bewitchment.registry.ModProjectiles::setup);
-        event.enqueueWork(com.bewitchment.world.CreatureSpawning::setup);
         event.enqueueWork(com.bewitchment.registry.ModElder::setup);
         event.enqueueWork(com.bewitchment.registry.ModCypress::setup);
         event.enqueueWork(com.bewitchment.registry.ModDragonTree::setup);
         event.enqueueWork(com.bewitchment.registry.ModJuniper::setup);
-        LOGGER.info("Bewitchment Legacy Reforged 1.18.2 initialized");
+        LOGGER.info("Bewitchment Legacy Reforged 1.19.2 initialized");
     }
 }

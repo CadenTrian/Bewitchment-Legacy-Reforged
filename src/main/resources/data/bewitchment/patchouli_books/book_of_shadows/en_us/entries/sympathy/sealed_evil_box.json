@@ -3,7 +3,7 @@
                   {
                       "item":  "bewitchment:box_of_sealed_evil",
                       "type":  "patchouli:spotlight",
-                      "text":  "Use this box without sneaking to consume one and draw one of twenty-six equally likely outcomes. It works from either hand and is consumed even in creative mode. Sneaking leaves it closed. Outcomes can give treasure, summon attackers or change the world. Noble demon merchants may offer boxes at career level four. Conjure Demon provides ritual access to merchants; creative access and /give also supply boxes."
+                      "text":  "Open a box with either hand for one of 26 equally likely outcomes, from treasure to attackers or changes to the world. Opening consumes it even in Creative. Sneak to keep it closed. Use Conjure Demon to meet traders. Level 4 nobles may sell boxes. Creative and /give also work."
                   },
                   {
                       "text":  "Treasure outcomes include desert-pyramid chest loot, one random restored accessory, one of each block in the Forge ore tag, or a Nether Star. Another gives a blood bottle, heart, random unsigned contract and random skull. Thus each box has a one-in-twenty-six chance to supply a contract, drawn equally from all six tasks.",

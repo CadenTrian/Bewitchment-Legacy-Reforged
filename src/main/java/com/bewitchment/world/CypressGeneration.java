@@ -1,22 +1,23 @@
 package com.bewitchment.world;
 
 import com.bewitchment.registry.ModCypress;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
+
 import net.minecraftforge.registries.RegistryObject;
+
 import java.util.*;
 
 public final class CypressGeneration {
@@ -26,13 +27,11 @@ public final class CypressGeneration {
     public static final RegistryObject<ConfiguredFeature<?, ?>> WILD = ElderWorldGeneration.CONFIGURED.register("cypress_wild", () -> new ConfiguredFeature<>(WILD_FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
     public static final RegistryObject<PlacedFeature> PLACED = ElderWorldGeneration.PLACED.register("cypress_wild", () -> new PlacedFeature(Holder.direct(WILD.get()),
             List.of(InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome())));
-    public static void init() { net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(CypressGeneration::onBiomeLoading); }
-    private static void onBiomeLoading(BiomeLoadingEvent event) {
-        if (event.getCategory() == Biome.BiomeCategory.TAIGA && WorldGenerationConfig.get().allowsBiome(event.getName()))
-            event.getGeneration().addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, Holder.direct(PLACED.get()));
-    }
+    // Called at mod construction to register the static features before registry freeze.
+    public static void init() {}
+
     public static final class Grower extends AbstractTreeGrower {
-        @Override protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(Random random, boolean flowers) { return Holder.direct(TREE.get()); }
+        @Override protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) { return Holder.direct(TREE.get()); }
     }
     private static final class Wild extends Feature<NoneFeatureConfiguration> {
         private Wild() { super(NoneFeatureConfiguration.CODEC); }
@@ -70,7 +69,7 @@ public final class CypressGeneration {
             }
             return true;
         }
-        private static boolean available(WorldGenLevel world, BlockPos pos) { return !world.isOutsideBuildHeight(pos) && world.hasChunkAt(pos); }
+        private static boolean available(WorldGenLevel world, BlockPos pos) { return !world.isOutsideBuildHeight(pos) && LoadedChunks.at(world, pos); }
         private static boolean replaceable(BlockState state) {
             return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.SAPLINGS) || (state.getMaterial().isReplaceable() && state.getFluidState().isEmpty());
         }

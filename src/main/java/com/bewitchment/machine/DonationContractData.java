@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.world.item.*;
 import net.minecraft.nbt.*;
 import java.util.UUID;
@@ -20,13 +21,13 @@ public final class DonationContractData {
         if(!supported(kind) || amounts==null || amounts.length!=size(kind))throw new IllegalArgumentException("Invalid donation task");
         for(int i=0;i<amounts.length;i++)if(!validTotal(kind,i,amounts[i]))throw new IllegalArgumentException("Invalid donation total");
         CompoundTag tag=new CompoundTag();tag.putString("contract",kind.id);ListTag list=new ListTag();
-        for(int i=0;i<size(kind);i++){CompoundTag entry=new CompoundTag();entry.putString("item",ingredient(kind,i).getRegistryName().toString());entry.putInt("amountTotal",amounts[i]);entry.putInt("amountComplete",0);list.add(entry);}tag.put("items",list);return tag;
+        for(int i=0;i<size(kind);i++){CompoundTag entry=new CompoundTag();entry.putString("item",ForgeRegistries.ITEMS.getKey(ingredient(kind,i)).toString());entry.putInt("amountTotal",amounts[i]);entry.putInt("amountComplete",0);list.add(entry);}tag.put("items",list);return tag;
     }
     public static DonationContractData read(CompoundTag tag){
         if(tag==null || !tag.contains("contract",8) || !tag.contains("items",9) || tag.contains("mobsTotal") || tag.contains("mobsComplete"))return null;
         CurseData.Kind kind=CurseData.Kind.fromId(tag.getString("contract"));if(!supported(kind))return null;
         ListTag list=tag.getList("items",10);if(list.size()!=size(kind))return null;int[] totals=new int[size(kind)],done=new int[size(kind)];
-        for(int i=0;i<size(kind);i++){CompoundTag entry=list.getCompound(i);if(!entry.contains("item",8) || !entry.getString("item").equals(ingredient(kind,i).getRegistryName().toString()) || !entry.contains("amountTotal",3) || !entry.contains("amountComplete",3))return null;totals[i]=entry.getInt("amountTotal");done[i]=entry.getInt("amountComplete");if(!validTotal(kind,i,totals[i]) || done[i]<0 || done[i]>totals[i])return null;}
+        for(int i=0;i<size(kind);i++){CompoundTag entry=list.getCompound(i);if(!entry.contains("item",8) || !entry.getString("item").equals(ForgeRegistries.ITEMS.getKey(ingredient(kind,i)).toString()) || !entry.contains("amountTotal",3) || !entry.contains("amountComplete",3))return null;totals[i]=entry.getInt("amountTotal");done[i]=entry.getInt("amountComplete");if(!validTotal(kind,i,totals[i]) || done[i]<0 || done[i]>totals[i])return null;}
         UUID owner=null;String name="";
         if(tag.contains("boundId") || tag.contains("boundName")){if(!tag.contains("boundId",8) || !tag.contains("boundName",8))return null;owner=ChestSigilData.parse(tag.getString("boundId"));name=tag.getString("boundName");if(owner==null || name.isEmpty() || name.length()>64)return null;}
         if(owner==null)for(int progress:done)if(progress!=0)return null;

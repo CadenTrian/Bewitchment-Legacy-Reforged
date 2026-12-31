@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.registry.ModItems;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -15,7 +16,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.*;
 import net.minecraft.world.level.*;
 import net.minecraft.server.level.ServerLevel;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 public final class DragonsBloodLog extends RotatedPillarBlock {
     public static final BooleanProperty NATURAL = BooleanProperty.create("natural");
@@ -37,10 +38,10 @@ public final class DragonsBloodLog extends RotatedPillarBlock {
                     tool.hurtAndBreak(1, player, wearer -> wearer.broadcastBreakEvent(hand));
                     world.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1, 1);
                 });
-    }    @Override public void randomTick(BlockState state, ServerLevel world, BlockPos pos, Random random) {
+    }    @Override public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         if (state.getValue(NATURAL) && state.getValue(SLASHED) && random.nextInt(100) <= 7) {
             BlockPos drop = pos.relative(Direction.from2DDataValue(random.nextInt(4)));
-            if (world.hasChunkAt(drop)) Block.popResource(world, drop, new ItemStack(ModItems.DRAGONS_BLOOD_RESIN.get()));
+            if (LoadedChunks.at(world, drop)) Block.popResource(world, drop, new ItemStack(ModItems.DRAGONS_BLOOD_RESIN.get()));
         }
     }
     @Override public int getFlammability(BlockState state, BlockGetter world, BlockPos pos, Direction face) { return 5; }

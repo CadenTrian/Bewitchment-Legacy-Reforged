@@ -97,27 +97,44 @@ public final class LandscapeRitual {
         return true;
     }
 
+    private static long cellMask(int x, int y, int z) {
+        return 1L << (((y & 3) << 4) | ((z & 3) << 2) | (x & 3));
+    }
+
     private boolean transform(
             ServerLevel world, LevelChunk chunk, Player caster, Holder<Biome> target) {
-        boolean changed = false;
+        // Each section has 64 quart cells. Keep the 1.18 permission check order,
+        // then rebuild only the sections with at least one permitted change.
+        var sections = chunk.getSections();
+        long[] changes = new long[sections.length];
         for (int x = 0; x < 4; x++)
             for (int z = 0; z < 4; z++) {
                 int wx = chunk.getPos().getMinBlockX() + x * 4;
                 int wz = chunk.getPos().getMinBlockZ() + z * 4;
                 if (!columnInside(wx, wz)) continue;
-                // 1.18 stores a separate palette per section, including air sections and negative
-                // heights.
-                for (var section : chunk.getSections()) {
-                    var biomes = section.getBiomes();
+                for (int i = 0; i < sections.length; i++) {
+                    var section = sections[i];
                     for (int y = 0; y < 4; y++) {
-                        if (biomes.get(x, y, z).value() == target.value()) continue;
-                        if (!permitted(world, caster, wx, section.bottomBlockY() + y * 4, wz))
-                            continue;
-                        biomes.set(x, y, z, target);
-                        changed = true;
+                        if (section.getBiomes().get(x, y, z).value() == target.value()) continue;
+                        if (permitted(world, caster, wx, section.bottomBlockY() + y * 4, wz))
+                            changes[i] |= cellMask(x, y, z);
                     }
                 }
             }
+        boolean changed = false;
+        for (int i = 0; i < sections.length; i++) {
+            long mask = changes[i];
+            if (mask == 0) continue;
+            var before = sections[i].getBiomes();
+            sections[i].fillBiomesFromNoise(
+                    (x, y, z, sampler) -> (mask & cellMask(x, y, z)) != 0
+                            ? target
+                            : before.get(x & 3, y & 3, z & 3),
+                    world.getChunkSource().randomState().sampler(),
+                    chunk.getPos().x << 2,
+                    chunk.getPos().z << 2);
+            changed = true;
+        }
         return changed;
     }
 

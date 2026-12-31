@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:glowstone",
+                      "title":  "Perception",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw small, medium and large white circles: 84 glyphs around the golden center. Offer a Glowstone block and two Blaze Powder separately. Glowstone Dust does not substitute for the block. The ritual can operate in any dimension."
                   },

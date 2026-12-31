@@ -2,11 +2,12 @@
     "pages":  [
                   {
                       "item":  "bewitchment:druden_spawn_egg",
+                      "title":  "Druden",
                       "type":  "patchouli:spotlight",
                       "text":  "Druden are towering forest demons with four original skins and glowing eyes. They spawn in Forest, Dense, Coniferous, Magical and Spooky biome types at monster weight one. Groups request one to three, with an individual spawn cluster limit of two. They need valid ground and space but no darkness. Peaceful difficulty prevents natural spawning."
                   },
                   {
-                      "text":  "They have thirty health, four base damage, 4.14 armor and two armor toughness. Successful attacks apply Fear for twenty-five seconds. They hunt nearby players, villagers, Endermen, golems and eligible undead. Complete Besmirched or Green Witch clothing prevents proactive selection; retaliation still occurs.",
+                      "text":  "They have thirty health, four base damage, 4.14 armor and two armor toughness. Successful attacks apply Fear for twenty-five seconds. They hunt nearby players, villagers, Endermen, golems and eligible undead. Complete Besmirched or Hedgewitch clothing prevents proactive selection; retaliation still occurs.",
                       "type":  "patchouli:text"
                   },
                   {

@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -93,7 +94,7 @@ public final class NatureBlessing {
             BlockPos pos =
                     new BlockPos(center.getX() + x, firstY + index / LAYER_SIZE, center.getZ() + z);
             if (!world.isOutsideBuildHeight(pos)
-                    && world.hasChunkAt(pos)
+                    && LoadedChunks.at(world, pos)
                     && world.getWorldBorder().isWithinBounds(pos)
                     && converts(world.getBlockState(pos).getBlock())
                     && world.mayInteract(caster, pos)

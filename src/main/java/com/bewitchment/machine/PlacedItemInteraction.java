@@ -18,7 +18,7 @@ public final class PlacedItemInteraction {
         MinecraftForge.EVENT_BUS.addListener(net.minecraftforge.eventbus.api.EventPriority.LOWEST, PlacedItemInteraction::place);
     }
     private static void place(PlayerInteractEvent.RightClickBlock event) {
-        Player player = event.getPlayer(); Level world = event.getWorld(); ItemStack stack = event.getItemStack();
+        Player player = event.getEntity(); Level world = event.getLevel(); ItemStack stack = event.getItemStack();
         if (!player.isShiftKeyDown() || !player.getAbilities().mayBuild || event.getFace() != Direction.UP || AltarItemUpgrades.get(stack) == null) return;
         BlockState below = world.getBlockState(event.getPos());
         if (!(below.getBlock() instanceof WitchesAltarBlock) || below.getValue(WitchesAltarBlock.TYPE) == 0) return;

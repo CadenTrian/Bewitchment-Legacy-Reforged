@@ -11,7 +11,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.RecipeMatcher;
-import net.minecraftforge.registries.ForgeRegistryEntry;
 
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -192,7 +191,7 @@ public final class RitualRecipe implements Recipe<SimpleContainer> {
         return true;
     }
 
-    public static final class Serializer extends ForgeRegistryEntry<RecipeSerializer<?>>
+    public static final class Serializer
             implements RecipeSerializer<RitualRecipe> {
         @Override
         public RitualRecipe fromJson(ResourceLocation id, JsonObject json) {

@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -50,13 +51,13 @@ public final class HarvestRules {
         return Kind.NONE;
     }
 
-    public static boolean selected(Kind kind, Random random) {
+    public static boolean selected(Kind kind, RandomSource random) {
         if (kind == Kind.APPLE) return random.nextInt(10) == 0;
         if (kind == Kind.PUMPKIN) return random.nextInt(4) == 0;
         return kind == Kind.CROP;
     }
 
-    public static boolean harvest(BlockState before, int amplifier, Random random, Target target) {
+    public static boolean harvest(BlockState before, int amplifier, RandomSource random, Target target) {
         Kind kind = kind(before);
         if (!selected(kind, random) || !target.permitted(before) || !target.unchanged(before))
             return false;

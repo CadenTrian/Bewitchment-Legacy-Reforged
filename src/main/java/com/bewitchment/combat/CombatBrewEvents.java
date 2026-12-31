@@ -23,7 +23,7 @@ import java.util.List;
 public final class CombatBrewEvents {
     @SubscribeEvent
     public static void attack(LivingAttackEvent event) {
-        LivingEntity target = event.getEntityLiving();
+        LivingEntity target = event.getEntity();
         if (event.isCanceled()
                 || target.level.isClientSide
                 || !(event.getSource().getDirectEntity() instanceof Projectile)) return;
@@ -39,7 +39,7 @@ public final class CombatBrewEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void damage(LivingDamageEvent event) {
-        LivingEntity target = event.getEntityLiving();
+        LivingEntity target = event.getEntity();
         if (event.isCanceled()
                 || !(target.level instanceof ServerLevel)
                 || !CombatBrewRules.trigger(

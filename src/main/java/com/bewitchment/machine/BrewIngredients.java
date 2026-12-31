@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import com.bewitchment.registry.ModEffects;
 
 import net.minecraft.resources.ResourceLocation;
@@ -159,7 +160,7 @@ public final class BrewIngredients {
     }
 
     public static String id(ItemStack stack) {
-        return stack.isEmpty() ? "" : String.valueOf(stack.getItem().getRegistryName());
+        return stack.isEmpty() ? "" : String.valueOf(ForgeRegistries.ITEMS.getKey(stack.getItem()));
     }
 
     public static List<MobEffectInstance> effects(ItemStack stack) {

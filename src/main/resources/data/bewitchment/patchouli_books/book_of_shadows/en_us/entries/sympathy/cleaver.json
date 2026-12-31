@@ -2,8 +2,9 @@
     "pages":  [
                   {
                       "item":  "bewitchment:cleaver_spawn_egg",
+                      "title":  "Cleavers",
                       "type":  "patchouli:spotlight",
-                      "text":  "Cleavers are fire-immune demons with forty health, four base attack damage, 3.5 base armor, 2.5 armor toughness and half knockback resistance. They spawn rarely in Nether biome types at weight one, with the original zero-to-one group range. There is no extra darkness check. Set cleaverWeight to zero and restart to disable natural spawning."
+                      "text":  "Cleavers are fireproof demons with 40 health, 4 attack damage, 3.5 armor, 2.5 armor toughness and 50% knockback resistance. They spawn rarely in Nether biomes at weight 1, in groups of zero or one, even in light. Set cleaverWeight to 0 and restart to disable natural spawns."
                   },
                   {
                       "text":  "They spawn with a Cleaver Blade, Golden Helmet and Golden Chestplate. Difficulty equipment and enchantment rules also apply. Equipment adds to their base attributes. Their attack truncates the total attack attribute to an integer; an ordinary unenchanted blade adds six, producing ten before other modifiers.",

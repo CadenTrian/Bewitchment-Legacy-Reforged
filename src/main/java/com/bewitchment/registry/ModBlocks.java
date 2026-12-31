@@ -122,7 +122,7 @@ public final class ModBlocks {
             BLOCKS.register(
                     "salt_ore",
                     () ->
-                            new net.minecraft.world.level.block.OreBlock(
+                            new net.minecraft.world.level.block.DropExperienceBlock(
                                     BlockBehaviour.Properties.copy(Blocks.COAL_ORE)
                                             .requiresCorrectToolForDrops(),
                                     net.minecraft.util.valueproviders.UniformInt.of(0, 2)));
@@ -193,7 +193,7 @@ public final class ModBlocks {
                                     BlockBehaviour.Properties.copy(Blocks.IRON_ORE)
                                             .requiresCorrectToolForDrops();
                             return gem
-                                    ? new net.minecraft.world.level.block.OreBlock(
+                                    ? new net.minecraft.world.level.block.DropExperienceBlock(
                                             properties,
                                             net.minecraft.util.valueproviders.UniformInt.of(3, 7))
                                     : new Block(properties);

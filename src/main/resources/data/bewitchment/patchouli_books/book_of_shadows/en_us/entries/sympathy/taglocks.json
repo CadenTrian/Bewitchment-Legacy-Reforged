@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:taglock",
+                      "title":  "Taglocks",
                       "type":  "patchouli:spotlight",
                       "text":  "Use an empty Taglock on an eligible living creature to collect its identity. To collect your own, sneak-use an empty Taglock on the bed set as your respawn point. Bed collection requires the target player to be online."
                   },

@@ -2,6 +2,7 @@
     "pages":  [
       {
         "item": "bewitchment:witches_cauldron",
+        "title": "Cauldron Crafting",
         "type": "patchouli:spotlight",
         "text": "Fill a Witches' Cauldron with a water bucket. Put fire, lava, magma or a lit campfire underneath, and allow five seconds to heat. Keep a formed, charged altar nearby. Empty-hand right-click reports its state."
       },
@@ -11,7 +12,7 @@
       },
       {
         "type": "patchouli:text",
-        "text": "A crafting recipe finishes as soon as it matches and uses up the water. Add an ingredient shared with a smaller recipe last. Unfinished crafting spoils after 20 seconds. Clear a mixture with Wood Ash. For $(l:alchemy/cauldron_brewing)potion brewing$(), add Mandrake Root first."
+        "text": "A crafting recipe finishes as soon as it matches and uses up the water. Add an ingredient shared with a smaller recipe last. Unfinished crafting spoils after 20 seconds. At 5/5 heat, drop in Wood Ash to clear a mixture. For $(l:alchemy/cauldron_brewing)potion brewing$(), add Mandrake Root first."
       },
       {
         "type": "patchouli:text",

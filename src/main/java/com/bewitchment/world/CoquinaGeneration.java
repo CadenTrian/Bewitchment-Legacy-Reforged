@@ -7,14 +7,12 @@ import net.minecraft.core.Holder;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
+
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -36,20 +34,8 @@ public final class CoquinaGeneration {
                                     Holder.direct(CONFIGURED.get()),
                                     List.of(InSquarePlacement.spread())));
 
-    public static void init() {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-                CoquinaGeneration::onBiomeLoading);
-    }
-
-    private static void onBiomeLoading(BiomeLoadingEvent event) {
-        if (WorldGenerationConfig.get().allowsBiome(event.getName())
-                && (event.getCategory() == Biome.BiomeCategory.BEACH
-                        || event.getCategory() == Biome.BiomeCategory.OCEAN))
-            event.getGeneration()
-                    .addFeature(
-                            GenerationStep.Decoration.LOCAL_MODIFICATIONS,
-                            Holder.direct(PLACED.get()));
-    }
+    // Called at mod construction to register the static features before registry freeze.
+    public static void init() {}
 
     private static final class Deposit extends Feature<NoneFeatureConfiguration> {
         private Deposit() {
@@ -59,7 +45,7 @@ public final class CoquinaGeneration {
         private static boolean eligible(WorldGenLevel world, BlockPos pos) {
             // FEATURES can read a much larger region than it can edit. A deep random walk
             // may leave both its starting biome and the writable 3x3 before it runs out of sand.
-            if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos)) return false;
+            if (world.isOutsideBuildHeight(pos) || !LoadedChunks.at(world, pos)) return false;
             if (world instanceof WorldGenRegion region
                     && region.getCenter().getChessboardDistance(new ChunkPos(pos)) > 1)
                 return false;
@@ -78,7 +64,7 @@ public final class CoquinaGeneration {
                     || (settings.chance() < 1 && random.nextFloat() >= settings.chance()))
                 return false;
             var origin = context.origin();
-            if (!world.hasChunkAt(origin)) return false;
+            if (!LoadedChunks.at(world, origin)) return false;
             var center =
                     new BlockPos(
                             origin.getX(),

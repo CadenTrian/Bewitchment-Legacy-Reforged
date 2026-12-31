@@ -1,5 +1,7 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
+import net.minecraft.network.chat.Component;
 import com.bewitchment.block.GlyphBlock;
 import com.bewitchment.combat.AccessoryEffects;
 import com.bewitchment.combat.PlayerCurses;
@@ -11,7 +13,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -52,7 +53,7 @@ public final class GlyphTile extends BlockEntity {
     }
 
     private static void message(Player player, String key) {
-        player.displayClientMessage(new TranslatableComponent("ritual.bewitchment." + key), true);
+        player.displayClientMessage(Component.translatable("ritual.bewitchment." + key), true);
     }
 
     private boolean permitted(Player player) {
@@ -155,7 +156,7 @@ public final class GlyphTile extends BlockEntity {
                             ring,
                             worldPosition,
                             pos ->
-                                    level.hasChunkAt(pos)
+                                    LoadedChunks.at(level, pos)
                                             && level.getBlockState(pos).is(ModRituals.GLYPH.get())
                                             && RitualCircle.accepts(
                                                     required,

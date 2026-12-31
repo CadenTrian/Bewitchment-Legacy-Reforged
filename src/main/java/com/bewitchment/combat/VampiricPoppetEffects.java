@@ -21,7 +21,7 @@ public final class VampiricPoppetEffects {
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void damage(LivingDamageEvent event) {
-        if (event.isCanceled() || !(event.getEntityLiving() instanceof Player player)
+        if (event.isCanceled() || !(event.getEntity() instanceof Player player)
                 || !(player.level instanceof ServerLevel level) || !Float.isFinite(event.getAmount())
                 || event.getAmount() <= 0 || REDIRECTING.get()) return;
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {

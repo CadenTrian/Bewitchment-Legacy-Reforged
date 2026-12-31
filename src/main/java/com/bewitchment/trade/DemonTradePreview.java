@@ -1,18 +1,19 @@
 package com.bewitchment.trade;
 
+import net.minecraft.network.chat.Component;
+
 import com.bewitchment.Bewitchment;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 @Mod.EventBusSubscriber(modid = Bewitchment.MOD_ID)
 public final class DemonTradePreview {
@@ -71,16 +72,16 @@ public final class DemonTradePreview {
 
     private static int preview(
             CommandSourceStack source, String career, int level, boolean discounted) {
-        Random random = new Random();
+        RandomSource random = RandomSource.create();
         int count = 0;
         source.sendSuccess(
-                new TranslatableComponent(
+                Component.translatable(
                         "commands.bewitchment.demontrades.header", career, level, discounted),
                 false);
         for (DemonTrades.Entry entry : DemonTrades.select(career, level, random)) {
             MerchantOffer offer = DemonTrades.generate(entry, random, discounted);
             source.sendSuccess(
-                    new TranslatableComponent(
+                    Component.translatable(
                             "commands.bewitchment.demontrades.offer",
                             offer.getCostA().getCount(),
                             offer.getCostA().getDisplayName(),
@@ -94,11 +95,11 @@ public final class DemonTradePreview {
     }
 
     private static int progression(CommandSourceStack source, String career, boolean discounted) {
-        Random random = new Random();
+        RandomSource random = RandomSource.create();
         DemonMerchantState state = new DemonMerchantState(career);
         state.open(random, discounted);
         source.sendSuccess(
-                new TranslatableComponent(
+                Component.translatable(
                         "commands.bewitchment.demontrades.progression",
                         career,
                         1,
@@ -112,7 +113,7 @@ public final class DemonTradePreview {
             for (int tick = 0; tick < 40; tick++) state.tick(false, discounted, random);
             state = DemonMerchantState.load(state.save());
             source.sendSuccess(
-                    new TranslatableComponent(
+                    Component.translatable(
                             "commands.bewitchment.demontrades.progression",
                             career,
                             state.level(),

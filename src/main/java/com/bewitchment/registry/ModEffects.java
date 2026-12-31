@@ -143,9 +143,9 @@ public final class ModEffects {
     @net.minecraftforge.eventbus.api.SubscribeEvent
     public static void fireDamage(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
         if (event.isCanceled()
-                || event.getEntityLiving().level.isClientSide
+                || event.getEntity().level.isClientSide
                 || !event.getSource().isFire()) return;
-        var effect = event.getEntityLiving().getEffect(HELLFIRE.get());
+        var effect = event.getEntity().getEffect(HELLFIRE.get());
         if (effect != null) {
             float amplifier = effect.getAmplifier();
             event.setAmount(event.getAmount() * (1.5F + amplifier * amplifier * 0.5F));
@@ -157,9 +157,9 @@ public final class ModEffects {
             priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
     public static void magicDamage(net.minecraftforge.event.entity.living.LivingDamageEvent event) {
         if (event.isCanceled()
-                || event.getEntityLiving().level.isClientSide
+                || event.getEntity().level.isClientSide
                 || !event.getSource().isMagic()) return;
-        var effect = event.getEntityLiving().getEffect(MAGIC_WEAKNESS.get());
+        var effect = event.getEntity().getEffect(MAGIC_WEAKNESS.get());
         if (effect != null)
             event.setAmount(
                     com.bewitchment.potion.MagicWeaknessEffect.damage(

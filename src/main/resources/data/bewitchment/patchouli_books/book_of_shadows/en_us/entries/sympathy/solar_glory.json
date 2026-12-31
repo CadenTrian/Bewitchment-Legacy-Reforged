@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:sunflower",
+                      "title":  "Solar Glory",
                       "type":  "patchouli:spotlight",
                       "text":  "In the Overworld, offer a Gold Ingot, a Sunflower and two small flowers to a focal glyph within a small white circle. Use Dandelion or the original red-flower variants: Poppy, Blue Orchid, Allium, Azure Bluet, Tulips or Oxeye Daisy. Newer flowers do not count."
                   },

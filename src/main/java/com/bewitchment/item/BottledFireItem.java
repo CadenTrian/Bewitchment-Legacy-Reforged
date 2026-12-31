@@ -13,7 +13,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.common.util.BlockSnapshot;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -56,7 +56,7 @@ public abstract class BottledFireItem extends BlockItem {
         var hand = HANDS.remove(event.getBlockSnapshot());
         if (hand == null
                 || !(event.getEntity() instanceof Player player)
-                || !(event.getWorld() instanceof ServerLevel level)) return;
+                || !(event.getLevel() instanceof ServerLevel level)) return;
         // Even a later listener at the lowest priority may still cancel. Inspect the
         // final event result on the server queue after the placement call returns.
         var server = level.getServer();

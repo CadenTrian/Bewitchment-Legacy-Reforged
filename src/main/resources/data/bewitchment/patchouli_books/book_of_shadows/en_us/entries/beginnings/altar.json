@@ -2,12 +2,13 @@
     "pages":  [
       {
         "item": "bewitchment:stone_witches_altar",
+        "title": "The Witches' Altar",
         "type": "patchouli:spotlight",
-        "text": "Place six matching altar blocks as a 3 by 2 rectangle, with no extra altar blocks touching the border. Use a carpet on top to form the altar. Empty-hand right-click shows stored power, capacity and regeneration."
+        "text": "Place six matching altar blocks in a 3 by 2 rectangle. Keep other altars clear of its edges and corners. Right-click the top with a wool carpet to form it, then with an empty hand to check power."
       },
       {
         "type": "patchouli:text",
-        "text": "For six Stone Witches' Altar blocks, make the recipe twice. Gather four Empty Jars, two Salt, eight Stone and four Elder Wood. Bring a carpet to finish the altar."
+        "text": "Craft the Stone Witches' Altar recipe twice to get six blocks. Gather four Empty Jars, two Salt, eight Stone and four Elder Logs. Bring a wool carpet to finish the altar."
       },
       {
         "text": "Plant varied vegetation nearby to increase capacity. Repeating one plant gives diminishing returns. Grass blocks do not supply power capacity. The base altar regenerates eight power each second; let it charge before operating machines.",

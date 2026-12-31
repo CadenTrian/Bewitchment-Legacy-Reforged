@@ -1,6 +1,6 @@
 package com.bewitchment.potion;
 
-import net.minecraft.core.Registry;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.DyeColor;
@@ -46,7 +46,7 @@ public final class ColorBrewRules {
         else if (block == Blocks.GLASS) family = "stained_glass";
         else if (block == Blocks.GLASS_PANE) family = "stained_glass_pane";
         else {
-            ResourceLocation id = block.getRegistryName();
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(block);
             if (id == null || !id.getNamespace().equals("minecraft")) return null;
             for (DyeColor from : DyeColor.values())
                 for (String candidate : FAMILIES)
@@ -54,10 +54,10 @@ public final class ColorBrewRules {
         }
         if (family == null) return null;
         Block target =
-                Registry.BLOCK.get(
+                ForgeRegistries.BLOCKS.getValue(
                         ResourceLocation.fromNamespaceAndPath(
                                 "minecraft", color.getName() + "_" + family));
-        return target == Blocks.AIR || target == block
+        return target == null || target == Blocks.AIR || target == block
                 ? null
                 : SporeCloudRules.copyProperties(state, target.defaultBlockState());
     }

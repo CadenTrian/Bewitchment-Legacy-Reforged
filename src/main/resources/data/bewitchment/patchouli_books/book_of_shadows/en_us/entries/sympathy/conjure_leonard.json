@@ -5,6 +5,7 @@
     "sortnum":  118,
     "pages":  [
                   {
+                      "title":  "Conjure Leonard",
                       "type":  "patchouli:spotlight",
                       "item":  "bewitchment:leonard_spawn_egg",
                       "text":  "Draw three Nether circles. Offer an Athame, Demon Heart, $(l:alchemy/cauldron)Stew of the Grotesque$(), $(l:alchemy/distillery)Bottled Hellfire$(), $(l:alchemy/flying_ointment)Flying Ointment$(), Liquid Witchcraft, Hellhound Horn and Bottle of Blood. Start at night with an empty main hand. A sacrifice is optional."

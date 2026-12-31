@@ -9,7 +9,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 public final class CleaverRenderer extends MobRenderer<CleaverEntity,LegacyCleaverModel> {
     public CleaverRenderer(EntityRendererProvider.Context context){
         super(context,new LegacyCleaverModel(),.3F);
-        addLayer(new ItemInHandLayer<>(this));
+        addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
         addLayer(new HumanoidArmorLayer<CleaverEntity,LegacyCleaverModel,HumanoidModel<CleaverEntity>>(
             this,new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
             new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))){

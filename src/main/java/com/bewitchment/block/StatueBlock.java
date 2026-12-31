@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.machine.StatueTile;
 
 
@@ -47,7 +48,7 @@ public final class StatueBlock extends Block implements EntityBlock {
         for (int i = 0; i < height; i++) {
             BlockPos pos = origin.above(i);
             if (world.isOutsideBuildHeight(pos) || !world.getWorldBorder().isWithinBounds(pos)
-                    || !world.hasChunkAt(pos)
+                    || !LoadedChunks.at(world, pos)
                     || !world.getBlockState(pos).canBeReplaced(context)
                     || !world.isUnobstructed(null, defaultBlockState().getCollisionShape(world, pos).move(pos.getX(), pos.getY(), pos.getZ()))
                     || (context.getPlayer() != null && (!world.mayInteract(context.getPlayer(), pos)

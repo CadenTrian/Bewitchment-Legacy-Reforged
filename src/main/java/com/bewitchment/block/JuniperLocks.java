@@ -1,12 +1,13 @@
 package com.bewitchment.block;
 
+import net.minecraft.network.chat.Component;
+
 import com.bewitchment.Bewitchment;
 import com.bewitchment.api.event.LockCheckEvent;
 import com.bewitchment.item.JuniperKeyItem;
 import com.bewitchment.item.SkeletonKeyItem;
 import com.bewitchment.registry.ModItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.common.Mod;
 
@@ -37,15 +38,18 @@ public final class JuniperLocks {
         }
         ItemStack skeleton = ordinary ? ItemStack.EMPTY : SkeletonKeyItem.carried(player);
         int cost = SkeletonKeyItem.cost(world.getBlockState(target).getBlock());
-        boolean bypass = !ordinary && SkeletonKeyItem.canPay(player.experienceLevel, skeleton, SkeletonKeyItem.powerSource(player, cost), cost);
+        ItemStack book = skeleton.isEmpty() ? ItemStack.EMPTY : SkeletonKeyItem.powerSource(player, cost);
+        boolean bypass = SkeletonKeyItem.canPay(player.experienceLevel, skeleton, book, cost);
+        java.util.function.BooleanSupplier payment = bypass && !simulation
+                ? SkeletonKeyItem.payment(player, skeleton, book, cost) : () -> false;
         var checked = new LockCheckEvent.LockCheckedEvent(player, target, simulation, ordinary || bypass, message);
         boolean canceled = MinecraftForge.EVENT_BUS.post(checked);
-        boolean opened = resolve(checked, canceled, bypass, () -> SkeletonKeyItem.pay(player, skeleton, cost));
+        boolean opened = resolve(checked, canceled, bypass, payment);
         if (!opened && checked.shouldSendMessage() && !simulation) {
             String reason = "message.bewitchment.juniper_locked";
             if (!skeleton.isEmpty() && !canceled && !bypass) reason = player.experienceLevel < SkeletonKeyItem.LEVEL_COST
                     ? "message.bewitchment.skeleton_key_xp" : "message.bewitchment.skeleton_key_power";
-            player.displayClientMessage(new TranslatableComponent(reason, cost), true);
+            player.displayClientMessage(Component.translatable(reason, cost), true);
         }
         return opened;
     }
@@ -60,7 +64,7 @@ public final class JuniperLocks {
     }
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void broken(BlockEvent.BreakEvent event) {
-        if (!event.getPlayer().isCreative() && lock(event.getState()) && !access(event.getPlayer(), event.getWorld(), event.getPos(), true)) event.setCanceled(true);
+        if (!event.getPlayer().isCreative() && lock(event.getState()) && !access(event.getPlayer(), event.getLevel(), event.getPos(), true)) event.setCanceled(true);
     }
     private JuniperLocks() {}
 }

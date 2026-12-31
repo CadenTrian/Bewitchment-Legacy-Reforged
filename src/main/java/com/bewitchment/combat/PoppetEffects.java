@@ -110,11 +110,11 @@ public final class PoppetEffects {
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void damage(LivingDamageEvent event) {
         if (event.isCanceled()
-                || !(event.getEntityLiving() instanceof Player)
-                || event.getEntityLiving().level.isClientSide
+                || !(event.getEntity() instanceof Player)
+                || event.getEntity().level.isClientSide
                 || !Float.isFinite(event.getAmount())
                 || event.getAmount() <= 0) return;
-        Player player = (Player) event.getEntityLiving();
+        Player player = (Player) event.getEntity();
         Kind protection = protection(event.getSource());
         if (protection != null && spend(player, protection)) {
             event.setAmount(protectedDamage(protection, event.getAmount()));
@@ -158,9 +158,9 @@ public final class PoppetEffects {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
         if (event.isCanceled()
-                || !(event.getEntityLiving() instanceof Player)
-                || event.getEntityLiving().level.isClientSide) return;
-        Player player = (Player) event.getEntityLiving();
+                || !(event.getEntity() instanceof Player)
+                || event.getEntity().level.isClientSide) return;
+        Player player = (Player) event.getEntity();
         if (spend(player, Kind.DEATH)) {
             event.setCanceled(true);
             player.setHealth(Math.min(4, player.getMaxHealth()));

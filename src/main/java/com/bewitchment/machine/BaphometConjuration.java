@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Difficulty;
@@ -30,7 +31,7 @@ public final class BaphometConjuration {
         if (level.isDay()) return Result.DAYTIME;
         if (level.getDifficulty() == Difficulty.PEACEFUL) return Result.PEACEFUL;
         if (level.isOutsideBuildHeight(center)) return Result.BLOCKED;
-        if (!level.hasChunkAt(center)) return Result.UNLOADED;
+        if (!LoadedChunks.at(level, center)) return Result.UNLOADED;
         var boss = RitualConjuration.prepare(effect, level, center);
         if (boss == null) return Result.BLOCKED;
         if (!insert) {

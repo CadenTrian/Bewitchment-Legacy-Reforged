@@ -33,7 +33,7 @@ public final class WitchesOvenBlock extends Block implements EntityBlock {
     }
     @Override public VoxelShape getShape(BlockState s,BlockGetter world,BlockPos pos,CollisionContext c) {return SHAPE;}
     @Override public InteractionResult use(BlockState s,Level world,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit) {
-        if(!world.isClientSide && world.getBlockEntity(pos) instanceof OvenTile oven) NetworkHooks.openGui((ServerPlayer)player,oven);
+        if(!world.isClientSide && world.getBlockEntity(pos) instanceof OvenTile oven) NetworkHooks.openScreen((ServerPlayer)player,oven);
         return InteractionResult.sidedSuccess(world.isClientSide);
     }
     @Override public void onRemove(BlockState state,Level world,BlockPos pos,BlockState replacement,boolean moving) {

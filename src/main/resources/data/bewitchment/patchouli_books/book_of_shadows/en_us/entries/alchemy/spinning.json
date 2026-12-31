@@ -2,6 +2,7 @@
     "pages":  [
       {
         "item": "bewitchment:spinning_wheel",
+        "title": "Spinning Threads",
         "type": "patchouli:spotlight",
         "text": "Place a Spinning Wheel near a charged altar. A batch takes ten working seconds at 20 power per second, 200 in total. There are four input slots and two outputs. No fuel is needed."
       },

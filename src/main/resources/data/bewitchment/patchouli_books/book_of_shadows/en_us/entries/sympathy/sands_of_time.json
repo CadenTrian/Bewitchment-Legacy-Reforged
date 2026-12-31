@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:sand",
+                      "title":  "Sands of Time",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw small and medium white circles: 44 glyphs around the golden center. Offer one Gold Ingot, one Silver Ingot, one Sandstone and two Sand separately. Forge sandstone variants and both sand colors work. All ingredients have existing survival sources."
                   },

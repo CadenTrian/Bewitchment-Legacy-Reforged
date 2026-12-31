@@ -1,7 +1,7 @@
 {
     "variants":  {
                      "":  {
-                              "model":  "minecraft:block/white_tulip"
+                              "model":  "bewitchment:block/flower_siphoning_tulip_white"
                           }
                  }
 }

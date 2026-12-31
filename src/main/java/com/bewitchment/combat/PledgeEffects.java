@@ -1,10 +1,12 @@
 package com.bewitchment.combat;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import com.bewitchment.Bewitchment;
 import com.bewitchment.entity.BafometyrEntity;
 import com.bewitchment.entity.CambionEntity;
 import com.bewitchment.entity.FeuerwurmEntity;
 import com.bewitchment.entity.Pledgeable;
+import com.bewitchment.entity.SummonableMonster;
 import com.bewitchment.world.DemonPledges;
 
 import net.minecraft.server.level.ServerLevel;
@@ -24,11 +26,16 @@ public final class PledgeEffects {
         return null;
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void target(LivingChangeTargetEvent event) {
-        if (!(event.getEntityLiving().level instanceof ServerLevel level)
-                || !(event.getEntityLiving() instanceof Mob mob)
-                || !(event.getNewTarget() instanceof Player player)) return;
+        if (!(event.getEntity().level instanceof ServerLevel level)
+                || !(event.getEntity() instanceof Mob mob)) return;
+        // Forge redirects happen after the mob's initial setTarget check.
+        if (mob instanceof SummonableMonster guard && guard.isSummoner(event.getNewTarget())) {
+            event.setNewTarget(null);
+            return;
+        }
+        if (!(event.getNewTarget() instanceof Player player)) return;
         var patron = mob instanceof Pledgeable demon ? demon.patron() : protector(mob.getClass());
         if (patron != null && DemonPledges.get(level).has(player.getUUID(), patron))
             event.setNewTarget(null);
@@ -37,8 +44,8 @@ public final class PledgeEffects {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void hurt(LivingHurtEvent event) {
         if (event.isCanceled()
-                || !(event.getEntityLiving().level instanceof ServerLevel level)
-                || !(event.getEntityLiving() instanceof Pledgeable demon)
+                || !(event.getEntity().level instanceof ServerLevel level)
+                || !(event.getEntity() instanceof Pledgeable demon)
                 || !(event.getSource().getEntity() instanceof Player player)) return;
         if (DemonPledges.get(level).remove(player.getUUID(), demon.patron()))
             demon.pledgeChanged(player, false);
@@ -98,7 +105,7 @@ public final class PledgeEffects {
                         .orElse(null);
         if (demon == null) return false;
         var pledgeable = (Pledgeable) demon;
-        if (!token(pledgeable.patron(), player.getOffhandItem().getItem().getRegistryName()))
+        if (!token(pledgeable.patron(), ForgeRegistries.ITEMS.getKey(player.getOffhandItem().getItem())))
             return false;
         boolean changed = DemonPledges.get(level).add(player.getUUID(), pledgeable.patron());
         pledgeable.pledgeChanged(player, true);

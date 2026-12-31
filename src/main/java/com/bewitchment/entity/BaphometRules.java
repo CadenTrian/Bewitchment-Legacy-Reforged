@@ -2,10 +2,12 @@ package com.bewitchment.entity;
 
 import com.bewitchment.machine.CurseData;
 import net.minecraft.world.entity.ai.attributes.*;
+import net.minecraft.util.RandomSource;
 import java.util.*;
 
 /** Legacy thresholds and sequential shared summon cooldown. */
 public final class BaphometRules {
+    public static final int CONTRACT_LEVELS = 6;
     public static final List<CurseData.Kind> CONTRACTS=Collections.unmodifiableList(Arrays.asList(
         CurseData.Kind.BERSERKER,CurseData.Kind.SALAMANDRINE_TOLERANCE,CurseData.Kind.DEVOURING_RAGE,
         CurseData.Kind.DESICCATION,CurseData.Kind.IGNITION));
@@ -29,11 +31,11 @@ public final class BaphometRules {
     }
     public static String contractFailure(boolean pledged,int levels,CurseData data){
         if(!pledged)return "notpledged";
-        if(levels<6)return "lowlevel";
+        if(levels<CONTRACT_LEVELS)return "lowlevel";
         for(CurseData.Kind kind:CONTRACTS)if(data.remaining(kind)>0)return "alreadyhascontract";
         return null;
     }
-    public static CurseData.Kind grant(CurseData data,Random random){
+    public static CurseData.Kind grant(CurseData data,RandomSource random){
         for(CurseData.Kind kind:CONTRACTS)if(data.remaining(kind)>0)return null;
         CurseData.Kind kind=CONTRACTS.get(random.nextInt(CONTRACTS.size()));
         return data.add(kind,7)?kind:null;

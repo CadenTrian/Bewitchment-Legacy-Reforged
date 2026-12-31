@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.registry.*;
 
 import net.minecraft.core.BlockPos;
@@ -35,7 +36,7 @@ public final class FrenziedGrowth {
         for (BlockPos pos : positions(center)) {
             if (world.isOutsideBuildHeight(pos)
                     || !world.getWorldBorder().isWithinBounds(pos)
-                    || !world.hasChunkAt(pos)) continue;
+                    || !LoadedChunks.at(world, pos)) continue;
             Target target = target(world.getBlockState(pos).getBlock());
             if (target == Target.NONE
                     || !world.mayInteract(caster, pos)

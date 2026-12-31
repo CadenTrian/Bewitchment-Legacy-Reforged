@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:poppet_shelf_oak",
+                      "title":  "Poppet Shelves",
                       "type":  "patchouli:spotlight",
                       "text":  "Each shelf holds nine stacks. Right-click an empty cell with your main-hand stack to store it; click an occupied cell to retrieve its contents. Hoppers can insert and extract items. Breaking a shelf drops its contents."
                   },

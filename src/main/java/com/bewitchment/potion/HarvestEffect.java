@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -12,7 +13,7 @@ import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 
 import java.util.List;
 
@@ -44,7 +45,7 @@ public final class HarvestEffect extends TerrainBrewEffect {
                 amplifier,
                 new BrewTerrain.Terrain() {
                     public boolean loaded(BlockPos pos) {
-                        return world.hasChunkAt(pos);
+                        return LoadedChunks.at(world, pos);
                     }
 
                     public boolean insideBorder(BlockPos pos) {
@@ -74,7 +75,7 @@ public final class HarvestEffect extends TerrainBrewEffect {
                                     }
 
                                     public boolean unchanged(BlockState expected) {
-                                        return world.hasChunkAt(pos)
+                                        return LoadedChunks.at(world, pos)
                                                 && insideBorder(pos)
                                                 && mayEdit(pos)
                                                 && world.getBlockState(pos).equals(expected);

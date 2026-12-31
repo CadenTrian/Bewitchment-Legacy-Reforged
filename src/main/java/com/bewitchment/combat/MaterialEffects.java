@@ -35,7 +35,7 @@ public final class MaterialEffects {
     }
 
     private static void onHurt(LivingHurtEvent event) {
-        LivingEntity target = event.getEntityLiving();
+        LivingEntity target = event.getEntity();
         if (target.level.isClientSide || event.isCanceled()) return;
         var direct = event.getSource().getDirectEntity();
         if (direct instanceof MetalArrowEntity arrow && event.getSource().isProjectile()) {
@@ -75,8 +75,8 @@ public final class MaterialEffects {
                 pieces -> attacker.hurt(DamageSource.thorns(target), pieces));
     }
 
-    private static void onLivingTick(LivingEvent.LivingUpdateEvent event) {
-        LivingEntity entity = event.getEntityLiving();
+    private static void onLivingTick(LivingEvent.LivingTickEvent event) {
+        LivingEntity entity = event.getEntity();
         if (entity.level.isClientSide || entity.tickCount % 20 != 0) return;
         harmWearer(entity, SILVER_WEAK, SILVER_ARMOR);
         harmWearer(entity, COLD_IRON_WEAK, COLD_IRON_ARMOR);

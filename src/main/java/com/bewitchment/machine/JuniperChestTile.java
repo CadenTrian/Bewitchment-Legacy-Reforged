@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import com.bewitchment.block.JuniperLocks;
 import net.minecraft.core.*;
 import net.minecraft.network.chat.*;
@@ -13,7 +14,6 @@ import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.util.LazyOptional;
-import net.minecraftforge.items.CapabilityItemHandler;
 
 /** Independent 27-slot keyed chest; no sided or unsided automation access. */
 public final class JuniperChestTile extends ChestBlockEntity implements WorldlyContainer {
@@ -28,7 +28,7 @@ public final class JuniperChestTile extends ChestBlockEntity implements WorldlyC
         protected boolean isOwnContainer(Player player) { return player.containerMenu instanceof ChestMenu menu && menu.getContainer() == JuniperChestTile.this; }
     };
     public JuniperChestTile(BlockPos pos, BlockState state) { super(ModMachines.JUNIPER_CHEST.get(), pos, state); }
-    @Override protected Component getDefaultName() { return new TranslatableComponent("block.bewitchment.juniper_chest"); }
+    @Override protected Component getDefaultName() { return Component.translatable("block.bewitchment.juniper_chest"); }
     @Override public boolean canOpen(Player player) {
         return level != null && !level.isClientSide && !player.isSpectator() && stillValid(player)
                 && !level.getBlockState(worldPosition.above()).isRedstoneConductor(level, worldPosition.above())
@@ -57,6 +57,6 @@ public final class JuniperChestTile extends ChestBlockEntity implements WorldlyC
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) { return false; }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return false; }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, Direction side) {
-        return capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY ? LazyOptional.empty() : super.getCapability(capability, side);
+        return capability == ForgeCapabilities.ITEM_HANDLER ? LazyOptional.empty() : super.getCapability(capability, side);
     }
 }

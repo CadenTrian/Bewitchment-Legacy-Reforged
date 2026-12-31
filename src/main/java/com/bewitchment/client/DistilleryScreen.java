@@ -2,25 +2,37 @@ package com.bewitchment.client;
 
 import com.bewitchment.machine.DistilleryMenu;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.systems.RenderSystem;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Items;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TranslatableComponent;
 
-public final class DistilleryScreen extends AbstractContainerScreen<DistilleryMenu> {
-    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("bewitchment", "textures/gui/distillery.png");
-    public DistilleryScreen(DistilleryMenu menu, Inventory inventory, Component title) { super(menu, inventory, title); }
-    @Override public void render(PoseStack pose, int x, int y, float partialTick) {
-        renderBackground(pose); super.render(pose, x, y, partialTick); renderTooltip(pose, x, y);
-        if (x >= leftPos + 76 && x < leftPos + 101 && y >= topPos + 16 && y < topPos + 33 && menu.data.get(2) == 0)
-            renderTooltip(pose, new TranslatableComponent("tooltip.bewitchment.distillery_power"), x, y);
+public final class DistilleryScreen extends ProcessingScreen<DistilleryMenu> {
+    private static final ResourceLocation TEXTURE =
+            ResourceLocation.fromNamespaceAndPath("bewitchment", "textures/gui/distillery.png");
+
+    public DistilleryScreen(DistilleryMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title, TEXTURE);
     }
-    @Override protected void renderBg(PoseStack pose, float partialTick, int x, int y) {
-        RenderSystem.setShader(net.minecraft.client.renderer.GameRenderer::getPositionTexShader); RenderSystem.setShaderColor(1,1,1,1); RenderSystem.setShaderTexture(0, TEXTURE);
-        blit(pose, leftPos, topPos, 0, 0, imageWidth, imageHeight);
-        blit(pose, leftPos + 76, topPos + 16, 176, 0, menu.data.get(1) * 24 / 200 + 1, 17);
+
+    @Override
+    protected void renderHint(PoseStack pose, int x, int y) {
+        if (isHovering(76, 16, 25, 17, x, y)) {
+            renderComponentTooltip(pose, poweredProgress(
+                    menu.data.get(1), "tooltip.bewitchment.distillery_power"), x, y);
+        } else if (isHovering(81, 36, 14, 14, x, y)) {
+            renderTooltip(pose, fuel(menu.data.get(0)), x, y);
+        } else if (hoveredSlot == menu.getSlot(0)) {
+            renderTooltip(pose, Component.translatable(
+                    "tooltip.bewitchment.distillery_fuel", Items.BLAZE_POWDER.getDescription()), x, y);
+        }
+    }
+
+    @Override
+    protected void renderBg(PoseStack pose, float partialTick, int x, int y) {
+        super.renderBg(pose, partialTick, x, y);
+        blit(pose, leftPos + 76, topPos + 16, 176, 0, arrowWidth(menu.data.get(1)) + 1, 17);
         int empty = 14 - (int) Math.ceil(14 * menu.data.get(0) / 1200.0);
         blit(pose, leftPos + 81, topPos + 36 + empty, 242, empty, 14, 14 - empty);
     }

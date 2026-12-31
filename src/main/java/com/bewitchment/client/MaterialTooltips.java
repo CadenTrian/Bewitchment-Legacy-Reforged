@@ -4,7 +4,7 @@ import com.bewitchment.Bewitchment;
 import com.bewitchment.combat.MaterialEffects;
 
 import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.TranslatableComponent;
+import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -18,13 +18,13 @@ public final class MaterialTooltips {
         if (stack.is(MaterialEffects.SILVER_TOOLS) || stack.is(MaterialEffects.COLD_IRON_TOOLS)) {
             event.getToolTip()
                     .add(
-                            new TranslatableComponent("tooltip.bewitchment.material_tool")
+                            Component.translatable("tooltip.bewitchment.material_tool")
                                     .withStyle(ChatFormatting.GOLD));
         }
         if (stack.is(MaterialEffects.SILVER_ARMOR) || stack.is(MaterialEffects.COLD_IRON_ARMOR)) {
             event.getToolTip()
                     .add(
-                            new TranslatableComponent("tooltip.bewitchment.material_armor")
+                            Component.translatable("tooltip.bewitchment.material_armor")
                                     .withStyle(ChatFormatting.GOLD));
         }
     }

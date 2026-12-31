@@ -29,7 +29,7 @@ public final class SiphoningFlowerBlock extends BushBlock implements EntityBlock
             BlockState state,
             net.minecraft.world.level.Level world,
             BlockPos pos,
-            java.util.Random random) {
+            net.minecraft.util.RandomSource random) {
         Player player = net.minecraft.client.Minecraft.getInstance().player;
         BlockEntity found = world.getBlockEntity(pos);
         if (player != null && found instanceof SiphoningFlowerTile) {
@@ -130,7 +130,7 @@ public final class SiphoningFlowerBlock extends BushBlock implements EntityBlock
             List<Component> tooltip,
             TooltipFlag flag) {
         tooltip.add(
-                new TranslatableComponent("tooltip.bewitchment.siphoning_flower")
+                Component.translatable("tooltip.bewitchment.siphoning_flower")
                         .withStyle(net.minecraft.ChatFormatting.RED));
     }
 }

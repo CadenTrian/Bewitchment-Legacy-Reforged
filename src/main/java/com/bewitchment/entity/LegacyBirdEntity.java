@@ -1,6 +1,7 @@
 package com.bewitchment.entity;
 
 import com.bewitchment.registry.ModCreatures;
+import com.bewitchment.registry.ModItems;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.ai.goal.*;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.world.effect.*;
-import net.minecraft.world.*;
 import net.minecraft.world.*;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.ForgeEventFactory;
@@ -49,7 +49,7 @@ public abstract class LegacyBirdEntity extends TamableAnimal implements net.mine
         goalSelector.addGoal(4,new FollowOwnerGoal(this,flight,10,2,true));
         targetSelector.addGoal(0,new HurtByTargetGoal(this).setAlertOthers());
         targetSelector.addGoal(0,new OwnerHurtByTargetGoal(this));targetSelector.addGoal(1,new OwnerHurtTargetGoal(this));
-        if(owl())targetSelector.addGoal(2,new NonTameRandomTargetGoal<>(this,LivingEntity.class,false,e->e instanceof net.minecraft.world.entity.ambient.Bat || e instanceof Chicken || net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bewitchment","lizard").equals(e.getType().getRegistryName()) || e instanceof Rabbit || e instanceof Parrot || e.getClass().getName().endsWith("Rat")));
+        if(owl())targetSelector.addGoal(2,new NonTameRandomTargetGoal<>(this,LivingEntity.class,false,e->e instanceof net.minecraft.world.entity.ambient.Bat || e instanceof Chicken || e.getType()==ModCreatures.LIZARD.get() || e instanceof Rabbit || e instanceof Parrot || e.getClass().getName().endsWith("Rat")));
     }
     @Override protected void defineSynchedData(){super.defineSynchedData();entityData.define(SKIN,0);entityData.define(PECK,80);}
     public int skin(){return owl()?CreatureRules.skin(entityData.get(SKIN)):0;}
@@ -103,7 +103,7 @@ public abstract class LegacyBirdEntity extends TamableAnimal implements net.mine
     }
     private Item feather(){return owl()?Items.FEATHER:com.bewitchment.registry.ModItems.RAVENS_FEATHER.get();}
     private boolean tamingFood(Item item){
-        if(owl())return item==Items.CHICKEN || item==Items.RABBIT || item==Items.EGG || item==Items.RABBIT_FOOT || net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bewitchment","lizard_leg").equals(item.getRegistryName());
+        if(owl())return item==Items.CHICKEN || item==Items.RABBIT || item==Items.EGG || item==Items.RABBIT_FOOT || item==ModItems.LIZARD_LEG.get();
         return item==Items.GOLD_NUGGET || item==Items.IRON_NUGGET || item==com.bewitchment.registry.ModItems.COLD_IRON_NUGGET.get() || item==com.bewitchment.registry.ModItems.SILVER_NUGGET.get();
     }
     @Override public boolean doHurtTarget(Entity target){return target.hurt(DamageSource.mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE));}

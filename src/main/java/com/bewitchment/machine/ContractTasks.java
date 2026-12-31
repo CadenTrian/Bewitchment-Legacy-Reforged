@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraft.util.RandomSource;
 import com.bewitchment.item.KillContractItem;
 import com.bewitchment.machine.CurseData.Kind;
 import net.minecraft.world.item.Item;
@@ -15,12 +16,12 @@ public final class ContractTasks {
 
     public static List<Kind> kinds(){return POOL;}
 
-    public static ItemStack random(Item item,Random random){
+    public static ItemStack random(Item item,RandomSource random){
         validateItem(item);Objects.requireNonNull(random,"random");
         return generate(item,POOL.get(random.nextInt(POOL.size())),random);
     }
 
-    public static ItemStack generate(Item item,Kind kind,Random random){
+    public static ItemStack generate(Item item,Kind kind,RandomSource random){
         validateItem(item);Objects.requireNonNull(random,"random");
         if(!POOL.contains(kind))throw new IllegalArgumentException("Unsupported contract kind");
         // Legacy rolls a kill count even for donation tasks.

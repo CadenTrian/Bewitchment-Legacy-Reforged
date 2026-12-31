@@ -1,10 +1,11 @@
 package com.bewitchment.block;
 
+import net.minecraft.network.chat.Component;
+
 import com.bewitchment.machine.CauldronTile;
 import com.bewitchment.machine.ModMachines;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -134,11 +135,11 @@ public final class WitchesCauldronBlock extends Block implements EntityBlock {
                     1);
         } else if (stack.isEmpty()) {
             player.displayClientMessage(
-                    new TranslatableComponent(
+                    Component.translatable(
                             "cauldron.bewitchment.status",
                             cauldron.getHeat(),
                             cauldron.getIngredientCount(),
-                            new TranslatableComponent(
+                            Component.translatable(
                                     cauldron.isLava()
                                             ? "cauldron.bewitchment.lava"
                                             : cauldron.isFailed()

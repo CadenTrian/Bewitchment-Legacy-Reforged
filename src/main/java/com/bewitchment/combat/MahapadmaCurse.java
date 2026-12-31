@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.machine.CurseData;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.entity.player.Player;
@@ -19,7 +20,7 @@ public final class MahapadmaCurse {
         return result;
     }
     private static boolean allowed(ServerLevel world,Player player,BlockPos pos){
-        return pos.getY()>=world.getMinBuildHeight() && pos.getY()<world.getMaxBuildHeight() && world.hasChunkAt(pos)
+        return pos.getY()>=world.getMinBuildHeight() && pos.getY()<world.getMaxBuildHeight() && LoadedChunks.at(world, pos)
             && world.getBlockState(pos).getMaterial().isReplaceable() && player.getAbilities().mayBuild
             && world.mayInteract(player,pos) && player.mayUseItemAt(pos,Direction.DOWN,ItemStack.EMPTY);
     }

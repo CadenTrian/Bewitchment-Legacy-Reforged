@@ -1,7 +1,7 @@
 {
     "variants":  {
                      "":  {
-                              "model":  "minecraft:block/oxeye_daisy"
+                              "model":  "bewitchment:block/flower_siphoning_oxeye_daisy"
                           }
                  }
 }

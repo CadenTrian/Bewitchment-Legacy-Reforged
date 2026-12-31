@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.block.GlyphBlock;
 import com.bewitchment.registry.ModRituals;
 
@@ -43,7 +44,7 @@ public final class RitualDrawingExecution {
                             ring,
                             center,
                             pos ->
-                                    level.hasChunkAt(pos)
+                                    LoadedChunks.at(level, pos)
                                             && level.getBlockState(pos).is(ModRituals.GLYPH.get())
                                             && RitualCircle.accepts(
                                                     required,

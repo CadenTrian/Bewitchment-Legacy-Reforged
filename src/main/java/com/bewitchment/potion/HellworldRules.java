@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
@@ -38,7 +39,7 @@ public final class HellworldRules {
     }
 
     private static String local(Block b) {
-        ResourceLocation id = b.getRegistryName();
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
         return id != null && id.getNamespace().equals("bewitchment") ? id.getPath() : "";
     }
 
@@ -105,7 +106,7 @@ public final class HellworldRules {
                 || b == Blocks.RED_SANDSTONE_SLAB
                 || name.equals("embittered_bricks_slab")) target = Blocks.NETHER_BRICK_SLAB;
         else {
-            ResourceLocation id = b.getRegistryName();
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
             if (id != null && id.getNamespace().equals("minecraft"))
                 for (DyeColor color : DyeColor.values())
                     if (id.getPath().equals(color.getName() + "_wool")) target = Blocks.RED_WOOL;

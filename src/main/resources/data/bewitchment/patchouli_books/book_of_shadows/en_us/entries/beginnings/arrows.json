@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:cold_iron_arrow",
+                      "title":  "Metal Arrows",
                       "type":  "patchouli:spotlight",
                       "text":  "Silver and Cold Iron Arrows work with bows, crossbows and dispensers. The picked-up arrow retains its material. Infinity does not grant unlimited metal arrows."
                   },

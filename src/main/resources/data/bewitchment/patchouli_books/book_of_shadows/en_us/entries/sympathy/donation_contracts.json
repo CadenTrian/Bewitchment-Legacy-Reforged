@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:contract",
+                      "title":  "Donation Contracts",
                       "type":  "patchouli:spotlight",
                       "text":  "Salamandrine Tolerance, Desiccation, Ignition and Mahapadma have donation tasks. Use an unsigned task to sign it. While carrying your signed task, matching items picked up from the ground are consumed toward its requirements. Items already in your inventory are not automatically taken."
                   },

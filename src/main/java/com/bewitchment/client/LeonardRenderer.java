@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 public final class LeonardRenderer extends MobRenderer<LeonardEntity, LegacyLeonardModel> {
     public LeonardRenderer(EntityRendererProvider.Context context) {
         super(context, new LegacyLeonardModel(), .3F);
-        addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this));
+        addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, context.getItemInHandRenderer()));
     }
 
     @Override

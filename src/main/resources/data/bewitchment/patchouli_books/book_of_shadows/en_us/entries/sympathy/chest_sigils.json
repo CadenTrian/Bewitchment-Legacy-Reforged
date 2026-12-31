@@ -2,8 +2,9 @@
     "pages":  [
                   {
                       "item":  "bewitchment:sigil_mending",
+                      "title":  "Chest Sigils",
                       "type":  "patchouli:spotlight",
-                      "text":  "Eleven sigils work in Dragon\u0027s Blood chests, doors and trapdoors: Mending, Binding, Cleansing, Luck, Disorientation, Shrieking, Ruin, Battle, Sentinel, Failure and Purity. Their original shared artwork and names are retained. Craft them at the Sigil Table using its exact five-by-five patterns. These eleven also work as placed sigils; see the Placed Sigils entry for their lifetime and pulse rules."
+                      "text":  "Dragon\u0027s Blood chests, doors and trapdoors accept Mending, Binding, Cleansing, Luck, Disorientation, Shrieking, Ruin, Battle, Sentinel, Failure and Purity. Use the exact 5 by 5 pattern at a Sigil Table. All eleven share an icon. See Placed Sigils for lifetimes and pulses."
                   },
                   {
                       "text":  "Mending grants Regeneration I for one hundred ticks, with a six-hundred-tick cooldown. Binding inflicts Slowness VI for three hundred ticks, also with a six-hundred-tick cooldown. Mending targets listed players; Binding targets unlisted players.",

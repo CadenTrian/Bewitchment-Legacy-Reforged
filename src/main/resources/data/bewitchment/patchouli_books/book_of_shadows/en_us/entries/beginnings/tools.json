@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:athame",
+                      "title":  "Athame and Boline",
                       "type":  "patchouli:spotlight",
                       "text":  "The Athame obtains special drops from eligible creatures killed with a direct strike. Hearts, Ectoplasm and other materials unlock further witchcraft. Carry empty glass bottles in your offhand to collect blood from eligible victims."
                   },

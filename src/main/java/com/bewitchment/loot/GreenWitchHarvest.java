@@ -1,7 +1,10 @@
 package com.bewitchment.loot;
 
+import net.minecraft.util.RandomSource;
 import com.bewitchment.registry.ModClothing;
-import com.google.gson.JsonObject;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.Entity;
@@ -10,13 +13,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.loot.*;
 import java.util.*;
 
 public final class GreenWitchHarvest extends LootModifier {
+    static final Codec<GreenWitchHarvest> CODEC = RecordCodecBuilder.create(instance ->
+            codecStart(instance).apply(instance, GreenWitchHarvest::new));
+
     public GreenWitchHarvest(LootItemCondition[] conditions) { super(conditions); }
-    @Override protected List<ItemStack> doApply(List<ItemStack> loot, LootContext context) {
+    @Override protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
         Entity harvester = context.getParamOrNull(LootContextParams.THIS_ENTITY);
         BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
         if (!(harvester instanceof Player) || state == null || !(state.getBlock() instanceof CropBlock)
@@ -24,9 +29,9 @@ public final class GreenWitchHarvest extends LootModifier {
                 || !context.getQueriedLootTableId().equals(state.getBlock().getLootTable())) return loot;
         return bonus(loot, context.getRandom());
     }
-    static List<ItemStack> bonus(List<ItemStack> loot, Random random) {
+    static ObjectArrayList<ItemStack> bonus(ObjectArrayList<ItemStack> loot, RandomSource random) {
         if (!random.nextBoolean()) return loot;
-        List<ItemStack> result = new ArrayList<>();
+        ObjectArrayList<ItemStack> result = new ObjectArrayList<>();
         for (ItemStack stack : loot) {
             if (stack.isEmpty()) continue;
             int remaining = stack.getCount() + random.nextInt(3);
@@ -37,9 +42,9 @@ public final class GreenWitchHarvest extends LootModifier {
         }
         return result;
     }
-    public static final class Serializer extends GlobalLootModifierSerializer<GreenWitchHarvest> {
-        @Override public GreenWitchHarvest read(ResourceLocation id, JsonObject json, LootItemCondition[] conditions) { return new GreenWitchHarvest(conditions); }
-        @Override public JsonObject write(GreenWitchHarvest modifier) { return makeConditions(modifier.conditions); }
+
+    @Override
+    public Codec<GreenWitchHarvest> codec() {
+        return CODEC;
     }
 }
-

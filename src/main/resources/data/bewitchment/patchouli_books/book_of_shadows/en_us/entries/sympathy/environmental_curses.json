@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:bottled_hellfire",
+                      "title":  "Environmental Curses",
                       "type":  "patchouli:spotlight",
                       "text":  "Conflagration, Overheating and Hydrophobia are lesser negative curses; Solar Hatred is a greater negative curse. They share the saved duration, offline pause and operator command described in Curses. Purity can remove the three lesser curses, but leaves Solar Hatred intact."
                   },

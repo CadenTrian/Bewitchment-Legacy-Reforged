@@ -91,10 +91,8 @@ public final class BafometyrEntity extends SummonableMonster {
                 && !target.getUUID().equals(summoner)
                 && BafometyrRules.prey(
                         target instanceof Player,
-                        ResourceLocation.fromNamespaceAndPath("bewitchment", "hellhound")
-                                        .equals(target.getType().getRegistryName())
-                                || ResourceLocation.fromNamespaceAndPath("bewitchment", "cleaver")
-                                        .equals(target.getType().getRegistryName()),
+                        target.getType() == ModCreatures.HELLHOUND.get()
+                                || target.getType() == ModCreatures.CLEAVER.get(),
                         target.fireImmune(),
                         target.getType()
                                 .is(
@@ -160,11 +158,6 @@ public final class BafometyrEntity extends SummonableMonster {
     @Override
     protected boolean shouldDropLoot() {
         return !spectral() && super.shouldDropLoot();
-    }
-
-    @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
     }
 
     @Override

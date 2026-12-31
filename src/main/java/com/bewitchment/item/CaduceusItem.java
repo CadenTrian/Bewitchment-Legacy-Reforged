@@ -1,5 +1,8 @@
 package com.bewitchment.item;
 
+import com.bewitchment.world.LoadedChunks;
+import net.minecraft.network.chat.Component;
+
 import com.bewitchment.Bewitchment;
 import com.bewitchment.entity.FeuerwurmEntity;
 import com.bewitchment.registry.ModCreatures;
@@ -13,7 +16,6 @@ import net.minecraft.world.effect.*;
 import net.minecraft.world.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.Difficulty;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -30,7 +32,7 @@ public final class CaduceusItem extends Item {
     private static boolean fits(ServerLevel world,FeuerwurmEntity entity){
         AABB box=entity.getBoundingBox();
         return CaduceusRules.fits(box,world.getWorldBorder().getMinX(),world.getWorldBorder().getMaxX(),world.getWorldBorder().getMinZ(),world.getWorldBorder().getMaxZ(),world.getMinBuildHeight(),world.getMaxBuildHeight())
-            && world.hasChunksAt(new BlockPos(box.minX,box.minY,box.minZ),new BlockPos(box.maxX,box.maxY,box.maxZ))
+            && LoadedChunks.cover(world, new BlockPos(box.minX,box.minY,box.minZ),new BlockPos(box.maxX,box.maxY,box.maxZ))
             && world.noCollision(entity) && !world.containsAnyLiquid(box);
     }
     @Override public InteractionResult useOn(UseOnContext context){
@@ -40,7 +42,7 @@ public final class CaduceusItem extends Item {
         if(context.getLevel().isClientSide)return InteractionResult.SUCCESS;
         ServerLevel world=(ServerLevel)context.getLevel();BlockPos pos=context.getClickedPos();
         if(!player.getAbilities().mayBuild || !world.mayInteract(player,pos) || !player.mayUseItemAt(pos.relative(context.getClickedFace()),context.getClickedFace(),held))return InteractionResult.FAIL;
-        if(world.getDifficulty()==Difficulty.PEACEFUL){player.displayClientMessage(new TranslatableComponent("item.bewitchment.caduceus.peaceful"),true);return InteractionResult.FAIL;}
+        if(world.getDifficulty()==Difficulty.PEACEFUL){player.displayClientMessage(Component.translatable("item.bewitchment.caduceus.peaceful"),true);return InteractionResult.FAIL;}
         LivingEntity target=player.getLastHurtByMob()!=null?player.getLastHurtByMob():player.getLastHurtMob();
         int spawned=CaduceusRules.spawn(world.random.nextInt(3),()->{
             FeuerwurmEntity entity=ModCreatures.FEUERWURM.get().create(world);if(entity==null)return null;
@@ -49,15 +51,15 @@ public final class CaduceusItem extends Item {
             entity.moveTo(pos.getX()+world.random.nextGaussian()*.8,pos.getY()+1,pos.getZ()+world.random.nextGaussian()*.8,0,0);
             return entity;
         },entity->fits(world,entity) && world.addFreshEntity(entity));
-        if(spawned==0){player.displayClientMessage(new TranslatableComponent("item.bewitchment.caduceus.blocked"),true);return InteractionResult.FAIL;}
+        if(spawned==0){player.displayClientMessage(Component.translatable("item.bewitchment.caduceus.blocked"),true);return InteractionResult.FAIL;}
         player.getCooldowns().addCooldown(this,CaduceusRules.COOLDOWN);
         held.hurtAndBreak(1,player,e->e.broadcastBreakEvent(hand));
         return InteractionResult.CONSUME;
     }
     @SubscribeEvent(priority=EventPriority.NORMAL)
     public static void rescue(LivingDeathEvent event){
-        if(event.isCanceled() || !(event.getEntityLiving() instanceof Player) || event.getEntityLiving().level.isClientSide)return;
-        Player player=(Player)event.getEntityLiving();
+        if(event.isCanceled() || !(event.getEntity() instanceof Player) || event.getEntity().level.isClientSide)return;
+        Player player=(Player)event.getEntity();
         InteractionHand hand=CaduceusRules.rescueHand(player.getMainHandItem().getItem() instanceof CaduceusItem,player.getOffhandItem().getItem() instanceof CaduceusItem);
         if(hand==null)return;
         event.setCanceled(true);player.setHealth(CaduceusRules.rescueHealth(player.getMaxHealth()));

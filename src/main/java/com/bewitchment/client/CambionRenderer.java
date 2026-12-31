@@ -16,7 +16,7 @@ public final class CambionRenderer extends MobRenderer<CambionEntity, LegacyCamb
     public CambionRenderer(EntityRendererProvider.Context context) {
         super(context, new LegacyCambionModel(false), .3F);
         regular = model;
-        addLayer(new ItemInHandLayer<>(this));
+        addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
         addLayer(
                 new HumanoidArmorLayer<
                         CambionEntity, LegacyCambionModel, HumanoidModel<CambionEntity>>(

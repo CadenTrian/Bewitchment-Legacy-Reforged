@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:brazier",
+                      "title":  "Brazier Automation",
                       "type":  "patchouli:spotlight",
                       "text":  "Hoppers and compatible item pipes can now insert and extract Brazier offerings through any face. They use the same nine slots as manual insertion. Every slot accepts one item, so repeated ingredients occupy separate slots. There is no separate output inventory."
                   },

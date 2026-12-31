@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.item.*;
 
 import net.minecraft.core.BlockPos;
@@ -93,7 +94,7 @@ public final class RitualTeleport {
                 || !WaystoneItem.validPosition(destination)
                 || world.isOutsideBuildHeight(destination)
                 || world.isOutsideBuildHeight(destination.below())
-                || !world.hasChunkAt(destination)
+                || !LoadedChunks.at(world, destination)
                 || !world.getBlockState(destination.below())
                         .isFaceSturdy(world, destination.below(), Direction.UP)) return null;
         List<Entity> travelers =

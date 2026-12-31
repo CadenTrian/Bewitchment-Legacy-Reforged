@@ -1,5 +1,7 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
+import net.minecraft.util.RandomSource;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +25,7 @@ public final class LesserHellmouth {
         return failure(world.getDifficulty() == Difficulty.PEACEFUL, world.isRaining());
     }
 
-    static int count(Random random) {
+    static int count(RandomSource random) {
         // Legacy rerolls its loop bound each iteration; it is not a uniform 2..5 roll.
         int count = 0;
         while (count < random.nextInt(4) + 2) count++;
@@ -34,7 +36,7 @@ public final class LesserHellmouth {
         return pig ? EntityType.ZOMBIFIED_PIGLIN : EntityType.MAGMA_CUBE;
     }
 
-    static int offset(Random random) {
+    static int offset(RandomSource random) {
         return random.nextInt(12) - 6;
     }
 
@@ -55,7 +57,7 @@ public final class LesserHellmouth {
     static BlockPos landing(ServerLevel world, BlockPos center) {
         BlockPos pos = center.offset(offset(world.random), 0, offset(world.random));
         if (world.isOutsideBuildHeight(pos)
-                || !world.hasChunkAt(pos)
+                || !LoadedChunks.at(world, pos)
                 || !world.getWorldBorder().isWithinBounds(pos)) return null;
         while (pos.getY() > world.getMinBuildHeight()) {
             if (world.getBlockState(pos.below()).getMaterial().blocksMotion()) return pos;

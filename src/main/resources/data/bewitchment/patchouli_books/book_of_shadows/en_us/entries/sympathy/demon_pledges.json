@@ -5,6 +5,7 @@
     "sortnum":  116,
     "pages":  [
                   {
+                      "title":  "Demon Pledges",
                       "type":  "patchouli:spotlight",
                       "item":  "bewitchment:stew_of_the_grotesque",
                       "text":  "Greater-demon allegiance has saved state and creature protections. Both Leonard and Baphomet can now be summoned through their rituals and pledged to. Demon and Demoness merchants do not accept pledges. Operators can also test the implemented effects with the pledge command."
@@ -23,7 +24,7 @@
                   },
                   {
                       "type":  "patchouli:text",
-                      "text":  "Wear a full Alchemist, Besmirched, Green Witch or Witches set. Hold a Pentacle offhand for Baphomet or a Green Candle for Leonard, then eat stew within eight horizontal and five vertical blocks of the boss. The nearest living pledgeable entity is selected, with a stable tie break. The token is retained. See $(l:sympathy/conjure_leonard)Conjure Leonard$() and $(l:sympathy/conjure_baphomet)Conjure Baphomet$() for summoning."
+                      "text":  "Wear a full Alchemist, Besmirched, Hedgewitch or Witches set. Hold a Pentacle offhand for Baphomet or a Green Candle for Leonard, then eat stew within eight horizontal and five vertical blocks of the boss. The nearest living pledgeable entity is selected, with a stable tie break. The token is retained. See $(l:sympathy/conjure_leonard)Conjure Leonard$() and $(l:sympathy/conjure_baphomet)Conjure Baphomet$() for summoning."
                   },
                   {
                       "type":  "patchouli:text",

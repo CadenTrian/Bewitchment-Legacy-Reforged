@@ -1,5 +1,7 @@
 package com.bewitchment.trade;
 
+import net.minecraft.util.RandomSource;
+
 import com.bewitchment.item.KillContractItem;
 import com.bewitchment.machine.ChestSigilData;
 import net.minecraft.world.item.*;
@@ -9,7 +11,7 @@ import java.util.*;
 
 /** Server-owned state; the future merchant adapter must call completeTrade exactly once per purchase. */
 public final class DemonMerchantState {
-    @FunctionalInterface public interface Factory {MerchantOffer create(DemonTrades.Entry entry,Random random,boolean discounted);}
+    @FunctionalInterface public interface Factory {MerchantOffer create(DemonTrades.Entry entry,RandomSource random,boolean discounted);}
     public static final class TradeResult {
         public final boolean accepted,scheduledReset;public final int xp;
         private TradeResult(boolean accepted,boolean scheduledReset,int xp){this.accepted=accepted;this.scheduledReset=scheduledReset;this.xp=xp;}
@@ -20,19 +22,19 @@ public final class DemonMerchantState {
     private int level,resetTicks;
     private UUID lastBuyer;
     public DemonMerchantState(String career){if(!CAREERS.contains(career))throw new IllegalArgumentException("Unknown demon career");this.career=career;}
-    public static DemonMerchantState random(Random random){return new DemonMerchantState(CAREERS.get(random.nextInt(CAREERS.size())));}
+    public static DemonMerchantState random(RandomSource random){return new DemonMerchantState(CAREERS.get(random.nextInt(CAREERS.size())));}
     public String career(){return career;}
     public int level(){return level;}
     public int resetTicks(){return resetTicks;}
     public UUID lastBuyer(){return lastBuyer;}
     public List<MerchantOffer> offers(){return Collections.unmodifiableList(offers);}
-    public void open(Random random,boolean discounted){open(random,discounted,DemonTrades::generate);}
-    public void open(Random random,boolean discounted,Factory factory){
+    public void open(RandomSource random,boolean discounted){open(random,discounted,DemonTrades::generate);}
+    public void open(RandomSource random,boolean discounted,Factory factory){
         if(level!=0)return;
         List<MerchantOffer> initial=generate(1,random,discounted,factory);
         offers.addAll(initial);level=1;
     }
-    private List<MerchantOffer> generate(int next,Random random,boolean discounted,Factory factory){
+    private List<MerchantOffer> generate(int next,RandomSource random,boolean discounted,Factory factory){
         List<MerchantOffer> generated=new ArrayList<>();
         for(DemonTrades.Entry entry:DemonTrades.select(career,next,random)){
             MerchantOffer offer=Objects.requireNonNull(factory.create(entry,random,discounted),"Missing generated offer");
@@ -40,16 +42,16 @@ public final class DemonMerchantState {
         }
         return generated;
     }
-    public TradeResult completeTrade(MerchantOffer offer,UUID buyer,Random random){
+    public TradeResult completeTrade(MerchantOffer offer,UUID buyer,RandomSource random){
         if(offer==null || !offers.contains(offer) || offer.isOutOfStock())return new TradeResult(false,false,0);
         offer.increaseUses();int xp=3+random.nextInt(4);
         boolean schedule=offer.getUses()==1 || random.nextInt(5)==0;
         if(schedule){resetTicks=40;lastBuyer=buyer;xp+=5;}
         return new TradeResult(true,schedule,offer.shouldRewardExp()?xp:0);
     }
-    public boolean tick(boolean trading,boolean discounted,Random random){return tick(trading,discounted,random,DemonTrades::generate);}
+    public boolean tick(boolean trading,boolean discounted,RandomSource random){return tick(trading,discounted,random,DemonTrades::generate);}
     /** Returns true once when the caller should apply 200 ticks of Regeneration I. */
-    public boolean tick(boolean trading,boolean discounted,Random random,Factory factory){
+    public boolean tick(boolean trading,boolean discounted,RandomSource random,Factory factory){
         if(trading || resetTicks==0)return false;
         if(resetTicks>1){resetTicks--;return false;}
         // Stage everything before committing, so generation failure cannot partly restock a merchant.

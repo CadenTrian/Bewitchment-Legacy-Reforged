@@ -164,11 +164,6 @@ public final class ShadowPersonEntity extends SummonableMonster {
     }
 
     @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
-    }
-
-    @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
         if (!spectral()) super.dropCustomDeathLoot(source, looting, recentlyHit);
     }

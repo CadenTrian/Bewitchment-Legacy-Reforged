@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.block.WitchesCauldronBlock;
 import com.bewitchment.registry.ModItems;
 
@@ -82,7 +83,7 @@ public final class CauldronTile extends BlockEntity {
     private boolean active() {
         return level instanceof ServerLevel
                 && !isRemoved()
-                && level.hasChunkAt(worldPosition)
+                && LoadedChunks.at(level, worldPosition)
                 && level.getBlockEntity(worldPosition) == this;
     }
 
@@ -132,7 +133,7 @@ public final class CauldronTile extends BlockEntity {
     private boolean drawPower(int amount) {
         BlockEntity source =
                 altarPos != null
-                                && level.hasChunkAt(altarPos)
+                                && LoadedChunks.at(level, altarPos)
                                 && AltarTile.inRange(altarPos, worldPosition)
                         ? level.getBlockEntity(altarPos)
                         : null;

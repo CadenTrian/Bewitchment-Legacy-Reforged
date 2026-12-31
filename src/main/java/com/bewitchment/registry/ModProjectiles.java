@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
 import net.minecraftforge.registries.*;
 
 public final class ModProjectiles {
-    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITIES, "bewitchment");
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, "bewitchment");
     public static final RegistryObject<EntityType<MetalArrowEntity>> METAL_ARROW = ENTITIES.register("silver_arrow", () ->
             EntityType.Builder.<MetalArrowEntity>of(MetalArrowEntity::new, MobCategory.MISC).sized(0.5F, 0.5F)
                     .clientTrackingRange(4).updateInterval(20).build("bewitchment:silver_arrow"));

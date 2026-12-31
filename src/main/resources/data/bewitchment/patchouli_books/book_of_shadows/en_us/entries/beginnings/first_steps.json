@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:mandrake_root",
+                      "title":  "Beginning Witchcraft",
                       "type":  "patchouli:spotlight",
                       "text":  "Gather herb seeds from grass, grow Mandrake and Hellebore, then craft this book with a Book and black dye. Build a Witches\u0027 Oven, fire some jars, and begin collecting fumes."
                   },

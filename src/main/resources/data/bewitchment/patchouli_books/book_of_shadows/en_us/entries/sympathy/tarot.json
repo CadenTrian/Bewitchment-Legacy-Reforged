@@ -27,7 +27,7 @@
                   {
                       "type":  "patchouli:text",
                       "title":  "Clothing and Cold Iron",
-                      "text":  "A full worn cold-iron helmet, chestplate, leggings and boots shrouds all status details. A shrouded reading still costs 1,000 power. Carried or partial armor does not shroud. Clothing reports a complete Green Witch, Besmirched, Alchemist or Witches outfit, otherwise no matching outfit. Hats and alternate hoods follow the normal set rules."
+                      "text":  "A full worn cold-iron helmet, chestplate, leggings and boots shrouds all status details. A shrouded reading still costs 1,000 power. Carried or partial armor does not shroud. Clothing reports a complete Hedgewitch, Besmirched, Alchemist or Witches outfit, otherwise no matching outfit. Hats and alternate hoods follow the normal set rules."
                   },
                   {
                       "type":  "patchouli:text",
@@ -52,7 +52,7 @@
                   {
                       "type":  "patchouli:text",
                       "title":  "Carried Protection",
-                      "text":  "Checks a Totem of Undying held in either hand, or a usable defensive poppet bound to the target in their inventory. Empty, exhausted, unbound, wrongly bound and offensive Voodoo poppets do not qualify. Charges and items are not consumed by inspection. A Totem elsewhere in the inventory does not qualify. Shelves, Curios accessories, other mods and other defenses are outside this check. Presence is conditional protection, not a promise of survival."
+                      "text":  "This reading checks for a Totem of Undying in either hand or a usable defensive poppet bound to the target in their inventory. It ignores offensive Voodoo poppets, spent poppets, stored Totems, shelves and Curios. It spends no items or charges. Protection depends on the danger."
                   }
               ]
 }

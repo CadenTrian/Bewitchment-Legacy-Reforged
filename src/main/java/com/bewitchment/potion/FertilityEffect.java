@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.Bewitchment;
 
 import net.minecraft.core.BlockPos;
@@ -61,9 +62,9 @@ public final class FertilityEffect extends TerrainBrewEffect {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.WorldTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !(event.world instanceof ServerLevel)) return;
-        ServerLevel world = (ServerLevel) event.world;
+    public static void tick(TickEvent.LevelTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel)) return;
+        ServerLevel world = (ServerLevel) event.level;
         var pending = work(world);
         if (pending.pending() == 0) return;
         pending.tick(
@@ -76,14 +77,14 @@ public final class FertilityEffect extends TerrainBrewEffect {
                     }
 
                     public boolean visit(BlockPos pos) {
-                        if (!world.hasChunkAt(pos) || !world.getWorldBorder().isWithinBounds(pos))
+                        if (!LoadedChunks.at(world, pos) || !world.getWorldBorder().isWithinBounds(pos))
                             return false;
                         BlockState before = world.getBlockState(pos);
                         if (!eligible(before) || !BrewTerrain.editable(world, actor, pos))
                             return false;
                         // Growth can spread beyond its source. Require nearby chunks to be present
                         // first.
-                        if (!world.isAreaLoaded(pos, 16)) return false;
+                        if (!LoadedChunks.around(world, pos, 16)) return false;
                         BonemealableBlock growable = (BonemealableBlock) before.getBlock();
                         return FertilityGrowth.apply(
                                 new FertilityGrowth.Target() {
@@ -104,7 +105,7 @@ public final class FertilityEffect extends TerrainBrewEffect {
                                     public boolean unchanged() {
                                         return BrewTerrain.editable(world, actor, pos)
                                                 && world.getBlockState(pos).equals(before)
-                                                && world.isAreaLoaded(pos, 16);
+                                                && LoadedChunks.around(world, pos, 16);
                                     }
 
                                     public void grow() {

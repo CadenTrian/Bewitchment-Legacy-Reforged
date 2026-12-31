@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.registry.ModBlocks;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,7 +10,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.*;
 import net.minecraft.server.level.ServerLevel;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class SpanishMossBlock extends VineBlock {
@@ -33,8 +34,8 @@ public final class SpanishMossBlock extends VineBlock {
     @Override public BlockState updateShape(BlockState state, Direction direction, BlockState other, LevelAccessor world, BlockPos pos, BlockPos neighbor) {
         BlockState result = supported(state, world, pos); return hasFaces(result) ? result : Blocks.AIR.defaultBlockState();
     }
-    @Override public void randomTick(BlockState state, ServerLevel world, BlockPos pos, Random random) {
-        if (terminal || !world.isAreaLoaded(pos, 4)) return;
+    @Override public void randomTick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
+        if (terminal || !LoadedChunks.around(world, pos, 4)) return;
         boolean emptyBelow = world.isEmptyBlock(pos.below());
         super.randomTick(state, world, pos, random);
         BlockState below = world.getBlockState(pos.below());

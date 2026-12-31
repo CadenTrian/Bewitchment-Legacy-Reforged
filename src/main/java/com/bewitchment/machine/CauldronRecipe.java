@@ -15,7 +15,6 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.RecipeMatcher;
-import net.minecraftforge.registries.ForgeRegistryEntry;
 
 import java.util.*;
 
@@ -97,7 +96,7 @@ public final class CauldronRecipe implements Recipe<SimpleContainer> {
         return true;
     }
 
-    public static final class Serializer extends ForgeRegistryEntry<RecipeSerializer<?>>
+    public static final class Serializer
             implements RecipeSerializer<CauldronRecipe> {
         @Override
         public CauldronRecipe fromJson(ResourceLocation id, JsonObject json) {

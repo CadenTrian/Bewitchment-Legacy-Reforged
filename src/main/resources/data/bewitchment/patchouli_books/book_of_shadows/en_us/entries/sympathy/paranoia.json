@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:ender_eye",
+                      "title":  "Paranoia",
                       "type":  "patchouli:spotlight",
                       "text":  "Paranoia is a greater negative curse. It refreshes Blindness IV for two hundred fifty-six ticks on each active server player tick, retaining the original duration and amplifier. Milk or Cleansing can remove the potion effect, but the curse applies it again. Purity cannot remove this greater curse."
                   },

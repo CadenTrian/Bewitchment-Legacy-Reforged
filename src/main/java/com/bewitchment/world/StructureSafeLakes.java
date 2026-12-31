@@ -49,8 +49,7 @@ public final class StructureSafeLakes extends LakeFeature {
     }
 
     boolean place(FeaturePlaceContext<Configuration> context, StructurePlacementData data) {
-        // 1.18.2 starts exactly four blocks below the supplied origin. It writes a 16 x 8 x 16
-        // volume.
+        // Vanilla writes a 16 x 8 x 16 volume starting four blocks below the supplied origin.
         var origin = context.origin();
         if (origin.getY() <= context.level().getMinBuildHeight() + 4) return false;
         BoundingBox affected = BoundingBox.fromCorners(origin.below(4), origin.offset(15, 3, 15));

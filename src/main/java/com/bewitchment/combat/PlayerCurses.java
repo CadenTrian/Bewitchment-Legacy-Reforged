@@ -14,7 +14,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.common.Tags;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -59,7 +59,7 @@ public final class PlayerCurses {
     }
 
     public static boolean misfortuneEligible(MobEffect effect) {
-        var id = effect.getRegistryName();
+        var id = ForgeRegistries.MOB_EFFECTS.getKey(effect);
         return effect.getCategory() == MobEffectCategory.HARMFUL
                 && !effect.isInstantenous()
                 && effect != MobEffects.POISON
@@ -85,9 +85,7 @@ public final class PlayerCurses {
                     player.level.getEntitiesOfClass(Mob.class, area, entity -> entity.isAlive()))
                 mob.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200));
         } else if (kind == CurseData.Kind.OVERHEATING) {
-            var biome = player.level.getBiome(player.blockPosition()).unwrapKey();
-            if (biome.isPresent()
-                    && BiomeDictionary.hasType(biome.get(), BiomeDictionary.Type.HOT)) {
+            if (player.level.getBiome(player.blockPosition()).is(Tags.Biomes.IS_HOT)) {
                 player.setSecondsOnFire(5);
                 player.addEffect(new MobEffectInstance(ModEffects.HELLFIRE.get(), 200));
             }
@@ -119,7 +117,7 @@ public final class PlayerCurses {
             var effects = new ArrayList<MobEffect>();
             for (var effect : ForgeRegistries.MOB_EFFECTS.getValues())
                 if (misfortuneEligible(effect)) effects.add(effect);
-            effects.sort(Comparator.comparing(effect -> effect.getRegistryName().toString()));
+            effects.sort(Comparator.comparing(effect -> ForgeRegistries.MOB_EFFECTS.getKey(effect).toString()));
             if (!effects.isEmpty())
                 player.addEffect(
                         new MobEffectInstance(
@@ -153,9 +151,9 @@ public final class PlayerCurses {
 
     @SubscribeEvent
     public static void clone(PlayerEvent.Clone event) {
-        if (event.getPlayer().level.isClientSide) return;
+        if (event.getEntity().level.isClientSide) return;
         var old = event.getOriginal().getPersistentData();
-        var next = event.getPlayer().getPersistentData();
+        var next = event.getEntity().getPersistentData();
         next.remove(KEY);
         if (old.contains(KEY, 10)) next.put(KEY, old.getCompound(KEY).copy());
     }
@@ -163,7 +161,7 @@ public final class PlayerCurses {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void wetDamage(LivingDamageEvent event) {
         if (event.isCanceled()
-                || !(event.getEntityLiving() instanceof Player player)
+                || !(event.getEntity() instanceof Player player)
                 || player.level.isClientSide
                 || !Float.isFinite(event.getAmount())
                 || event.getAmount() <= 0) return;

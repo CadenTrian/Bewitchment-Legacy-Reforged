@@ -1,5 +1,6 @@
 {
-  "parent": "minecraft:block/door_top",
+  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/door_top_left",
   "textures": {
     "top": "bewitchment:block/juniper_door_top",
     "bottom": "bewitchment:block/juniper_door_bottom"

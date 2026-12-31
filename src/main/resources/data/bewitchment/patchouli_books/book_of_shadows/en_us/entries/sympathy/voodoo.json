@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:poppet_voodoo",
+                      "title":  "Voodoo and Wards",
                       "type":  "patchouli:spotlight",
                       "text":  "Bind a Voodoo Poppet to a target. Sneak-use it with a Bone Needle in your inventory to attempt two magic damage, spending a needle and a charge. The target must be alive and loaded in the same dimension."
                   },

@@ -70,9 +70,9 @@ public final class DrudenEntity extends SummonableMonster {
                     net.minecraft.world.entity.EquipmentSlot.MAINHAND,
                     new net.minecraft.world.item.ItemStack(
                             com.bewitchment.registry.ModItems.THYRSUS.get()));
-        else if (roll > 10) populateDefaultEquipmentSlots(difficulty);
+        else if (roll > 10) populateDefaultEquipmentSlots(random, difficulty);
         setCanPickUpLoot(random.nextFloat() < .35F * difficulty.getSpecialMultiplier());
-        populateDefaultEquipmentEnchantments(difficulty);
+        populateDefaultEquipmentEnchantments(random, difficulty);
         return data;
     }
 
@@ -176,11 +176,6 @@ public final class DrudenEntity extends SummonableMonster {
     @Override
     protected boolean shouldDropLoot() {
         return !spectral() && super.shouldDropLoot();
-    }
-
-    @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
     }
 
     @Override

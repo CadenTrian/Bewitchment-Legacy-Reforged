@@ -1,5 +1,7 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import com.bewitchment.block.SpinningWheelBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.player.*;
@@ -40,7 +42,7 @@ public final class SpinningWheelTile extends BlockEntity implements MenuProvider
     };
     public SpinningWheelTile(BlockPos pos, BlockState state) { super(ModMachines.SPINNING_WHEEL.get(), pos, state); }
     private boolean drawPower() {
-        BlockEntity source = altarPos != null && AltarTile.inRange(altarPos, worldPosition) && level.hasChunkAt(altarPos) ? level.getBlockEntity(altarPos) : null;
+        BlockEntity source = altarPos != null && AltarTile.inRange(altarPos, worldPosition) && LoadedChunks.at(level, altarPos) ? level.getBlockEntity(altarPos) : null;
         if (!(source instanceof AltarTile) || !((AltarTile)source).intact()) {
             altarPos = null;
             if (level.getGameTime() < nextSearch) return false;
@@ -128,13 +130,13 @@ public final class SpinningWheelTile extends BlockEntity implements MenuProvider
         altarPos = tag.contains("AltarPos") ? BlockPos.of(tag.getLong("AltarPos")) : null;
     }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (!isRemoved() && cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return (side == Direction.DOWN ? outputs : inputs).cast();
+        if (!isRemoved() && cap == ForgeCapabilities.ITEM_HANDLER) return (side == Direction.DOWN ? outputs : inputs).cast();
         return super.getCapability(cap, side);
     }
     @Override public void invalidateCaps() { super.invalidateCaps(); inputs.invalidate(); outputs.invalidate(); }
     @Override public void reviveCaps() {
         super.reviveCaps(); inputs = LazyOptional.of(() -> new RangedWrapper(inventory, 0, 4)); outputs = LazyOptional.of(() -> new RangedWrapper(inventory, 4, 6));
     }
-    @Override public Component getDisplayName() { return new TranslatableComponent("block.bewitchment.spinning_wheel"); }
+    @Override public Component getDisplayName() { return Component.translatable("block.bewitchment.spinning_wheel"); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) { return new SpinningWheelMenu(id, inv, this); }
 }

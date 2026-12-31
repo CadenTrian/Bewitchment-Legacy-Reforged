@@ -165,11 +165,6 @@ public final class BlackDogEntity extends SummonableMonster {
     }
 
     @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
-    }
-
-    @Override
     public boolean removeWhenFarAway(double distance) {
         return !hasCustomName();
     }

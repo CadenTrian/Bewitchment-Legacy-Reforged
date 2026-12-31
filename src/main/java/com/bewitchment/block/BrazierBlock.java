@@ -104,7 +104,7 @@ public final class BrazierBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void animateTick(BlockState state, Level world, BlockPos pos, java.util.Random random) {
+    public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
         if (state.getValue(LIT) && random.nextDouble() < .33)
             for (int i = 0; i < 8; i++)
                 world.addParticle(

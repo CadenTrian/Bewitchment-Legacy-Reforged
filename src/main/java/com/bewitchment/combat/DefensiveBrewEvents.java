@@ -19,7 +19,7 @@ public final class DefensiveBrewEvents {
     // Magic Weakness runs at HIGH; resistance divides the resulting damage at NORMAL.
     @SubscribeEvent
     public static void reduce(LivingDamageEvent event) {
-        LivingEntity target = event.getEntityLiving();
+        LivingEntity target = event.getEntity();
         if (event.isCanceled()
                 || target.level.isClientSide
                 || !Float.isFinite(event.getAmount())
@@ -36,7 +36,7 @@ public final class DefensiveBrewEvents {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void shell(LivingDamageEvent event) {
-        LivingEntity target = event.getEntityLiving();
+        LivingEntity target = event.getEntity();
         if (event.isCanceled() || target.level.isClientSide) return;
         MobEffectInstance effect = target.getEffect(ModEffects.SHELL_ARMOR.get());
         if (effect != null
@@ -54,7 +54,7 @@ public final class DefensiveBrewEvents {
 
     @SubscribeEvent
     public static void jump(LivingEvent.LivingJumpEvent event) {
-        LivingEntity target = event.getEntityLiving();
+        LivingEntity target = event.getEntity();
         if (target.level.isClientSide) return;
         MobEffectInstance effect = target.getEffect(ModEffects.SINKING.get());
         if (effect != null

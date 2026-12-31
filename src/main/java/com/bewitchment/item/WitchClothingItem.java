@@ -23,13 +23,13 @@ public final class WitchClothingItem extends ArmorItem {
     }
     @Override public void appendHoverText(ItemStack stack, net.minecraft.world.level.Level world, java.util.List<net.minecraft.network.chat.Component> lines, TooltipFlag flag) {
         if (family.equals("alchemist") || family.equals("green_witch")) {
-            lines.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.bewitchment.clothing_set").withStyle(net.minecraft.ChatFormatting.GRAY));
-            lines.add(new net.minecraft.network.chat.TranslatableComponent("tooltip.bewitchment." + family + "_set").withStyle(net.minecraft.ChatFormatting.DARK_GREEN));
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.bewitchment.clothing_set").withStyle(net.minecraft.ChatFormatting.GRAY));
+            lines.add(net.minecraft.network.chat.Component.translatable("tooltip.bewitchment." + family + "_set").withStyle(net.minecraft.ChatFormatting.DARK_GREEN));
         }
     }
-    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.IItemRenderProperties> consumer) {
-        consumer.accept(new net.minecraftforge.client.IItemRenderProperties() {
-            @Override public net.minecraft.client.model.HumanoidModel<?> getArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+            @Override public net.minecraft.client.model.HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack, EquipmentSlot slot, net.minecraft.client.model.HumanoidModel<?> original) {
                 return com.bewitchment.client.model.armor.ModelWitchesArmor.create(slot, pointed);
             }
         });

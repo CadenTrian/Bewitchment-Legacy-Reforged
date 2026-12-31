@@ -10,7 +10,7 @@ import net.minecraft.world.*;
 import net.minecraft.core.*;
 import net.minecraft.world.phys.shapes.*;
 import net.minecraft.world.*;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
@@ -49,7 +49,7 @@ public final class CandleBlock extends Block {
                 () -> stack.hurtAndBreak(1, player, entity -> entity.broadcastBreakEvent(hand)),
                 () -> world.playSound(null, pos, lit ? SoundEvents.FIRE_EXTINGUISH : SoundEvents.FLINTANDSTEEL_USE,
                         SoundSource.BLOCKS, CandleInteraction.volume(lit), CandleInteraction.pitch(lit, world.random)));
-    }    @Override public void animateTick(BlockState state, Level world, BlockPos pos, Random random) {
+    }    @Override public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (!state.getValue(LIT)) return;
         world.addParticle(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + (candelabra ? 1.175 : 0.7), pos.getZ() + 0.5, 0, 0, 0);
         if (candelabra) for (Direction direction : Direction.Plane.HORIZONTAL)

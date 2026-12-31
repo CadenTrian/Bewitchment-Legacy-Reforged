@@ -1,5 +1,6 @@
 package com.bewitchment.entity;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.block.CandleBlock;
 import com.bewitchment.registry.ModBlocks;
 
@@ -132,7 +133,7 @@ public final class GhostEntity extends SummonableMonster {
                 BlockPos.betweenClosed(center.offset(-8, -8, -8), center.offset(8, 8, 8))) {
             if (pos.getY() < level.getMinBuildHeight()
                     || pos.getY() >= level.getMaxBuildHeight()
-                    || !level.hasChunkAt(pos)) continue;
+                    || !LoadedChunks.at(level, pos)) continue;
             BlockState state = level.getBlockState(pos);
             boolean candle =
                     state.getBlock() instanceof CandleBlock
@@ -149,7 +150,7 @@ public final class GhostEntity extends SummonableMonster {
     }
 
     private boolean loaded(net.minecraft.world.phys.AABB box) {
-        return level.hasChunksAt(
+        return LoadedChunks.cover(level,
                 new BlockPos(box.minX, box.minY, box.minZ),
                 new BlockPos(box.maxX, box.maxY, box.maxZ));
     }
@@ -201,11 +202,6 @@ public final class GhostEntity extends SummonableMonster {
     }
 
     @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
-    }
-
-    @Override
     protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
         if (!spectral()) super.dropCustomDeathLoot(source, looting, recentlyHit);
     }
@@ -238,7 +234,7 @@ public final class GhostEntity extends SummonableMonster {
             if (operation != Operation.MOVE_TO) return;
             Vec3 delta = new Vec3(wantedX - getX(), wantedY - getY(), wantedZ - getZ());
             double distance = delta.length();
-            if (!level.hasChunkAt(new BlockPos(wantedX, wantedY, wantedZ))) {
+            if (!LoadedChunks.at(level, new BlockPos(wantedX, wantedY, wantedZ))) {
                 operation = Operation.WAIT;
                 setDeltaMovement(Vec3.ZERO);
                 return;
@@ -282,7 +278,7 @@ public final class GhostEntity extends SummonableMonster {
                                         random.nextInt(15) - 7,
                                         random.nextInt(7) - 3,
                                         random.nextInt(15) - 7);
-                if (level.hasChunkAt(pos) && level.isEmptyBlock(pos)) {
+                if (LoadedChunks.at(level, pos) && level.isEmptyBlock(pos)) {
                     moveControl.setWantedPosition(
                             pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, .25);
                     if (getTarget() == null)

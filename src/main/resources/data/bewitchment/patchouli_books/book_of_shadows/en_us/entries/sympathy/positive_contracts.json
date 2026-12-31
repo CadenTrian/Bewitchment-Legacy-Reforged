@@ -2,8 +2,9 @@
     "pages":  [
                   {
                       "item":  "minecraft:paper",
+                      "title":  "Contract Benefits",
                       "type":  "patchouli:spotlight",
-                      "text":  "Five positive contract effects are available: Berserker, Salamandrine Tolerance, Devouring Rage, Desiccation and Ignition. All are lesser positive effects stored alongside curses. Berserker and Devouring Rage now have signable kill tasks. Salamandrine Tolerance, Desiccation and Ignition have donation tasks. Conjure Demon now provides ritual access to merchants; operators can issue tasks or apply effects directly."
+                      "text":  "Contracts grant five lesser benefits stored alongside curses. Sign a kill task for Berserker or Devouring Rage. Donate items for Salamandrine Tolerance, Desiccation or Ignition. Use Conjure Demon to meet a merchant. Operators can issue tasks or grant effects directly."
                   },
                   {
                       "text":  "Berserker multiplies damage you deal by maximum health divided by current health. At half health damage doubles; at quarter health it quadruples. Full or over-maximum health leaves damage unchanged. Invalid health values do not scale damage, and extreme results are capped to a finite value.",

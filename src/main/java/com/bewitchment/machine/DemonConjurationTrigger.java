@@ -17,7 +17,7 @@ public final class DemonConjurationTrigger {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void death(LivingDeathEvent event) {
         if (event.isCanceled()) return;
-        var victim = event.getEntityLiving();
+        var victim = event.getEntity();
         if (victim instanceof Villager
                 || victim instanceof Witch
                 || victim instanceof SpellcasterIllager

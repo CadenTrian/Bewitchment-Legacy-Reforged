@@ -13,7 +13,7 @@ public final class ModMachines {
                     net.minecraft.world.level.block.entity.BlockEntityType<SiphoningFlowerTile>>
             SIPHONING_FLOWER;
     public static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>>
-            TILES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITIES, Bewitchment.MOD_ID);
+            TILES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Bewitchment.MOD_ID);
 
     static {
         SIPHONING_FLOWER =
@@ -83,7 +83,7 @@ public final class ModMachines {
                                                             .get())
                                             .build(null));
     public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS =
-            DeferredRegister.create(ForgeRegistries.CONTAINERS, Bewitchment.MOD_ID);
+            DeferredRegister.create(ForgeRegistries.MENU_TYPES, Bewitchment.MOD_ID);
     public static final RegistryObject<
                     net.minecraft.world.level.block.entity.BlockEntityType<DistilleryTile>>
             DISTILLERY =

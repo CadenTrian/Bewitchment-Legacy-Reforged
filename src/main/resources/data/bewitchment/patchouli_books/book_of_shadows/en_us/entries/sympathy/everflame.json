@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:flint_and_steel",
+                      "title":  "Everflame",
                       "type":  "patchouli:spotlight",
                       "text":  "Everflame is a greater negative curse. It occasionally ignites air above flammable blocks near its victim. Each eligible server player tick has a 0.02 percent chance to trigger a search; each position then has a separate 10 percent chance to be considered for ignition."
                   },

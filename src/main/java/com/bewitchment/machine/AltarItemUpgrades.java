@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import com.bewitchment.registry.ModItems;
 
 import net.minecraft.resources.ResourceLocation;
@@ -101,7 +102,7 @@ public final class AltarItemUpgrades {
                                         : item == Items.GOLDEN_SWORD
                                                 ? 1.3
                                                 : item == Items.DIAMOND_SWORD ? 1.325 : 0;
-        ResourceLocation id = item.getRegistryName();
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
         if (ResourceLocation.fromNamespaceAndPath("bewitchment", "silver_sword").equals(id))
             multiplier = 1.3;
         if (ResourceLocation.fromNamespaceAndPath("bewitchment", "cold_iron_sword").equals(id))

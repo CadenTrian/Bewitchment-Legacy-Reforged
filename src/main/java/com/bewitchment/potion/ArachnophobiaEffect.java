@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -43,7 +44,7 @@ public final class ArachnophobiaEffect extends TerrainBrewEffect {
         AABB box = spider.getBoundingBox();
         return box.minY >= world.getMinBuildHeight()
                 && box.maxY <= world.getMaxBuildHeight()
-                && world.hasChunksAt(
+                && LoadedChunks.cover(world,
                         new BlockPos(box.minX, box.minY, box.minZ),
                         new BlockPos(box.maxX, box.maxY, box.maxZ))
                 && world.getWorldBorder().isWithinBounds(box)
@@ -59,7 +60,7 @@ public final class ArachnophobiaEffect extends TerrainBrewEffect {
                 step <= ArachnophobiaRules.DESCENT && y - step > world.getMinBuildHeight();
                 step++) {
             BlockPos feet = new BlockPos(x, y - step, z), floor = feet.below();
-            if (!world.hasChunkAt(floor) || !world.getWorldBorder().isWithinBounds(feet))
+            if (!LoadedChunks.at(world, floor) || !world.getWorldBorder().isWithinBounds(feet))
                 return false;
             if (world.getBlockState(floor).isFaceSturdy(world, floor, Direction.UP)) {
                 spider.moveTo(x + .5, y - step, z + .5, world.random.nextFloat() * 360F, 0);
@@ -176,7 +177,7 @@ public final class ArachnophobiaEffect extends TerrainBrewEffect {
                 amplifier,
                 new BrewTerrain.Terrain() {
                     public boolean loaded(BlockPos p) {
-                        return world.hasChunkAt(p);
+                        return LoadedChunks.at(world, p);
                     }
 
                     public boolean insideBorder(BlockPos p) {

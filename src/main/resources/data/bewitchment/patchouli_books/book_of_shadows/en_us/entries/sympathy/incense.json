@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:brazier",
+                      "title":  "Incense",
                       "type":  "patchouli:spotlight",
                       "text":  "Incense uses the same Brazier as curses. Insert the listed offerings one at a time in any order, then use Flint and Steel. No Taglock is needed. The offerings are consumed and containers returned when lit. Invalid recipes preserve their ingredients."
                   },

@@ -49,7 +49,7 @@ public final class LeonardsWandItem extends Item {
         return InteractionResultHolder.sidedSuccess(held,world.isClientSide);
     }
     @Override public void appendHoverText(ItemStack stack,@Nullable Level world,List<Component> text,TooltipFlag flag){
-        text.add(new TranslatableComponent("tooltip.bewitchment.leonards_wand.uses",charges(stack)));super.appendHoverText(stack,world,text,flag);
+        text.add(Component.translatable("tooltip.bewitchment.leonards_wand.uses",charges(stack)));super.appendHoverText(stack,world,text,flag);
     }
     @Override public boolean isFoil(ItemStack stack){return charges(stack)>0;}
     @Override public boolean isEnchantable(ItemStack stack){return false;}

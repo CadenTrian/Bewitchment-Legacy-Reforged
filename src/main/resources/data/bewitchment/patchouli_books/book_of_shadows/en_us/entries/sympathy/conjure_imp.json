@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:imp_spawn_egg",
+                      "title":  "Conjure Imp",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw a small Nether circle, a complete medium circle of any ordinary chalk types, and a large Nether circle. The medium ring may mix Normal, Nether and Ender glyphs, but not focal glyphs. Offer an Athame, a Gold Ingot, Hellebore and a Hellhound Horn. Start at night with an empty main hand."
                   },

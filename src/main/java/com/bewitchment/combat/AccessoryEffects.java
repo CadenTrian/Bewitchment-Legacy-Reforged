@@ -38,7 +38,7 @@ public final class AccessoryEffects {
     @SubscribeEvent
     public static void hurt(LivingHurtEvent event) {
         if (event.isCanceled()
-                || !(event.getEntityLiving() instanceof Player player)
+                || !(event.getEntity() instanceof Player player)
                 || player.level.isClientSide
                 || !validDamage(event.getAmount())) return;
         var source = event.getSource();
@@ -81,7 +81,7 @@ public final class AccessoryEffects {
     @SubscribeEvent
     public static void damage(LivingDamageEvent event) {
         if (event.isCanceled()
-                || !(event.getEntityLiving() instanceof Player player)
+                || !(event.getEntity() instanceof Player player)
                 || player.level.isClientSide
                 || !validDamage(event.getAmount())) return;
         if (wearing(player, Kind.VAMPIRIC)

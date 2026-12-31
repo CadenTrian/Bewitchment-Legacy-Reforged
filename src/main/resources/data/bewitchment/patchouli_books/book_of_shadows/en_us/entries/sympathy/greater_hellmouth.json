@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:ghast_spawn_egg",
+                      "title":  "Greater Hellmouth",
                       "type":  "patchouli:spotlight",
                       "text":  "Draw small, medium and large Nether circles around the focal glyph. Offer an Athame, Hellebore, a Bottle of Blood, two Blaze Rods and two Gunpowder. Use one offering slot for each item, including the repeats, then activate with an empty main hand. All three circles must be complete."
                   },

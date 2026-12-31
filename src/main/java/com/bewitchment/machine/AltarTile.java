@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.block.WitchesAltarBlock;
 
 import net.minecraft.core.BlockPos;
@@ -184,7 +185,7 @@ public final class AltarTile extends BlockEntity implements MagicPowerSource {
         return level != null
                 && !dismantling
                 && validFootprint()
-                && level.hasChunksAt(origin, origin.offset(width - 1, 0, depth - 1));
+                && LoadedChunks.cover(level, origin, origin.offset(width - 1, 0, depth - 1));
     }
 
     public boolean intact() {
@@ -209,7 +210,7 @@ public final class AltarTile extends BlockEntity implements MagicPowerSource {
         Block.popResource(level, worldPosition, carpet);
         carpet = ItemStack.EMPTY;
         for (BlockPos p : BlockPos.betweenClosed(origin, origin.offset(width - 1, 0, depth - 1))) {
-            if (p.equals(removed) || !level.hasChunkAt(p)) continue;
+            if (p.equals(removed) || !LoadedChunks.at(level, p)) continue;
             BlockState state = level.getBlockState(p);
             if (state.getBlock() instanceof WitchesAltarBlock)
                 level.setBlock(
@@ -237,7 +238,7 @@ public final class AltarTile extends BlockEntity implements MagicPowerSource {
                             (cursor & 31) - 15,
                             ((cursor >> 5) & 31) - 15,
                             ((cursor >> 10) & 31) - 15);
-            if (level.hasChunkAt(p)) {
+            if (LoadedChunks.at(level, p)) {
                 BlockState state = level.getBlockState(p);
                 Block block = state.getBlock();
                 if (block != Blocks.GRASS_BLOCK

@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:black_dog_spawn_egg",
+                      "title":  "Black Dogs",
                       "type":  "patchouli:spotlight",
                       "text":  "Black Dogs are hostile spirits with five original skins and matching glowing eyes. They appear at night or during rain in Plains, Wasteland, Forest, Spooky and Magical biome types. Spawn weight is three, with groups of one to three. Valid ground and the normal monster cap still apply, but darkness is not required."
                   },

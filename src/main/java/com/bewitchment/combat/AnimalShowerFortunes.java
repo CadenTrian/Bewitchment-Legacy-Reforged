@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.machine.AnimalShowerRules;
 import com.bewitchment.registry.ModEffects;
 
@@ -47,7 +48,7 @@ public final class AnimalShowerFortunes {
                                         AnimalShowerRules.offset(world.random),
                                         0,
                                         AnimalShowerRules.offset(world.random));
-                if (!world.hasChunkAt(pos)) continue;
+                if (!LoadedChunks.at(world, pos)) continue;
                 while (pos.getY() > world.getMinBuildHeight()
                         && !world.getBlockState(pos.below()).getMaterial().blocksMotion())
                     pos = pos.below();

@@ -1,4 +1,5 @@
 package com.bewitchment.item;
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.block.GlyphBlock;
 import com.bewitchment.registry.*;
 import net.minecraft.core.*;
@@ -20,7 +21,7 @@ public final class ChalkItem extends Item {
         if (player == null || player.isSpectator() || !player.getAbilities().mayBuild || context.getClickedFace() != Direction.UP) return InteractionResult.PASS;
         BlockPos clicked = context.getClickedPos();
         BlockPos pos = world.getBlockState(clicked).canBeReplaced(new BlockPlaceContext(context)) ? clicked : clicked.above();
-        if (world.isOutsideBuildHeight(pos) || !world.hasChunkAt(pos)
+        if (world.isOutsideBuildHeight(pos) || !LoadedChunks.at(world, pos)
                 || !world.getWorldBorder().isWithinBounds(pos)) return InteractionResult.FAIL;
         BlockState previous = world.getBlockState(pos);
         if (!ChalkPlacement.canReplace(previous, !world.getFluidState(pos).isEmpty())

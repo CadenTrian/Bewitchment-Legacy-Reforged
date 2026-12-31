@@ -1,10 +1,11 @@
 package com.bewitchment.block;
+
+import net.minecraft.network.chat.Component;
 import com.bewitchment.item.*;
 import com.bewitchment.machine.*;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.world.*;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -25,7 +26,7 @@ public final class PlacedSigilBlock extends Block implements EntityBlock {
     }
     public static final DirectionProperty FACING=BlockStateProperties.FACING;
     public static final IntegerProperty VARIATION=IntegerProperty.create("variation",0,9);
-    public PlacedSigilBlock(){super(Properties.of(Material.DECORATION).strength(.8F).sound(SoundType.WOOL).noCollission().noOcclusion().noDrops().lightLevel(state->4));registerDefaultState(stateDefinition.any().setValue(FACING,Direction.UP).setValue(VARIATION,0));}
+    public PlacedSigilBlock(){super(Properties.of(Material.DECORATION).strength(.8F).sound(SoundType.WOOL).noCollission().noOcclusion().noLootTable().lightLevel(state->4));registerDefaultState(stateDefinition.any().setValue(FACING,Direction.UP).setValue(VARIATION,0));}
     public static int variation(BlockPos pos){return (int)(Math.abs((long)pos.getX()+pos.getY()+2L*pos.getZ())%10);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,VARIATION);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getClickedFace()).setValue(VARIATION,variation(context.getClickedPos()));}
@@ -35,7 +36,7 @@ public final class PlacedSigilBlock extends Block implements EntityBlock {
     @Override public boolean canSurvive(BlockState state,LevelReader world,BlockPos pos){Direction face=state.getValue(FACING);BlockPos support=pos.relative(face.getOpposite());return world.getBlockState(support).isFaceSturdy(world,support,face);}
     @Override public BlockState updateShape(BlockState state,Direction face,BlockState neighbor,LevelAccessor world,BlockPos pos,BlockPos from){return face==state.getValue(FACING).getOpposite() && !canSurvive(state,world,pos)?Blocks.AIR.defaultBlockState():state;}
     @Override public PushReaction getPistonPushReaction(BlockState state){return PushReaction.DESTROY;}
-    @Override public net.minecraft.world.level.pathfinder.BlockPathTypes getAiPathNodeType(BlockState state,BlockGetter world,BlockPos pos,net.minecraft.world.entity.Mob entity){return net.minecraft.world.level.pathfinder.BlockPathTypes.OPEN;}
+    @Override public net.minecraft.world.level.pathfinder.BlockPathTypes getBlockPathType(BlockState state,BlockGetter world,BlockPos pos,net.minecraft.world.entity.Mob entity){return net.minecraft.world.level.pathfinder.BlockPathTypes.OPEN;}
     @Override public BlockState rotate(BlockState state,Rotation rotation){return state.setValue(FACING,rotation.rotate(state.getValue(FACING)));}
     @Override public BlockState mirror(BlockState state,Mirror mirror){return state.rotate(mirror.getRotation(state.getValue(FACING)));}
     @Override public VoxelShape getShape(BlockState state,BlockGetter world,BlockPos pos,CollisionContext context){
@@ -58,7 +59,7 @@ public final class PlacedSigilBlock extends Block implements EntityBlock {
         if(!(held.getItem() instanceof TaglockItem) || !TaglockItem.bound(held))return InteractionResult.PASS;
         if(!world.isClientSide && world.getBlockEntity(pos) instanceof PlacedSigilTile){
             PlacedSigilTile tile=(PlacedSigilTile)world.getBlockEntity(pos);boolean changed=tile.data.targets.toggle(held.getTag().getString("boundId"));
-            if(changed)tile.setChanged();player.displayClientMessage(new TranslatableComponent(changed?"message.bewitchment.chest_sigil_toggled":"message.bewitchment.chest_sigil_invalid"),true);
+            if(changed)tile.setChanged();player.displayClientMessage(Component.translatable(changed?"message.bewitchment.chest_sigil_toggled":"message.bewitchment.chest_sigil_invalid"),true);
         }
         return InteractionResult.sidedSuccess(world.isClientSide);
     }
@@ -66,7 +67,7 @@ public final class PlacedSigilBlock extends Block implements EntityBlock {
         BlockEntity tile=world.getBlockEntity(pos);if(!(tile instanceof PlacedSigilTile) || ((PlacedSigilTile)tile).kind()==null)return ItemStack.EMPTY;
         return new ItemStack(ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(((PlacedSigilTile)tile).kind().id())));
     }
-    @Override public void animateTick(BlockState state,Level world,BlockPos pos,java.util.Random random){
+    @Override public void animateTick(BlockState state,Level world,BlockPos pos,net.minecraft.util.RandomSource random){
         Direction face=state.getValue(FACING);double x=pos.getX()+.5-face.getStepX()*.49,y=pos.getY()+.5-face.getStepY()*.49,z=pos.getZ()+.5-face.getStepZ()*.49;
         world.addParticle(DustParticleOptions.REDSTONE,x,y,z,0,0,0);
     }

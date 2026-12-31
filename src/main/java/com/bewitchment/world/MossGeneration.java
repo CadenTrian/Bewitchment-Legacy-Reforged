@@ -3,13 +3,11 @@ package com.bewitchment.world;
 import com.bewitchment.registry.ModBlocks;
 
 import net.minecraft.core.*;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.VineBlock;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
+
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
@@ -28,19 +26,8 @@ public final class MossGeneration {
                     "spanish_moss",
                     () -> new PlacedFeature(Holder.direct(CONFIGURED.get()), List.of()));
 
-    public static void init() {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-                MossGeneration::onBiomeLoading);
-    }
-
-    private static void onBiomeLoading(BiomeLoadingEvent event) {
-        if (WorldGenerationConfig.get().allowsBiome(event.getName())
-                && event.getCategory() == Biome.BiomeCategory.SWAMP)
-            event.getGeneration()
-                    .addFeature(
-                            GenerationStep.Decoration.VEGETAL_DECORATION,
-                            Holder.direct(PLACED.get()));
-    }
+    // Called at mod construction to register the static features before registry freeze.
+    public static void init() {}
 
     private static final class Moss extends Feature<NoneFeatureConfiguration> {
         private Moss() {
@@ -62,9 +49,9 @@ public final class MossGeneration {
                     y < Math.min(128, world.getMaxBuildHeight());
                     y++) {
                 var pos = new BlockPos(x, y, z);
-                if (!world.hasChunkAt(pos) || !world.isEmptyBlock(pos)) continue;
+                if (!LoadedChunks.at(world, pos) || !world.isEmptyBlock(pos)) continue;
                 for (var face : Direction.Plane.HORIZONTAL) {
-                    if (!world.hasChunkAt(pos.relative(face))
+                    if (!LoadedChunks.at(world, pos.relative(face))
                             || !VineBlock.isAcceptableNeighbour(world, pos.relative(face), face))
                         continue;
                     var state =
@@ -75,7 +62,7 @@ public final class MossGeneration {
                     for (int length = 0;
                             length < 5
                                     && !world.isOutsideBuildHeight(pos)
-                                    && world.hasChunkAt(pos)
+                                    && LoadedChunks.at(world, pos)
                                     && world.isEmptyBlock(pos);
                             length++, pos = pos.below()) {
                         // The decorator merges nearby biome lists, including swamps across a

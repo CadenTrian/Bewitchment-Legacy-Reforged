@@ -1,18 +1,9 @@
 package com.bewitchment.item;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.machine.*;
 import com.bewitchment.entity.FeuerwurmEntity;
 import com.bewitchment.registry.*;
-
-
-
-
-
-
-
-
-
-
 
 import net.minecraftforge.common.Tags;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -47,10 +38,14 @@ public final class SealedEvilBoxItem extends Item {
         level.playSound(null,player.blockPosition(),SoundEvents.EVOKER_CAST_SPELL,SoundSource.PLAYERS,5,1);
         return InteractionResultHolder.consume(held);
     }
-        private static boolean accessory(Item item){return item.getRegistryName()!=null && java.util.Set.of("fortunes_favor","triskelion","gluttons_sash","nazar","token_of_remedies","horseshoe","girdle_of_the_dryads","hellish_bauble","vampiric_amulet","hecates_visage").contains(item.getRegistryName().getPath()) && item.getRegistryName().getNamespace().equals("bewitchment");}
+    private static boolean accessory(Item item) {
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(item);
+        return id != null && "bewitchment".equals(id.getNamespace())
+                && java.util.Set.of("fortunes_favor","triskelion","gluttons_sash","nazar","token_of_remedies","horseshoe","girdle_of_the_dryads","hellish_bauble","vampiric_amulet","hecates_visage").contains(id.getPath());
+    }
     public static boolean available(SealedBoxPlan plan){
         for(var gift:plan.gifts){var item=ForgeRegistries.ITEMS.getValue(ResourceLocation.parse(gift.id));if(item==null||item==Items.AIR)return false;}
-        for(var spawn:plan.spawns)if(!ForgeRegistries.ENTITIES.containsKey(ResourceLocation.parse(spawn.id)))return false;
+        for(var spawn:plan.spawns)if(!ForgeRegistries.ENTITY_TYPES.containsKey(ResourceLocation.parse(spawn.id)))return false;
         for(var effect:plan.potions)if(ForgeRegistries.MOB_EFFECTS.getValue(ResourceLocation.parse(effect.id))==null)return false;
         return plan.outcome!=1||ForgeRegistries.ITEMS.getValues().stream().anyMatch(SealedEvilBoxItem::accessory);
     }
@@ -68,9 +63,8 @@ public final class SealedEvilBoxItem extends Item {
                 break;
             case 1:
                 List<Item> accessories=ForgeRegistries.ITEMS.getValues().stream().filter(i->accessory(i))
-                    .sorted(Comparator.comparing(i->i.getRegistryName().toString())).collect(Collectors.toList());
+                    .sorted(Comparator.comparing(i -> ForgeRegistries.ITEMS.getKey(i).toString())).collect(Collectors.toList());
                 if(!accessories.isEmpty())give(player,new ItemStack(accessories.get(player.getRandom().nextInt(accessories.size()))));break;
-
 
             case 4:
                 for(Block block:ForgeRegistries.BLOCKS.getValues())if(block.defaultBlockState().is(Tags.Blocks.ORES) && block.asItem()!=Items.AIR)player.drop(new ItemStack(block),false);break;
@@ -78,14 +72,12 @@ public final class SealedEvilBoxItem extends Item {
             case 14:world.setWeatherParameters(0,plan.weatherTicks,true,true);break;
             case 15:world.setDayTime(SealedBoxPlan.midnight(world.getDayTime()));break;
 
-
-
             case 22:
                 LightningBolt bolt=EntityType.LIGHTNING_BOLT.create(world);
                 if(bolt!=null){bolt.moveTo(player.getX(),player.getY(),player.getZ());bolt.setVisualOnly(true);world.addFreshEntity(bolt);}break;
             case 25:
                 for(BlockPos pos:BlockPos.betweenClosed(player.blockPosition().offset(-1,0,-1),player.blockPosition().offset(1,2,1)))
-                    if(pos.getY()>=world.getMinBuildHeight() && pos.getY()<world.getMaxBuildHeight() && world.hasChunkAt(pos) && world.getBlockState(pos).getMaterial().isReplaceable()
+                    if(pos.getY()>=world.getMinBuildHeight() && pos.getY()<world.getMaxBuildHeight() && LoadedChunks.at(world, pos) && world.getBlockState(pos).getMaterial().isReplaceable()
                         && player.getAbilities().mayBuild && world.mayInteract(player,pos) && player.mayUseItemAt(pos,Direction.DOWN,ItemStack.EMPTY))world.setBlockAndUpdate(pos,Blocks.COBWEB.defaultBlockState());
                 break;
             default:break;
@@ -93,8 +85,8 @@ public final class SealedEvilBoxItem extends Item {
         for(SealedBoxPlan.Gift spawn:plan.spawns)spawn(world,player,spawn,plan.outcome==12);
     }
     private static void spawn(ServerLevel world,Player player,SealedBoxPlan.Gift request,boolean spectral){
-        if(!ForgeRegistries.ENTITIES.containsKey(ResourceLocation.parse(request.id)))return;
-        EntityType<?> type=ForgeRegistries.ENTITIES.getValue(ResourceLocation.parse(request.id));
+        if(!ForgeRegistries.ENTITY_TYPES.containsKey(ResourceLocation.parse(request.id)))return;
+        EntityType<?> type=ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.parse(request.id));
         if(type==null || world.getDifficulty()==Difficulty.PEACEFUL && type.getCategory()==MobCategory.MONSTER)return;
         for(int i=0;i<request.count;i++){
             Entity entity=type.create(world);if(entity==null)continue;
@@ -102,7 +94,7 @@ public final class SealedEvilBoxItem extends Item {
                 double spread=request.id.equals("minecraft:bat") || request.id.equals("bewitchment:raven")?1:2;
                 entity.moveTo(player.getX()+player.getRandom().nextGaussian()*spread,player.getY()+(spread==1?1:.5),player.getZ()+player.getRandom().nextGaussian()*spread,0,0);
                 BlockPos pos=entity.blockPosition();
-                if(pos.getY()<world.getMinBuildHeight() || entity.getBoundingBox().maxY>world.getMaxBuildHeight() || !world.hasChunksAt(new BlockPos(entity.getBoundingBox().minX,pos.getY(),entity.getBoundingBox().minZ),new BlockPos(entity.getBoundingBox().maxX,pos.getY(),entity.getBoundingBox().maxZ))
+                if(pos.getY()<world.getMinBuildHeight() || entity.getBoundingBox().maxY>world.getMaxBuildHeight() || !LoadedChunks.cover(world, new BlockPos(entity.getBoundingBox().minX,pos.getY(),entity.getBoundingBox().minZ),new BlockPos(entity.getBoundingBox().maxX,pos.getY(),entity.getBoundingBox().maxZ))
                     || !world.getWorldBorder().isWithinBounds(entity.getBoundingBox()) || !world.noCollision(entity))return false;
                 if(entity instanceof Mob){Mob mob=(Mob)entity;mob.finalizeSpawn(world,world.getCurrentDifficultyAt(pos),MobSpawnType.MOB_SUMMONED,null,null);
                     if(spectral && mob instanceof FeuerwurmEntity)((FeuerwurmEntity)mob).summon(null,1200,((FeuerwurmEntity)mob).skin());

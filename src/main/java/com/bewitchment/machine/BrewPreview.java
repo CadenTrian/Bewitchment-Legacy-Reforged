@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraft.network.chat.Component;
 import com.bewitchment.Bewitchment;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -7,7 +8,6 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
@@ -74,12 +74,12 @@ public final class BrewPreview {
         ItemStack held = player.getMainHandItem();
         if (!(held.getItem() instanceof PotionItem)) {
             source.sendFailure(
-                    new TranslatableComponent("commands.bewitchment.brewpreview.potion"));
+                    Component.translatable("commands.bewitchment.brewpreview.potion"));
             return 0;
         }
         List<MobEffectInstance> effects = PotionUtils.getMobEffects(held);
         if (effects.isEmpty()) {
-            source.sendFailure(new TranslatableComponent("commands.bewitchment.brewpreview.empty"));
+            source.sendFailure(Component.translatable("commands.bewitchment.brewpreview.empty"));
             return 0;
         }
         BrewBonuses bonuses = BrewBonuses.forPlayer(player);
@@ -97,11 +97,11 @@ public final class BrewPreview {
                             hide);
         } catch (IllegalArgumentException ex) {
             source.sendFailure(
-                    new TranslatableComponent("commands.bewitchment.brewpreview.invalid"));
+                    Component.translatable("commands.bewitchment.brewpreview.invalid"));
             return 0;
         }
         source.sendSuccess(
-                new TranslatableComponent(
+                Component.translatable(
                         "commands.bewitchment.brewpreview.header",
                         plan.potency,
                         plan.durationMultiplier,
@@ -111,7 +111,7 @@ public final class BrewPreview {
                 false);
         for (MobEffectInstance effect : plan.effects())
             source.sendSuccess(
-                    new TranslatableComponent(
+                    Component.translatable(
                             "commands.bewitchment.brewpreview.effect",
                             effect.getEffect().getDisplayName(),
                             effect.getAmplifier() + 1,

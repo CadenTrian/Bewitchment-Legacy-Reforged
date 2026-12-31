@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:ghost_spawn_egg",
+                      "title":  "Ghost",
                       "type":  "patchouli:spotlight",
                       "text":  "Ghosts phase through solid blocks and float without gravity. Their five original appearances are translucent. They have ten health and charge at players and nearby villagers, illagers, witches and iron golems. Cambions also hunt them."
                   },

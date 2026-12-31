@@ -1,5 +1,6 @@
 package com.bewitchment.entity;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.registry.ModCreatures;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -129,7 +130,7 @@ public final class SnakeEntity extends TamableAnimal {
         if(isPersistenceRequired())converted.setPersistenceRequired();
         net.minecraft.world.phys.AABB box=converted.getBoundingBox();
         if(box.minY<world.getMinBuildHeight() || box.maxY>world.getMaxBuildHeight() || !world.getWorldBorder().isWithinBounds(box)
-                || !world.hasChunksAt(new net.minecraft.core.BlockPos(box.minX,box.minY,box.minZ),new net.minecraft.core.BlockPos(box.maxX,box.maxY,box.maxZ))
+                || !LoadedChunks.cover(world, new net.minecraft.core.BlockPos(box.minX,box.minY,box.minZ),new net.minecraft.core.BlockPos(box.maxX,box.maxY,box.maxZ))
                 || !world.noCollision(this,box) || world.containsAnyLiquid(box))return;
         // Legacy conversion starts with skin zero; ownership and baby state are not inherited.
         if(world.addFreshEntity(converted))discard();

@@ -7,7 +7,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.shapes.*;
 import net.minecraft.world.level.*;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 
 public final class MagicalPlantBlock extends BlueInkCapBlock {
@@ -23,7 +23,7 @@ public final class MagicalPlantBlock extends BlueInkCapBlock {
     @Override public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
         if (!torchwood && !world.isClientSide && entity instanceof LivingEntity) entity.setSecondsOnFire(10);
     }
-    @Override public void animateTick(BlockState state, Level world, BlockPos pos, Random random) {
+    @Override public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (!torchwood && random.nextBoolean()) world.addParticle(ParticleTypes.FLAME, pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(), pos.getZ() + random.nextDouble(), 0, 0, 0);
     }
 }

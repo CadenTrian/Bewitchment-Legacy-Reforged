@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:contract",
+                      "title":  "Kill Contracts",
                       "type":  "patchouli:spotlight",
                       "text":  "Berserker and Devouring Rage contracts now support signing, kill progress and redemption. Use an unsigned task to sign it. Its appearance changes to the original signed parchment. Progress and redemption belong to that player UUID; changing the displayed player name does not transfer ownership."
                   },

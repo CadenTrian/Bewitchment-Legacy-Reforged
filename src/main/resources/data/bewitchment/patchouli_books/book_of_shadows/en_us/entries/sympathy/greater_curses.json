@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:rotten_flesh",
+                      "title":  "Greater Curses",
                       "type":  "patchouli:spotlight",
                       "text":  "Lightning Rod and Palor Pestilence are greater negative curses. They use the saved duration and operator commands described in Curses. Purity never rolls to remove either curse, just as it preserves Solar Hatred. Duration expiry and operator removal still work."
                   },

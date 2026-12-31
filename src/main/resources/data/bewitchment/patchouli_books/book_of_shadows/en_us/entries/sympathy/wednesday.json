@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:toe_of_frog",
+                      "title":  "Wednesday",
                       "type":  "patchouli:spotlight",
                       "text":  "This optional legacy toad shower is disabled by default. Enable wednesday in the server common bewitchment-rituals.toml configuration. Activation requires Wednesday on the server real-world calendar, using its local timezone. Minecraft days, moon phases and the client calendar do not decide eligibility."
                   },

@@ -30,7 +30,7 @@ public final class GlyphBlock extends Block implements EntityBlock {
     public static final IntegerProperty LETTER = IntegerProperty.create("letter", 0, 5);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public GlyphBlock() {
-        super(Properties.of(Material.DECORATION).strength(5, 100).noCollission().noOcclusion().noDrops());
+        super(Properties.of(Material.DECORATION).strength(5, 100).noCollission().noOcclusion().noLootTable());
         registerDefaultState(stateDefinition.any().setValue(TYPE, 1).setValue(LETTER, 0).setValue(FACING, Direction.NORTH));
     }
     public static int letter(BlockPos pos) { return (int)(Math.abs((long)pos.getX() + (long)pos.getZ() * 2) % 6); }
@@ -52,7 +52,7 @@ public final class GlyphBlock extends Block implements EntityBlock {
         int type = state.getValue(TYPE);
         return new ItemStack(type == 0 ? ModRituals.FOCAL_CHALK.get() : type == 2 ? ModRituals.FIERY_CHALK.get() : type == 3 ? ModRituals.PHASING_CHALK.get() : ModRituals.RITUAL_CHALK.get());
     }
-    @Override public void animateTick(BlockState state, Level world, BlockPos pos, java.util.Random random) {
+    @Override public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
         int type = state.getValue(TYPE);
         if (type >= 2) world.addParticle(type == 2 ? net.minecraft.core.particles.ParticleTypes.FLAME : net.minecraft.core.particles.ParticleTypes.PORTAL,
                 pos.getX() + .5 + random.nextGaussian() / 3, pos.getY() + .05, pos.getZ() + .5 + random.nextGaussian() / 3, 0, 0, 0);

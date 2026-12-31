@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:imp_spawn_egg",
+                      "title":  "Imps",
                       "type":  "patchouli:spotlight",
                       "text":  "Imps are hostile demons with seven original skins. The legacy registry does not assign them a natural spawn entry, and Reforged preserves that. Use their spawn egg or /summon bewitchment:imp for testing. $(l:sympathy/conjure_imp)Conjure Imp$() supplies a survival summoning route. There is no dedicated Meet Imp fortune in the twenty-nine restored legacy fortunes."
                   },

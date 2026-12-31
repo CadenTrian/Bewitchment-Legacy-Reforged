@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import net.minecraft.util.RandomSource;
 import com.bewitchment.registry.*;
 
 import net.minecraft.core.BlockPos;
@@ -16,7 +17,7 @@ import java.util.function.*;
 
 /** Optional legacy toad shower. Final elevated bodies are checked before insertion. */
 public final class WednesdayRitual {
-    static <T> List<T> plan(Random random, Supplier<T> create, BiPredicate<T, List<T>> place) {
+    static <T> List<T> plan(RandomSource random, Supplier<T> create, BiPredicate<T, List<T>> place) {
         List<T> planned = new ArrayList<>();
         for (int i = 0; i < random.nextInt(128) + 64; i++) {
             T candidate = create.get();

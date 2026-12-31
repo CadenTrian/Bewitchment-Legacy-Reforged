@@ -2,6 +2,7 @@
     "pages":  [
       {
         "item": "bewitchment:distillery",
+        "title": "Distilling",
         "type": "patchouli:spotlight",
         "text": "Place the Distillery near a charged altar. Put Blaze Powder in the fuel slot. Use one input slot per ingredient, including repeats. There are six inputs and six outputs."
       },

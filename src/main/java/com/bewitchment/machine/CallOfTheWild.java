@@ -1,5 +1,7 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.util.RandomSource;
 import com.bewitchment.registry.ModCreatures;
 
 import net.minecraft.core.BlockPos;
@@ -95,7 +97,7 @@ public final class CallOfTheWild {
     }
 
     /** Reroll the original loop bound after each candidate, including failed candidates. */
-    static <T> List<T> plan(Random random, IntFunction<T> create, BiPredicate<T, List<T>> place) {
+    static <T> List<T> plan(RandomSource random, IntFunction<T> create, BiPredicate<T, List<T>> place) {
         List<T> planned = new ArrayList<>();
         for (int i = 0; i < random.nextInt(3) + 1; i++) {
             T candidate = create.apply(random.nextInt(18));
@@ -153,8 +155,8 @@ public final class CallOfTheWild {
         for (int i = 0; i < 18; i++) {
             EntityType<?> type = type(i);
             if (type == null
-                    || type.getRegistryName() == null
-                    || !type.getRegistryName().getPath().equals(id(i))
+                    || ForgeRegistries.ENTITY_TYPES.getKey(type) == null
+                    || !ForgeRegistries.ENTITY_TYPES.getKey(type).getPath().equals(id(i))
                     || !net.minecraft.world.entity.ai.attributes.DefaultAttributes.hasSupplier(
                             type))
                 throw new IllegalStateException("Invalid Call of the Wild creature slot " + i);

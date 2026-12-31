@@ -4,7 +4,6 @@ import com.bewitchment.enchantment.MagicProtectionEnchantment;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -20,10 +19,10 @@ public final class ModEnchantments {
 
     @SubscribeEvent
     public static void hurt(LivingHurtEvent event) {
-        if (event.isCanceled() || event.getEntityLiving().level.isClientSide) return;
+        if (event.isCanceled() || event.getEntity().level.isClientSide) return;
         int total = 0;
-        for (ItemStack stack : event.getEntityLiving().getArmorSlots())
-            total += EnchantmentHelper.getItemEnchantmentLevel(MAGIC_PROTECTION.get(), stack);
+        for (ItemStack stack : event.getEntity().getArmorSlots())
+            total += stack.getEnchantmentLevel(MAGIC_PROTECTION.get());
         event.setAmount(
                 MagicProtectionEnchantment.reduce(
                         event.getAmount(),

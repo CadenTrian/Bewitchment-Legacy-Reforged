@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraftforge.event.entity.living.*;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.common.Mod;
 
@@ -27,15 +27,15 @@ public final class ContractEffects {
     private static boolean active(Player player,Kind kind){return !player.level.isClientSide && player.isAlive() && !player.isSpectator() && PlayerCurses.read(player).remaining(kind)>0;}
     @SubscribeEvent(priority=EventPriority.HIGH)
     public static void hurt(LivingHurtEvent event){
-        if(event.isCanceled() || event.getEntityLiving().level.isClientSide || !validDamage(event.getAmount()))return;
+        if(event.isCanceled() || event.getEntity().level.isClientSide || !validDamage(event.getAmount()))return;
         float amount=event.getAmount();
         if(event.getSource().getEntity() instanceof Player){Player attacker=(Player)event.getSource().getEntity();if(active(attacker,Kind.BERSERKER))amount=berserker(amount,attacker.getHealth(),attacker.getMaxHealth());}
-        if(event.getEntityLiving() instanceof Player && active((Player)event.getEntityLiving(),Kind.SALAMANDRINE_TOLERANCE))amount=salamandrine(amount,event.getSource());
+        if(event.getEntity() instanceof Player && active((Player)event.getEntity(),Kind.SALAMANDRINE_TOLERANCE))amount=salamandrine(amount,event.getSource());
         event.setAmount(amount);
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)
     public static void kill(LivingDeathEvent event){
-        if(event.isCanceled() || event.getEntityLiving().level.isClientSide || !(event.getEntityLiving() instanceof Animal) || !(event.getSource().getEntity() instanceof Player))return;
+        if(event.isCanceled() || event.getEntity().level.isClientSide || !(event.getEntity() instanceof Animal) || !(event.getSource().getEntity() instanceof Player))return;
         Player player=(Player)event.getSource().getEntity();if(active(player,Kind.DEVOURING_RAGE)){player.heal(DEVOURING_HEAL);player.addEffect(regeneration());}
     }
     @SubscribeEvent(priority=EventPriority.LOWEST)

@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:ritual_chalk",
+                      "title":  "Drawing Circles",
                       "type":  "patchouli:spotlight",
                       "text":  "These legacy rituals repaint an existing ring. Draw the required circles first; missing glyphs cannot be filled automatically. A ring may mix white, red and purple glyphs. Golden focal glyphs never count as ring marks. See $(l:sympathy/first_ritual)Your First Ritual$() for the small-circle layout and $(l:sympathy/advanced_chalk)Advanced Chalk$() for colored chalk ingredients."
                   },

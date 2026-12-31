@@ -42,7 +42,7 @@ public final class RitualInhibition {
         if(event.phase==TickEvent.Phase.END && !event.player.level.isClientSide)advance(event.player.getPersistentData());
     }
     @SubscribeEvent public static void clone(PlayerEvent.Clone event){
-        if(!event.getPlayer().level.isClientSide)copy(event.getOriginal().getPersistentData(),event.getPlayer().getPersistentData());
+        if(!event.getEntity().level.isClientSide)copy(event.getOriginal().getPersistentData(),event.getEntity().getPersistentData());
     }
     private RitualInhibition(){}
 }

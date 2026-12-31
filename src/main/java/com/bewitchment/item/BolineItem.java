@@ -4,7 +4,7 @@ import com.bewitchment.registry.ModItems;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.enchantment.*;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -46,7 +46,7 @@ public final class BolineItem extends ShearsItem {
         super.appendHoverText(stack, world, tooltip, flag);
         if (stack.hasTag() && stack.getTag().contains("Biome", 8) && !stack.getTag().getString("Biome").isEmpty()) {
             ResourceLocation id = ResourceLocation.tryParse(stack.getTag().getString("Biome"));
-            if (id != null) tooltip.add(new TranslatableComponent("tooltip.bewitchment.boline_biome", id.toString()).withStyle(ChatFormatting.GRAY));
+            if (id != null) tooltip.add(Component.translatable("tooltip.bewitchment.boline_biome", id.toString()).withStyle(ChatFormatting.GRAY));
         }
     }
     @Override public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
@@ -59,7 +59,7 @@ public final class BolineItem extends ShearsItem {
         if (!shearable.isShearable(stack, entity.level, entity.blockPosition())) return InteractionResult.PASS;
         if (!entity.level.isClientSide) {
             for (ItemStack drop : shearable.onSheared(player, stack, entity.level, entity.blockPosition(),
-                    EnchantmentHelper.getItemEnchantmentLevel(Enchantments.BLOCK_FORTUNE, stack))) {
+                    stack.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE))) {
                 ItemStack result = entity instanceof Sheep && drop.is(ItemTags.WOOL) ? new ItemStack(Items.STRING, 4) : drop;
                 ItemEntity spawned = entity.spawnAtLocation(result, 1);
                 if (spawned != null) spawned.setDeltaMovement(spawned.getDeltaMovement().add(

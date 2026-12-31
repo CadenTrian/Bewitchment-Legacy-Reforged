@@ -1,5 +1,7 @@
 package com.bewitchment.machine;
 
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraft.network.chat.Component;
 import com.bewitchment.block.BrazierBlock;
 import com.bewitchment.combat.CurseCasting;
 import com.bewitchment.item.TaglockItem;
@@ -9,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -77,7 +78,7 @@ public final class BrazierTile extends BlockEntity {
     }
 
     private void message(Player player, String key) {
-        player.displayClientMessage(new TranslatableComponent("brazier.bewitchment." + key), true);
+        player.displayClientMessage(Component.translatable("brazier.bewitchment." + key), true);
     }
 
     private static void give(Player player, ItemStack stack) {
@@ -162,7 +163,7 @@ public final class BrazierTile extends BlockEntity {
             int count = 0;
             for (int i = 0; i < 9; i++) if (!contents.getItem(i).isEmpty()) count++;
             player.displayClientMessage(
-                    new TranslatableComponent("brazier.bewitchment.contents", count), true);
+                    Component.translatable("brazier.bewitchment.contents", count), true);
             return;
         }
         for (int i = 0; i < 9; i++)
@@ -192,7 +193,7 @@ public final class BrazierTile extends BlockEntity {
             }
             setChanged();
             for (ItemStack stack : offerings)
-                if (stack.hasContainerItem()) give(player, stack.getContainerItem());
+                if (stack.hasCraftingRemainingItem()) give(player, stack.getCraftingRemainingItem());
             level.playSound(null, worldPosition, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 1, 1);
             message(player, "incense");
             return;
@@ -225,7 +226,7 @@ public final class BrazierTile extends BlockEntity {
             for (ItemStack stack : reserved) {
                 if (stack.getItem() instanceof TaglockItem)
                     give(player, new ItemStack(ModItems.TAGLOCK.get()));
-                else if (stack.hasContainerItem()) give(player, stack.getContainerItem());
+                else if (stack.hasCraftingRemainingItem()) give(player, stack.getCraftingRemainingItem());
             }
             if (level.getBlockEntity(worldPosition) == this)
                 level.setBlock(worldPosition, getBlockState().setValue(BrazierBlock.LIT, true), 3);
@@ -288,7 +289,7 @@ public final class BrazierTile extends BlockEntity {
 
     @Override
     public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
-        if (!isRemoved() && capability == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+        if (!isRemoved() && capability == ForgeCapabilities.ITEM_HANDLER)
             return automation.cast();
         return super.getCapability(capability, side);
     }

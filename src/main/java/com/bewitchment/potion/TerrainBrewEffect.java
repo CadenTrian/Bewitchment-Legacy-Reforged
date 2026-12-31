@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.InstantenousMobEffect;
@@ -36,7 +37,7 @@ public abstract class TerrainBrewEffect extends InstantenousMobEffect {
         if (!(target.level instanceof ServerLevel)) return;
         ServerLevel world = (ServerLevel) target.level;
         if (source instanceof AreaEffectCloud) {
-            String key = "bewitchment:terrain_" + getRegistryName();
+            String key = "bewitchment:terrain_" + ForgeRegistries.MOB_EFFECTS.getKey(this);
             if (BrewTerrain.cloudPulse(source.getPersistentData(), key, world.getGameTime()))
                 terrain(world, source.blockPosition(), owner, amplifier);
         } else if (!(source instanceof ThrownPotion))

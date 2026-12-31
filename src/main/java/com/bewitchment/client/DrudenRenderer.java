@@ -10,7 +10,7 @@ public final class DrudenRenderer extends MobRenderer<DrudenEntity,LegacyDrudenM
     private static final ResourceLocation EYES=ResourceLocation.fromNamespaceAndPath("bewitchment","textures/entity/drude_eyes.png");
     public DrudenRenderer(EntityRendererProvider.Context context){
         super(context,new LegacyDrudenModel(),.3F);
-        addLayer(new ItemInHandLayer<>(this));
+        addLayer(new ItemInHandLayer<>(this, context.getItemInHandRenderer()));
         addLayer(new RenderLayer<DrudenEntity,LegacyDrudenModel>(this){
             @Override public void render(PoseStack pose,MultiBufferSource buffer,int light,DrudenEntity entity,float swing,float amount,float partial,float age,float yaw,float pitch){
                 if(!entity.isInvisible()&&!entity.isBaby())

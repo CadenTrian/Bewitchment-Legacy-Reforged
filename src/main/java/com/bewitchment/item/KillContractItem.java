@@ -23,7 +23,7 @@ public final class KillContractItem extends Item {
     public static boolean signed(ItemStack stack){KillContractData kill=data(stack);DonationContractData donation=donationData(stack);return kill!=null && kill.owner!=null || donation!=null && donation.owner!=null;}
     public static ItemStack donationTask(Item item,CurseData.Kind kind,int... amounts){ItemStack stack=new ItemStack(item);stack.setTag(DonationContractData.create(kind,amounts));return stack;}
     public static ItemStack task(Item item,CurseData.Kind kind,int total){ItemStack stack=new ItemStack(item);stack.setTag(KillContractData.create(kind,total));return stack;}
-    @Override public void fillItemCategory(CreativeModeTab group,NonNullList<ItemStack> items){if(allowdedIn(group))for(CurseData.Kind kind:ContractTasks.kinds())items.add(ContractTasks.creative(this,kind));}
+    @Override public void fillItemCategory(CreativeModeTab group,NonNullList<ItemStack> items){if(allowedIn(group))for(CurseData.Kind kind:ContractTasks.kinds())items.add(ContractTasks.creative(this,kind));}
     @Override public boolean isFoil(ItemStack stack){KillContractData data=data(stack);DonationContractData donation=donationData(stack);return data!=null && data.complete() || donation!=null && donation.complete();}
     @Override public boolean isEnchantable(ItemStack stack){return false;}
     @Override public boolean isBookEnchantable(ItemStack stack,ItemStack book){return false;}
@@ -53,21 +53,21 @@ public final class KillContractItem extends Item {
                 else message="duplicate";
             }
         }
-        player.getInventory().setChanged();player.displayClientMessage(new TranslatableComponent("contract.bewitchment."+message),true);
+        player.getInventory().setChanged();player.displayClientMessage(Component.translatable("contract.bewitchment."+message),true);
         if(message.equals("signed") || message.equals("donation_signed") || message.equals("redeemed") || message.equals("queued"))world.playSound(null,player.blockPosition(),SoundEvents.EXPERIENCE_ORB_PICKUP,SoundSource.PLAYERS,1,1);
         return InteractionResultHolder.consume(held);
     }
     @Override public void appendHoverText(ItemStack stack,@Nullable Level world,List<Component> lines,TooltipFlag flag){
         KillContractData data=data(stack);DonationContractData donation=donationData(stack);
         if(donation!=null){
-            lines.add(new TranslatableComponent("contract.bewitchment."+donation.kind.id.substring("bewitchment:".length())));
-            lines.add(new TranslatableComponent(donation.owner==null?"contract.bewitchment.unsigned":"contract.bewitchment.bound",donation.name));
-            for(int i=0;i<DonationContractData.size(donation.kind);i++)lines.add(new TranslatableComponent("contract.bewitchment.donation_progress",donation.done(i),donation.total(i),DonationContractData.ingredient(donation.kind,i).getDescription()));return;
+            lines.add(Component.translatable("contract.bewitchment."+donation.kind.id.substring("bewitchment:".length())));
+            lines.add(Component.translatable(donation.owner==null?"contract.bewitchment.unsigned":"contract.bewitchment.bound",donation.name));
+            for(int i=0;i<DonationContractData.size(donation.kind);i++)lines.add(Component.translatable("contract.bewitchment.donation_progress",donation.done(i),donation.total(i),DonationContractData.ingredient(donation.kind,i).getDescription()));return;
         }
-        if(data==null){lines.add(new TranslatableComponent("contract.bewitchment.invalid"));return;}
-        lines.add(new TranslatableComponent("contract.bewitchment."+(data.kind==CurseData.Kind.BERSERKER?"berserker":"devouring_rage")));
-        lines.add(new TranslatableComponent(data.owner==null?"contract.bewitchment.unsigned":"contract.bewitchment.bound",data.name));
-        lines.add(new TranslatableComponent("contract.bewitchment.progress",data.done,data.total));
+        if(data==null){lines.add(Component.translatable("contract.bewitchment.invalid"));return;}
+        lines.add(Component.translatable("contract.bewitchment."+(data.kind==CurseData.Kind.BERSERKER?"berserker":"devouring_rage")));
+        lines.add(Component.translatable(data.owner==null?"contract.bewitchment.unsigned":"contract.bewitchment.bound",data.name));
+        lines.add(Component.translatable("contract.bewitchment.progress",data.done,data.total));
     }
 }
 

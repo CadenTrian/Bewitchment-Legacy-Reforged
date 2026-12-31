@@ -7,7 +7,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.effect.*;
 
 
-import net.minecraftforge.common.BiomeDictionary;
+import net.minecraft.tags.BiomeTags;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -16,8 +16,8 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = Bewitchment.MOD_ID)
 public final class WitchArmorEffects {
     @SubscribeEvent public static void damage(LivingDamageEvent event) {
-        if (!event.getEntityLiving().level.isClientSide && event.getEntityLiving() instanceof Player
-                && "indirectMagic".equals(event.getSource().getMsgId()) && ModClothing.hasSet(event.getEntityLiving(), "alchemist"))
+        if (!event.getEntity().level.isClientSide && event.getEntity() instanceof Player
+                && "indirectMagic".equals(event.getSource().getMsgId()) && ModClothing.hasSet(event.getEntity(), "alchemist"))
             event.setAmount(event.getAmount() * 0.5F);
     }
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent event) {
@@ -28,7 +28,7 @@ public final class WitchArmorEffects {
         }
         if (ModClothing.hasSet(player, "green_witch") && player.level.isDay()
                 && player.level.getBlockState(player.blockPosition().below()).is(Blocks.GRASS_BLOCK)) {
-            if (player.level.getBiome(player.blockPosition()).unwrapKey().map(key -> BiomeDictionary.hasType(key, BiomeDictionary.Type.FOREST)).orElse(false))
+            if (player.level.getBiome(player.blockPosition()).is(BiomeTags.IS_FOREST))
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80));
         }
     }

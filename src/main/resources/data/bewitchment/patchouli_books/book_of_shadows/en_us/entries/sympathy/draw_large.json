@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:fiery_chalk",
+                      "title":  "Draw Large Circle",
                       "type":  "patchouli:spotlight",
                       "text":  "Offer two Clay Balls and two Wood Ash separately. All three circles must already be complete, in any mix of non-focal chalks. Hold the desired chalk in your offhand with at least 40 uses left."
                   },

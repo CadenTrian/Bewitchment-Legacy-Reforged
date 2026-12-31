@@ -2,6 +2,7 @@
     "pages":  [
       {
         "item": "bewitchment:hellebore",
+        "title": "Herbs",
         "type": "patchouli:spotlight",
         "text": "Break grass for a chance to find Mandrake, Hellebore, Belladonna, Aconitum, Wormwood or Garlic Seeds. Plant them on farmland and save some of your harvest for replanting."
       },

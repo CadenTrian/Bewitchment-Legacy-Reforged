@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 public final class DragonsBloodDoor extends DoorBlock implements EntityBlock {
     public DragonsBloodDoor() { super(Properties.copy(Blocks.OAK_DOOR)); }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return state.getValue(HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER ? new DragonsBloodSigilTile(pos, state) : null; }
@@ -21,5 +21,5 @@ public final class DragonsBloodDoor extends DoorBlock implements EntityBlock {
         if (tile != null) tile.activate(player, hand, hit);
         return super.use(state, level, pos, player, hand, hit);
     }
-    @Override public void animateTick(BlockState state, Level level, BlockPos pos, Random random) { DragonsBloodSigils.particles(state, level, pos); }
+    @Override public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) { DragonsBloodSigils.particles(state, level, pos); }
 }

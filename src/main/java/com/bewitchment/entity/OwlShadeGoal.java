@@ -1,5 +1,6 @@
 package com.bewitchment.entity;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.world.entity.ai.goal.FleeSunGoal;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
@@ -19,7 +20,7 @@ final class OwlShadeGoal extends FleeSunGoal {
         BlockPos origin=bird.blockPosition();
         for(int i=0;i<10;i++){
             BlockPos pos=origin.offset(bird.getRandom().nextInt(20)-10,bird.getRandom().nextInt(6)-3,bird.getRandom().nextInt(20)-10);
-            if(pos.getY()<bird.level.getMinBuildHeight() || pos.getY()>=bird.level.getMaxBuildHeight() || !bird.level.hasChunkAt(pos) || bird.level.canSeeSky(pos))continue;
+            if(pos.getY()<bird.level.getMinBuildHeight() || pos.getY()>=bird.level.getMaxBuildHeight() || !LoadedChunks.at(bird.level, pos) || bird.level.canSeeSky(pos))continue;
             Vec3 target=Vec3.atBottomCenterOf(pos);
             if(bird.level.noCollision(bird,bird.getBoundingBox().move(target.subtract(bird.position()))))return target;
         }

@@ -67,8 +67,8 @@ public final class PlayerFortunes {
 
     @SubscribeEvent
     public static void clone(PlayerEvent.Clone event) {
-        if (!event.getPlayer().level.isClientSide)
-            write(event.getPlayer(), read(event.getOriginal()));
+        if (!event.getEntity().level.isClientSide)
+            write(event.getEntity(), read(event.getOriginal()));
     }
 
     private PlayerFortunes() {}

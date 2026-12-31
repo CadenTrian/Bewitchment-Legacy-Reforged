@@ -6,6 +6,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:stone_lilith_statue",
+                      "title":  "Lilith Statue",
                       "type":  "patchouli:spotlight",
                       "text":  "Craft this statue using Bottled Hellfire and a Bottle of Blood, with Stone, Gold, Nether Brick or Scorned Brick as the body material. The following pages show all four recipes."
                   },

@@ -6,7 +6,7 @@
                       "text":  "Carry a Skeleton Key to bypass a Juniper gate, door or trapdoor without its matching key. A matching Juniper Key or Key Ring takes priority and costs nothing. Normal inventory slots, armor and offhand are searched; nested storage and Curios slots are not."
                   },
                   {
-                      "text":  "Each successful bypass costs ten experience levels and one durability. Gates cost 250 magic power, doors cost 500, and trapdoors cost 750. One carried Grimoire Magia or Bastard\u0027s Grimoire must contain the entire cost. Several partially charged books cannot combine, and nearby altars are not drained.",
+                      "text":  "Each successful bypass costs ten experience levels and one durability. Gates cost 250 magic power, doors cost 500, and trapdoors cost 750. One carried Grimoire Magia or Bastardus Grimoira must contain the entire cost. Several partially charged books cannot combine, and nearby altars are not drained.",
                       "type":  "patchouli:text"
                   },
                   {

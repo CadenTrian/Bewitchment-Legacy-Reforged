@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.machine.VillagerFortunePlacement;
 
 import net.minecraft.core.BlockPos;
@@ -30,7 +31,7 @@ final class FortuneEncounterSpace {
                 || box.minZ < world.getWorldBorder().getMinZ()
                 || box.maxZ > world.getWorldBorder().getMaxZ()) return false;
         // Guard every block touched by collision scans, including their neighboring cells.
-        if (!world.hasChunksAt(
+        if (!LoadedChunks.cover(world,
                 new BlockPos(box.minX - 1, box.minY - 1, box.minZ - 1),
                 new BlockPos(box.maxX + 1, box.maxY + 1, box.maxZ + 1))) return false;
         // Vanilla noCollision omits pushable bodies, including the player receiving this fortune.

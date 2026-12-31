@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:toe_of_frog",
+                      "title":  "Toads",
                       "type":  "patchouli:spotlight",
                       "text":  "Toads have four original skins and croaking sounds. They spawn on suitable grass in Swamp, Wet and Jungle biome types, using weight twenty and groups of one to four. They begin with eight health and can bite nearby players while wild."
                   },

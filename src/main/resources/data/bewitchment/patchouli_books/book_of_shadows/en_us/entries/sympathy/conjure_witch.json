@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:athame",
+                      "title":  "Conjure Witch",
                       "type":  "patchouli:spotlight",
                       "text":  "Use a small white circle, medium purple Phasing circle and large white circle. Offer an Athame, Silver Ingot, Pentacle and Poisonous Potato. A damaged Athame is accepted. Leave clear, dry space above the focal glyph for the Witch."
                   },

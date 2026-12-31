@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:ectoplasm",
+                      "title":  "High Moon",
                       "type":  "patchouli:spotlight",
                       "text":  "Offer a Silver Ingot, one Poppy, Ectoplasm and a Spider Eye in a small white circle. The ritual must begin during daytime in the Overworld. Poppy is required here; the original recipe used the default red-flower variant."
                   },

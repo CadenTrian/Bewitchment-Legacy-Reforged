@@ -22,10 +22,10 @@ public final class KillContractTasks {
     public static boolean qualifies(CurseData.Kind kind,boolean villager,boolean player,boolean animal){return kind==CurseData.Kind.BERSERKER?(villager || player):kind==CurseData.Kind.DEVOURING_RAGE && animal;}
     public static boolean qualifies(CurseData.Kind kind,LivingEntity victim){return qualifies(kind,victim instanceof Villager,victim instanceof Player,victim instanceof Animal);}
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void death(LivingDeathEvent event){
-        if(event.isCanceled() || event.getEntityLiving().level.isClientSide || !(event.getSource().getEntity() instanceof ServerPlayer))return;
+        if(event.isCanceled() || event.getEntity().level.isClientSide || !(event.getSource().getEntity() instanceof ServerPlayer))return;
         ServerPlayer player=(ServerPlayer)event.getSource().getEntity();if(!player.isAlive() || player.isSpectator())return;
         boolean changed=false;
-        for(int i=0;i<player.getInventory().getContainerSize();i++){ItemStack stack=player.getInventory().getItem(i);KillContractData data=KillContractItem.data(stack);if(data!=null && KillContractData.advance(stack.getTag(),player.getUUID(),qualifies(data.kind,event.getEntityLiving())))changed=true;}
+        for(int i=0;i<player.getInventory().getContainerSize();i++){ItemStack stack=player.getInventory().getItem(i);KillContractData data=KillContractItem.data(stack);if(data!=null && KillContractData.advance(stack.getTag(),player.getUUID(),qualifies(data.kind,event.getEntity())))changed=true;}
         if(changed)player.getInventory().setChanged();
     }
     @SubscribeEvent public static void commands(RegisterCommandsEvent event){

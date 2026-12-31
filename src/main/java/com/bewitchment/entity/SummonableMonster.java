@@ -30,14 +30,30 @@ public abstract class SummonableMonster extends Monster implements SpectralCreat
     }
 
     @Override
+    public int getExperienceReward() {
+        return spectral() ? 0 : super.getExperienceReward();
+    }
+
+    @Override
     public boolean canAttack(LivingEntity target) {
         // Filter before nearest-target goals rank players, even when the owner is closest.
-        return !target.getUUID().equals(summoner) && super.canAttack(target);
+        return !isSummoner(target) && super.canAttack(target);
     }
 
     @Override
     public void setTarget(LivingEntity target) {
-        super.setTarget(target != null && target.getUUID().equals(summoner) ? null : target);
+        super.setTarget(isSummoner(target) ? null : target);
+    }
+
+    @Override
+    public LivingEntity getTarget() {
+        // A later listener at the same priority can still change the event's final target.
+        var target = super.getTarget();
+        return isSummoner(target) ? null : target;
+    }
+
+    public final boolean isSummoner(LivingEntity target) {
+        return target != null && target.getUUID().equals(summoner);
     }
 
     protected final void guardSummoner() {

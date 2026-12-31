@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:boline",
+                      "title":  "Biome Shift",
                       "type":  "patchouli:spotlight",
                       "text":  "Use a Boline in the air to record the biome at your position. Its tooltip shows the registry name. Biome Shift accepts a valid recorded biome, including modded biomes still registered in this world. An unbound Boline cannot start the ritual."
                   },
@@ -14,7 +15,7 @@
                       "type":  "patchouli:text"
                   },
                   {
-                      "text":  "The intended radius is strictly 32 blocks. Minecraft 1.18.2 stores biomes in four-block cells. Only whole horizontal cells inside that circle are changed, across the full build height, so the edge is stepped and slightly smaller. All blocks represented by each cell must pass edit and border checks.",
+                      "text":  "The intended radius is strictly 32 blocks. Minecraft 1.19.2 stores biomes in four-block cells. Only whole horizontal cells inside that circle are changed, across the full build height, so the edge is stepped and slightly smaller. All blocks represented by each cell must pass edit and border checks.",
                       "type":  "patchouli:text"
                   },
                   {

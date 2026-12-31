@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:fermented_spider_eye",
+                      "title":  "Fear",
                       "type":  "patchouli:spotlight",
                       "text":  "Fear is a harmful effect that randomly pushes a player sideways each tick. Nazar can spend 20 power to remove it during its two-second check. Milk also clears the effect through normal potion rules."
                   },

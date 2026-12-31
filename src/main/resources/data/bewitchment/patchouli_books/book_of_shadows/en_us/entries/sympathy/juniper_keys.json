@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:juniper_key",
+                      "title":  "Juniper Locks",
                       "type":  "patchouli:spotlight",
                       "text":  "Juniper doors, trapdoors and fence gates now require a matching key to open, close or mine in survival. Placing one gives the player its bound Juniper Key; a full inventory drops the key nearby. The key matches the block position and dimension. Either half of a door uses the lower half as its lock position."
                   },

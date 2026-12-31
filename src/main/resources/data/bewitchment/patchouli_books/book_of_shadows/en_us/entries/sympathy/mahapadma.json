@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:contract",
+                      "title":  "Mahapadma",
                       "type":  "patchouli:spotlight",
                       "text":  "Mahapadma is the negative contract. Sign its task, then pick up the required ice, water bucket and slime balls while carrying it. Ice and slime each require six to eleven items; water always requires one bucket. The entire water bucket is donated, with no empty bucket returned."
                   },

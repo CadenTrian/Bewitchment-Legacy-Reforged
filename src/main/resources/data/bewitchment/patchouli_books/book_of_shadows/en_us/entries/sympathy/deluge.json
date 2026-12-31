@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:water_bucket",
+                      "title":  "Deluge",
                       "type":  "patchouli:spotlight",
                       "text":  "In a small white circle, offer a Water Bucket, a sapling, Coquina, Sand, two Lapis Lazuli and a Toe of Frog. Coquina variants and both sand colors are accepted. This ritual changes weather in the Overworld."
                   },

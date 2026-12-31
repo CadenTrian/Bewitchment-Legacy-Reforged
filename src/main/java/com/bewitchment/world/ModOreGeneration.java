@@ -4,14 +4,12 @@ import com.bewitchment.registry.ModBlocks;
 
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.*;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
+
 import net.minecraftforge.registries.RegistryObject;
 
 import java.util.*;
@@ -44,24 +42,8 @@ public final class ModOreGeneration {
                         () -> new PlacedFeature(Holder.direct(configured.get()), List.of())));
     }
 
-    public static void init() {
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
-                ModOreGeneration::onBiomeLoading);
-    }
-
-    private static void onBiomeLoading(BiomeLoadingEvent event) {
-        if (!WorldGenerationConfig.get().allowsBiome(event.getName())) return;
-        if (event.getCategory() == Biome.BiomeCategory.NETHER
-                || event.getCategory() == Biome.BiomeCategory.THEEND
-                || event.getCategory() == Biome.BiomeCategory.NONE) return;
-        ORES.values()
-                .forEach(
-                        ore ->
-                                event.getGeneration()
-                                        .addFeature(
-                                                GenerationStep.Decoration.UNDERGROUND_ORES,
-                                                Holder.direct(ore.get())));
-    }
+    // Called at mod construction to register the static features before registry freeze.
+    public static void init() {}
 
     /** Settings remain restart-scoped while registered IDs stay present even when disabled. */
     private static final class OreAttempts extends Feature<NoneFeatureConfiguration> {
@@ -108,7 +90,7 @@ public final class ModOreGeneration {
                                 context.origin().getZ() + context.random().nextInt(16));
                 // This feature samples several independent heights and columns. Check each
                 // vein origin, since a neighboring biome can add the feature to this chunk.
-                if (context.level().hasChunkAt(pos)
+                if (LoadedChunks.at(context.level(), pos)
                         && context.level()
                                 .getBiome(pos)
                                 .value()

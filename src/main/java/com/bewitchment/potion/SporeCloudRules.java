@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -46,7 +47,7 @@ public final class SporeCloudRules {
                 || b == Blocks.CRACKED_STONE_BRICKS
                 || b == Blocks.CHISELED_STONE_BRICKS)
             return Blocks.MOSSY_STONE_BRICKS.defaultBlockState();
-        ResourceLocation id = b.getRegistryName();
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
         if (id != null
                 && id.getNamespace().equals("bewitchment")
                 && MOSSY.containsKey(id.getPath())) {

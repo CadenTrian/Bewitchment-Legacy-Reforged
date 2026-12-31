@@ -1,5 +1,7 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import com.bewitchment.block.DistilleryBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.player.Player;
@@ -46,7 +48,7 @@ public final class DistilleryTile extends BlockEntity implements MenuProvider {
     public DistilleryTile(BlockPos pos, BlockState state) { super(ModMachines.DISTILLERY.get(), pos, state); }
     public void linkAltar(BlockPos pos) { altarPos = pos.immutable(); poweredTicks = 0; setChanged(); }
     private boolean drawPower() {
-        BlockEntity source = altarPos != null && AltarTile.inRange(altarPos, worldPosition) && level.hasChunkAt(altarPos) ? level.getBlockEntity(altarPos) : null;
+        BlockEntity source = altarPos != null && AltarTile.inRange(altarPos, worldPosition) && LoadedChunks.at(level, altarPos) ? level.getBlockEntity(altarPos) : null;
         if (!(source instanceof AltarTile) || !((AltarTile) source).intact()) {
             altarPos = null;
             if (level.getGameTime() < nextAltarSearch) return false;
@@ -136,7 +138,7 @@ public final class DistilleryTile extends BlockEntity implements MenuProvider {
         activeRecipe = null;
     }
     @Override public <T> LazyOptional<T> getCapability(Capability<T> cap, @Nullable Direction side) {
-        if (!isRemoved() && cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY)
+        if (!isRemoved() && cap == ForgeCapabilities.ITEM_HANDLER)
             return (side == Direction.DOWN ? outputs : side == Direction.UP ? inputs : fuel).cast();
         return super.getCapability(cap, side);
     }
@@ -147,6 +149,6 @@ public final class DistilleryTile extends BlockEntity implements MenuProvider {
         inputs = LazyOptional.of(() -> new RangedWrapper(inventory, 1, 7));
         outputs = LazyOptional.of(() -> new RangedWrapper(inventory, 7, 13));
     }
-    @Override public Component getDisplayName() { return new TranslatableComponent("block.bewitchment.distillery"); }
+    @Override public Component getDisplayName() { return Component.translatable("block.bewitchment.distillery"); }
     @Override public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) { return new DistilleryMenu(id, inv, this); }
 }

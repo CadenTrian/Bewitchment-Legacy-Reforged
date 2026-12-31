@@ -1,5 +1,6 @@
 package com.bewitchment.combat;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.machine.*;
 
 import net.minecraft.resources.ResourceLocation;
@@ -12,7 +13,7 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.eventbus.api.*;
 import net.minecraftforge.fml.common.Mod;
 
@@ -22,11 +23,11 @@ public final class DiggingFortunes {
     public static void breakBlock(BlockEvent.BreakEvent event) {
         Player player = event.getPlayer();
         if (event.isCanceled()
-                || !(event.getWorld() instanceof ServerLevel world)
+                || !(event.getLevel() instanceof ServerLevel world)
                 || player.level != world
                 || !PlayerFortunes.eligible(player)
                 || world.isOutsideBuildHeight(event.getPos())
-                || !world.hasChunkAt(event.getPos())) return;
+                || !LoadedChunks.at(world, event.getPos())) return;
         FortuneDispatch.executeIf(
                 player.getUUID(),
                 new FortuneDispatch.Store() {

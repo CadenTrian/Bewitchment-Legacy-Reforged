@@ -193,11 +193,6 @@ public final class ImpEntity extends SummonableMonster {
     }
 
     @Override
-    protected int getExperienceReward(Player player) {
-        return spectral() ? 0 : super.getExperienceReward(player);
-    }
-
-    @Override
     public boolean canBreatheUnderwater() {
         return true;
     }

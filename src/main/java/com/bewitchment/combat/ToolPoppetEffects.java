@@ -17,7 +17,7 @@ public final class ToolPoppetEffects {
     private static final Map<Player, Map<InteractionHand, ItemStack>> BROKEN = new WeakHashMap<>();
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void broken(PlayerDestroyItemEvent event) {
-        var player = event.getPlayer();
+        var player = event.getEntity();
         var original = event.getOriginal();
         if (player.level.isClientSide || event.getHand() == null || original.isEmpty()
                 || !original.isDamageableItem() || original.getCount() != 1 || original.getItem() instanceof PoppetItem) return;

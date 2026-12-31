@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:sigil_table",
+                      "title":  "The Sigil Table",
                       "type":  "patchouli:spotlight",
                       "text":  "Craft a Sigil Table from three Smooth Stone Slabs across the top, Planks/Dragon\u0027s Blood Resin/Planks in the middle, and Planks/Liquid Witchcraft/Planks below. Any planks work. The table stores a five-by-five crafting grid and needs no altar power or waiting time."
                   },

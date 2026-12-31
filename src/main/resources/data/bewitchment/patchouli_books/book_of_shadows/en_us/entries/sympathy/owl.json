@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:owlets_wing",
+                      "title":  "Owls",
                       "type":  "patchouli:spotlight",
                       "text":  "Owls have four original skins and hooting sounds. They spawn at night in Forest, Dense and Spooky biome types, with weight twenty and groups of one to four. Suitable grass and ordinary animal light checks still apply. Set owlWeight to zero and restart to disable natural spawning."
                   },

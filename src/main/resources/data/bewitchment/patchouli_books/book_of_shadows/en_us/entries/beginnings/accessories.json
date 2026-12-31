@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:triskelion",
+                      "title":  "Wearing Accessories",
                       "type":  "patchouli:spotlight",
                       "text":  "Open the Curios inventory beside your normal inventory, or use its configurable key binding. Reforged supplies a Head, Necklace, Hands, Ring, Belt, Charm and general Curio slot. Right-click an accessory to equip an empty compatible slot. Its effects require it to be worn."
                   },

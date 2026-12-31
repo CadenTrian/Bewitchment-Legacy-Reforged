@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:poppet",
+                      "title":  "Protective Poppets",
                       "type":  "patchouli:spotlight",
                       "text":  "Craft the base doll from Leather, Spanish Moss, Bone Needle and Spirit String, then upgrade it. The base Poppet itself has no effect. Bind each upgrade to its intended target before carrying or storing it."
                   },

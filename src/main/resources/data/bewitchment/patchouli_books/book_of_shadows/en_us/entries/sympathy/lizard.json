@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:lizard_leg",
+                      "title":  "Lizards",
                       "type":  "patchouli:spotlight",
                       "text":  "Lizards are small passive animals with four original skins. They appear on suitable grass in Forest, Swamp and Jungle biome types, using weight six and groups of one or two. Natural spawns still obey the ordinary creature cap and light rules."
                   },

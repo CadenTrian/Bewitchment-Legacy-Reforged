@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:ritual_chalk",
+                      "title":  "Concentric Circles",
                       "type":  "patchouli:spotlight",
                       "text":  "All circles share one golden center and height. Small uses a 7 by 7 footprint with 16 glyphs; medium uses 11 by 11 with 28; large uses 15 by 15 with 40. Outer circles add to the inner rings. Purifying Earth requires 44 white glyphs in total."
                   },

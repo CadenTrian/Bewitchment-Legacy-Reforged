@@ -2,6 +2,7 @@
     "pages":  [
       {
         "item": "bewitchment:silver_ingot",
+        "title": "Gems, Silver and Salt",
         "type": "patchouli:spotlight",
         "text": "Look for Silver, Amethyst, Garnet, Opal and Salt in the Overworld. Mine Salt with a wooden pickaxe or better, Silver with stone and gems with iron. Fortune and Silk Touch work on gem ores."
       },

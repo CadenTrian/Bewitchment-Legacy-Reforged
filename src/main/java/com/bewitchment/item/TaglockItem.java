@@ -137,7 +137,7 @@ public final class TaglockItem extends Item {
             ItemStack stack, Level world, List<Component> tooltip, TooltipFlag flag) {
         if (bound(stack))
             tooltip.add(
-                    new TranslatableComponent(
+                    Component.translatable(
                             "tooltip.bewitchment.taglock", stack.getTag().getString("boundName")));
     }
 }

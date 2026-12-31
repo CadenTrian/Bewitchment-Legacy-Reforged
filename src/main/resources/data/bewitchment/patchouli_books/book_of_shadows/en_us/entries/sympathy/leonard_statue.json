@@ -6,6 +6,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:stone_leonard_statue",
+                      "title":  "Leonard Statue",
                       "type":  "patchouli:spotlight",
                       "text":  "Craft this statue using Bottled Hellfire and Stew of the Grotesque, with Stone, Gold, Nether Brick or Scorned Brick as the body material. The following pages show all four recipes."
                   },

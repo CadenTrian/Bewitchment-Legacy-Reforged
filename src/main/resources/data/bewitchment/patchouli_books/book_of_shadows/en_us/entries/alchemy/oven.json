@@ -2,6 +2,7 @@
     "pages":  [
       {
         "item": "bewitchment:witches_oven",
+        "title": "The Witches' Oven",
         "type": "patchouli:spotlight",
         "text": "Feed the Witches' Oven a suitable ingredient and furnace fuel. Put Empty Jars in its jar slot to collect bottled byproducts. An oven can make its primary output even when a byproduct roll fails."
       },

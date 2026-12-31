@@ -4,28 +4,28 @@
       "model": "bewitchment:block/juniper_door_bottom"
     },
     "facing=east,half=lower,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom_hinge",
+      "model": "bewitchment:block/juniper_door_bottom_open",
       "y": 90
     },
     "facing=east,half=lower,hinge=right,open=false": {
       "model": "bewitchment:block/juniper_door_bottom_hinge"
     },
     "facing=east,half=lower,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom",
+      "model": "bewitchment:block/juniper_door_bottom_hinge_open",
       "y": 270
     },
     "facing=east,half=upper,hinge=left,open=false": {
       "model": "bewitchment:block/juniper_door_top"
     },
     "facing=east,half=upper,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_top_hinge",
+      "model": "bewitchment:block/juniper_door_top_open",
       "y": 90
     },
     "facing=east,half=upper,hinge=right,open=false": {
       "model": "bewitchment:block/juniper_door_top_hinge"
     },
     "facing=east,half=upper,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_top",
+      "model": "bewitchment:block/juniper_door_top_hinge_open",
       "y": 270
     },
     "facing=north,half=lower,hinge=left,open=false": {
@@ -33,14 +33,14 @@
       "y": 270
     },
     "facing=north,half=lower,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom_hinge"
+      "model": "bewitchment:block/juniper_door_bottom_open"
     },
     "facing=north,half=lower,hinge=right,open=false": {
       "model": "bewitchment:block/juniper_door_bottom_hinge",
       "y": 270
     },
     "facing=north,half=lower,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom",
+      "model": "bewitchment:block/juniper_door_bottom_hinge_open",
       "y": 180
     },
     "facing=north,half=upper,hinge=left,open=false": {
@@ -48,14 +48,14 @@
       "y": 270
     },
     "facing=north,half=upper,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_top_hinge"
+      "model": "bewitchment:block/juniper_door_top_open"
     },
     "facing=north,half=upper,hinge=right,open=false": {
       "model": "bewitchment:block/juniper_door_top_hinge",
       "y": 270
     },
     "facing=north,half=upper,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_top",
+      "model": "bewitchment:block/juniper_door_top_hinge_open",
       "y": 180
     },
     "facing=south,half=lower,hinge=left,open=false": {
@@ -63,7 +63,7 @@
       "y": 90
     },
     "facing=south,half=lower,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom_hinge",
+      "model": "bewitchment:block/juniper_door_bottom_open",
       "y": 180
     },
     "facing=south,half=lower,hinge=right,open=false": {
@@ -71,14 +71,14 @@
       "y": 90
     },
     "facing=south,half=lower,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom"
+      "model": "bewitchment:block/juniper_door_bottom_hinge_open"
     },
     "facing=south,half=upper,hinge=left,open=false": {
       "model": "bewitchment:block/juniper_door_top",
       "y": 90
     },
     "facing=south,half=upper,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_top_hinge",
+      "model": "bewitchment:block/juniper_door_top_open",
       "y": 180
     },
     "facing=south,half=upper,hinge=right,open=false": {
@@ -86,14 +86,14 @@
       "y": 90
     },
     "facing=south,half=upper,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_top"
+      "model": "bewitchment:block/juniper_door_top_hinge_open"
     },
     "facing=west,half=lower,hinge=left,open=false": {
       "model": "bewitchment:block/juniper_door_bottom",
       "y": 180
     },
     "facing=west,half=lower,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom_hinge",
+      "model": "bewitchment:block/juniper_door_bottom_open",
       "y": 270
     },
     "facing=west,half=lower,hinge=right,open=false": {
@@ -101,7 +101,7 @@
       "y": 180
     },
     "facing=west,half=lower,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_bottom",
+      "model": "bewitchment:block/juniper_door_bottom_hinge_open",
       "y": 90
     },
     "facing=west,half=upper,hinge=left,open=false": {
@@ -109,7 +109,7 @@
       "y": 180
     },
     "facing=west,half=upper,hinge=left,open=true": {
-      "model": "bewitchment:block/juniper_door_top_hinge",
+      "model": "bewitchment:block/juniper_door_top_open",
       "y": 270
     },
     "facing=west,half=upper,hinge=right,open=false": {
@@ -117,7 +117,7 @@
       "y": 180
     },
     "facing=west,half=upper,hinge=right,open=true": {
-      "model": "bewitchment:block/juniper_door_top",
+      "model": "bewitchment:block/juniper_door_top_hinge_open",
       "y": 90
     }
   }

@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -37,7 +38,7 @@ public final class IceworldRules {
     }
 
     private static String local(Block b) {
-        ResourceLocation id = b.getRegistryName();
+        ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
         return id != null && id.getNamespace().equals("bewitchment") ? id.getPath() : "";
     }
 
@@ -99,7 +100,7 @@ public final class IceworldRules {
         else if (b == Blocks.STONE_BRICK_STAIRS || name.equals("scorned_brick_stairs"))
             mapped = "embittered_brick_stairs";
         else {
-            ResourceLocation id = b.getRegistryName();
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(b);
             if (id == null || !id.getNamespace().equals("minecraft")) return null;
             for (DyeColor color : DyeColor.values())
                 if (id.getPath().equals(color.getName() + "_wool")) target = Blocks.LIGHT_BLUE_WOOL;

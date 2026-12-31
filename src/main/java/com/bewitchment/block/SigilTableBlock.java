@@ -28,7 +28,7 @@ public final class SigilTableBlock extends BaseEntityBlock {
     @Override public RenderShape getRenderShape(BlockState state){return RenderShape.MODEL;}
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state){return new SigilTableTile(pos, state);}
     @Override public InteractionResult use(BlockState state,Level world,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
-        if(!world.isClientSide && !player.isSpectator() && world.getBlockEntity(pos) instanceof SigilTableTile)NetworkHooks.openGui((ServerPlayer)player,(SigilTableTile)world.getBlockEntity(pos));
+        if(!world.isClientSide && !player.isSpectator() && world.getBlockEntity(pos) instanceof SigilTableTile)NetworkHooks.openScreen((ServerPlayer)player,(SigilTableTile)world.getBlockEntity(pos));
         return InteractionResult.sidedSuccess(world.isClientSide);
     }
     @Override public void onRemove(BlockState state,Level world,BlockPos pos,BlockState replacement,boolean moving){

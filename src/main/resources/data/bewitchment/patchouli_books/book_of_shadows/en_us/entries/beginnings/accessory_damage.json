@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:nazar",
+                      "title":  "Accessory Damage",
                       "type":  "patchouli:spotlight",
                       "text":  "Damage defenses require their accessories to be worn in Curios. The Girdle handles bark first: eligible physical hits consume a layer and cancel the hit, while fire consumes a layer and increases damage by a quarter. A canceled bark hit does not then spend power on the other defenses."
                   },

@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:ritual_chalk",
+                      "title":  "Ritual & Focal Chalk",
                       "type":  "patchouli:spotlight",
                       "text":  "Craft Ritual Chalk using Wood Ash, Birch Soul and Cobblestone. In a heated, filled Witches\u0027 Cauldron, combine Ritual Chalk, Liquid Witchcraft and a Gold Nugget to make Focal Chalk and an Empty Jar. Each chalk has 128 uses and cannot be repaired or enchanted."
                   },

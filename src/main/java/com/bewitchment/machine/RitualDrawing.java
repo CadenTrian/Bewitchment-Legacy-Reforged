@@ -1,4 +1,5 @@
 package com.bewitchment.machine;
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import java.util.*;
 import com.bewitchment.block.GlyphBlock;
@@ -79,12 +80,12 @@ public final class RitualDrawing {
         if (!enoughChalk(type, chalk.getDamageValue(), chalk.getMaxDamage(), count, player.isCreative())) return null;
         Access access = new Access() {
             public int type(BlockPos pos) {
-                if (!world.hasChunkAt(pos)) return -1;
+                if (!LoadedChunks.at(world, pos)) return -1;
                 BlockState state = world.getBlockState(pos);
                 return state.is(ModRituals.GLYPH.get()) ? state.getValue(GlyphBlock.TYPE) : -1;
             }
             public boolean allowed(BlockPos pos) {
-                return world.hasChunkAt(pos) && world.getWorldBorder().isWithinBounds(pos) && player.level == world && player.getAbilities().mayBuild && world.mayInteract(player, pos)
+                return LoadedChunks.at(world, pos) && world.getWorldBorder().isWithinBounds(pos) && player.level == world && player.getAbilities().mayBuild && world.mayInteract(player, pos)
                         && player.mayUseItemAt(pos, Direction.UP, chalk) && world.getFluidState(pos).isEmpty()
                         && world.getBlockState(pos).canSurvive(world, pos);
             }

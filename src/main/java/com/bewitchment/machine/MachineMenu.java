@@ -1,5 +1,6 @@
 package com.bewitchment.machine;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -37,7 +38,7 @@ abstract class MachineMenu<T extends BlockEntity> extends AbstractContainerMenu 
         return !tile.isRemoved()
                 && tile.getLevel() == player.level
                 && player.distanceToSqr(Vec3.atCenterOf(pos)) <= 64
-                && player.level.hasChunkAt(pos)
+                && LoadedChunks.at(player.level, pos)
                 && player.level.getBlockEntity(pos) == tile;
     }
 

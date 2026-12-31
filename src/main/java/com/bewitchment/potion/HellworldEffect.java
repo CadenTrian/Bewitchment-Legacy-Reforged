@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import com.bewitchment.world.LoadedChunks;
 import com.bewitchment.Bewitchment;
 
 import net.minecraft.core.BlockPos;
@@ -50,7 +51,7 @@ public final class HellworldEffect extends TerrainBrewEffect {
                 && destination.isAlive()
                 && box.minY >= world.getMinBuildHeight()
                 && box.maxY <= world.getMaxBuildHeight()
-                && world.hasChunksAt(
+                && LoadedChunks.cover(world,
                         new BlockPos(box.minX, box.minY, box.minZ),
                         new BlockPos(box.maxX, box.maxY, box.maxZ))
                 && world.getWorldBorder().isWithinBounds(box)
@@ -125,7 +126,7 @@ public final class HellworldEffect extends TerrainBrewEffect {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.WorldTickEvent event) {
+    public static void tick(TickEvent.LevelTickEvent event) {
         BrewTerrain.tick(
                 event,
                 HellworldEffect::work,
@@ -156,7 +157,7 @@ public final class HellworldEffect extends TerrainBrewEffect {
                             Blocks.FIRE.defaultBlockState(),
                             () ->
                                     BrewTerrain.editable(world, actor, pos)
-                                            && world.hasChunksAt(
+                                            && LoadedChunks.cover(world,
                                                     above.offset(-1, -1, -1),
                                                     above.offset(1, 1, 1)));
                 });

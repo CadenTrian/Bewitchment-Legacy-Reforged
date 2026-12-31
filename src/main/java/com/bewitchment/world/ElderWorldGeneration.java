@@ -3,13 +3,10 @@ package com.bewitchment.world;
 import com.bewitchment.Bewitchment;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.placement.*;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.*;
 import java.util.List;
@@ -28,12 +25,9 @@ public final class ElderWorldGeneration {
         FEATURES.register(bus);
         CONFIGURED.register(bus);
         PLACED.register(bus);
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ElderWorldGeneration::onBiomeLoading);
+        BewitchmentBiomeModifier.register(bus);
     }
-    public static void onBiomeLoading(BiomeLoadingEvent event) {
-        if (event.getCategory() == Biome.BiomeCategory.FOREST && WorldGenerationConfig.get().allowsBiome(event.getName()))
-            event.getGeneration().addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, Holder.direct(FOREST_PLACED.get()));
-    }
+
     /** Check the actual world, not only biome membership: dimensions can share forest biomes. */
     private static final class WildElder extends Feature<NoneFeatureConfiguration> {
         private WildElder() { super(NoneFeatureConfiguration.CODEC); }
@@ -45,7 +39,7 @@ public final class ElderWorldGeneration {
             var origin = context.origin();
             var soil = origin.below();
             if (world.isOutsideBuildHeight(origin) || world.isOutsideBuildHeight(soil)
-                    || !world.hasChunkAt(origin) || !world.hasChunkAt(soil)) return false;
+                    || !LoadedChunks.at(world, origin) || !LoadedChunks.at(world, soil)) return false;
             var ground = world.getBlockState(soil);
             if (!world.getFluidState(origin).isEmpty() || !ground.getFluidState().isEmpty()
                     || !ground.canSustainPlant(world, soil, net.minecraft.core.Direction.UP,

@@ -1,4 +1,5 @@
 {
+  "render_type": "minecraft:cutout",
   "__comment": "Model generated using MrCrayfish's Model Creator (http://mrcrayfish.com/modelcreator/)",
   "parent": "block/block",
   "textures": {

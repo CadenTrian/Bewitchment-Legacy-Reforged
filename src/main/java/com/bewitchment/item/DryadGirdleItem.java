@@ -37,6 +37,6 @@ public final class DryadGirdleItem extends LegacyAccessoryItem {
         }
     }
     @Override public void appendHoverText(ItemStack stack, @Nullable Level world, List<Component> lines, TooltipFlag flag) {
-        lines.add(new TranslatableComponent("tooltip.bewitchment.girdle_bark", BarkArmor.get(stack)));
+        lines.add(Component.translatable("tooltip.bewitchment.girdle_bark", BarkArmor.get(stack)));
     }
 }

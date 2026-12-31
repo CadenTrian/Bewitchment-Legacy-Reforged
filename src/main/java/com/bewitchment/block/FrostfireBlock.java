@@ -34,7 +34,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.common.Tags;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 
 public final class FrostfireBlock extends Block {
     private static final TagKey<Item> IRON_DUSTS =
@@ -66,7 +66,7 @@ public final class FrostfireBlock extends Block {
                         .strength(0)
                         .sound(SoundType.SNOW)
                         .lightLevel(state -> 7)
-                        .noDrops());
+                        .noLootTable());
     }
 
     @Override
@@ -92,7 +92,7 @@ public final class FrostfireBlock extends Block {
     }
 
     @Override
-    public void tick(BlockState state, ServerLevel world, BlockPos pos, Random random) {
+    public void tick(BlockState state, ServerLevel world, BlockPos pos, RandomSource random) {
         if (!canSurvive(state, world, pos)) {
             world.removeBlock(pos, false);
             return;
@@ -153,7 +153,7 @@ public final class FrostfireBlock extends Block {
     }
 
     @Override
-    public void animateTick(BlockState state, Level world, BlockPos pos, Random random) {
+    public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (random.nextBoolean())
             world.addParticle(
                     ParticleTypes.SMOKE,

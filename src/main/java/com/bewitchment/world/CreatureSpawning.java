@@ -3,12 +3,20 @@ package com.bewitchment.world;
 import com.bewitchment.entity.WerewolfRules;
 import com.bewitchment.registry.ModCreatures;
 
+import net.minecraft.core.Holder;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.common.*;
-import net.minecraftforge.event.world.BiomeLoadingEvent;
+
+import net.minecraftforge.common.ForgeConfigSpec;
+import net.minecraftforge.common.Tags;
+import net.minecraftforge.common.world.MobSpawnSettingsBuilder;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
+import net.minecraftforge.fml.config.ModConfig;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 public final class CreatureSpawning {
     public static final ForgeConfigSpec SPEC;
@@ -56,46 +64,38 @@ public final class CreatureSpawning {
         SPEC = builder.build();
     }
 
-    public static void register() {
-        net.minecraftforge.fml.ModLoadingContext.get()
-                .registerConfig(
-                        net.minecraftforge.fml.config.ModConfig.Type.COMMON,
-                        SPEC,
-                        "bewitchment-creatures.toml");
-        MinecraftForge.EVENT_BUS.addListener(CreatureSpawning::biome);
+    public static void register(FMLJavaModLoadingContext context) {
+        context.registerConfig(ModConfig.Type.COMMON, SPEC, "bewitchment-creatures.toml");
+        context.getModEventBus().addListener(CreatureSpawning::setup);
     }
 
-    public static boolean eligible(net.minecraft.resources.ResourceLocation name) {
-        return name != null
-                && BiomeDictionary.hasType(
-                        net.minecraft.resources.ResourceKey.create(
-                                net.minecraft.core.Registry.BIOME_REGISTRY, name),
-                        BiomeDictionary.Type.NETHER);
+    public static boolean eligible(Holder<Biome> biome) {
+        return biome.is(BiomeTags.IS_NETHER);
     }
 
-    public static void biome(BiomeLoadingEvent event) {
-        if (WEREWOLF_WEIGHT.get() > 0 && werewolfBiome(event.getName()))
-            event.getSpawns()
+    static void addSpawns(Holder<Biome> biome, MobSpawnSettingsBuilder spawns) {
+        if (WEREWOLF_WEIGHT.get() > 0 && werewolfBiome(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.WEREWOLF.get(), WEREWOLF_WEIGHT.get(), 1, 4));
-        if (BLACK_DOG_WEIGHT.get() > 0 && ghostBiome(event.getName()))
-            event.getSpawns()
+        if (BLACK_DOG_WEIGHT.get() > 0 && ghostBiome(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.BLACK_DOG.get(), BLACK_DOG_WEIGHT.get(), 1, 3));
-        if (SNAKE_WEIGHT.get() > 0 && snakeBiome(event.getName()))
-            event.getSpawns()
+        if (SNAKE_WEIGHT.get() > 0 && snakeBiome(biome))
+            spawns
                     .getSpawner(MobCategory.CREATURE)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.SNAKE.get(), SNAKE_WEIGHT.get(), 1, 4));
         for (boolean toad : new boolean[] {false, true}) {
             int weight = toad ? TOAD_WEIGHT.get() : LIZARD_WEIGHT.get();
-            if (weight > 0 && smallAnimalBiome(event.getName(), toad))
-                event.getSpawns()
+            if (weight > 0 && smallAnimalBiome(biome, toad))
+                spawns
                         .getSpawner(MobCategory.CREATURE)
                         .add(
                                 new MobSpawnSettings.SpawnerData(
@@ -106,8 +106,8 @@ public final class CreatureSpawning {
         }
         for (boolean owl : new boolean[] {false, true}) {
             int weight = owl ? OWL_WEIGHT.get() : RAVEN_WEIGHT.get();
-            if (weight > 0 && birdBiome(event.getName(), owl))
-                event.getSpawns()
+            if (weight > 0 && birdBiome(biome, owl))
+                spawns
                         .getSpawner(MobCategory.CREATURE)
                         .add(
                                 new MobSpawnSettings.SpawnerData(
@@ -116,61 +116,63 @@ public final class CreatureSpawning {
                                         1,
                                         4));
         }
-        if (DRUDEN_WEIGHT.get() > 0 && drudenBiome(event.getName()))
-            event.getSpawns()
+        if (DRUDEN_WEIGHT.get() > 0 && drudenBiome(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.DRUDEN.get(), DRUDEN_WEIGHT.get(), 1, 3));
-        if (GHOST_WEIGHT.get() > 0 && ghostBiome(event.getName()))
-            event.getSpawns()
+        if (GHOST_WEIGHT.get() > 0 && ghostBiome(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.GHOST.get(), GHOST_WEIGHT.get(), 0, 2));
-        if (HELLHOUND_WEIGHT.get() > 0 && eligible(event.getName()))
-            event.getSpawns()
+        if (HELLHOUND_WEIGHT.get() > 0 && eligible(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.HELLHOUND.get(), HELLHOUND_WEIGHT.get(), 1, 3));
-        if (CLEAVER_WEIGHT.get() > 0 && eligible(event.getName()))
-            event.getSpawns()
+        if (CLEAVER_WEIGHT.get() > 0 && eligible(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.CLEAVER.get(), CLEAVER_WEIGHT.get(), 0, 1));
-        if (BAFOMETYR_WEIGHT.get() > 0 && eligible(event.getName()))
-            event.getSpawns()
+        if (BAFOMETYR_WEIGHT.get() > 0 && eligible(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.BAFOMETYR.get(), BAFOMETYR_WEIGHT.get(), 0, 1));
         int weight = FEUERWURM_WEIGHT.get();
-        if (weight > 0 && eligible(event.getName()))
-            event.getSpawns()
+        if (weight > 0 && eligible(biome))
+            spawns
                     .getSpawner(MobCategory.MONSTER)
                     .add(
                             new MobSpawnSettings.SpawnerData(
                                     ModCreatures.FEUERWURM.get(), weight, 1, 3));
     }
 
-    public static void setup() {
-        SpawnPlacements.register(
+    private static void setup(SpawnPlacementRegisterEvent event) {
+        event.register(
                 ModCreatures.CAMBION.get(),
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != Difficulty.PEACEFUL
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.SHADOW_PERSON.get(),
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != Difficulty.PEACEFUL
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.WEREWOLF.get(),
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
@@ -178,166 +180,145 @@ public final class CreatureSpawning {
                         world.getDifficulty() != Difficulty.PEACEFUL
                                 && WerewolfRules.canSpawn(
                                         world.getLevel().isDay(), world.getLevel().getMoonPhase())
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.IMP.get(),
                 SpawnPlacements.Type.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != Difficulty.PEACEFUL
                                 && world.getLevel().dimensionType().ultraWarm()
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.BLACK_DOG.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                                 && !com.bewitchment.entity.BlackDogRules.vanishes(
                                         world.getLevel().isDay(),
                                         world.getLevel().isRaining(),
                                         false)
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.SNAKE.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules);
-        SpawnPlacements.register(
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.LIZARD.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules);
-        SpawnPlacements.register(
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.TOAD.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules);
-        SpawnPlacements.register(
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.RAVEN.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules);
-        SpawnPlacements.register(
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                net.minecraft.world.entity.animal.Animal::checkAnimalSpawnRules,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.OWL.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         !world.getLevel().isDay()
                                 && net.minecraft.world.entity.animal.Animal.checkAnimalSpawnRules(
-                                        type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                        type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.DRUDEN.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.GHOST.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.HELLHOUND.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                                 && world.getLevel().dimensionType().ultraWarm()
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
-        SpawnPlacements.register(
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.CLEAVER.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
-                        world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL);
-        SpawnPlacements.register(
+                        world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.BAFOMETYR.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
-                        world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL);
-        SpawnPlacements.register(
+                        world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL,
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
+        event.register(
                 ModCreatures.FEUERWURM.get(),
                 SpawnPlacements.Type.ON_GROUND,
-                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 (type, world, reason, pos, random) ->
                         world.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
                                 && world.getLevel().dimensionType().ultraWarm()
-                                && Mob.checkMobSpawnRules(type, world, reason, pos, random));
+                                && Mob.checkMobSpawnRules(type, world, reason, pos, random),
+                SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
-    public static boolean ghostBiome(net.minecraft.resources.ResourceLocation name) {
-        if (name == null) return false;
-        var key =
-                net.minecraft.resources.ResourceKey.create(
-                        net.minecraft.core.Registry.BIOME_REGISTRY, name);
-        return java.util.stream.Stream.of(
-                        BiomeDictionary.Type.PLAINS,
-                        BiomeDictionary.Type.WASTELAND,
-                        BiomeDictionary.Type.FOREST,
-                        BiomeDictionary.Type.SPOOKY,
-                        BiomeDictionary.Type.MAGICAL)
-                .anyMatch(type -> BiomeDictionary.hasType(key, type));
+    public static boolean ghostBiome(Holder<Biome> biome) {
+        return biome.is(Tags.Biomes.IS_PLAINS)
+                || biome.is(Tags.Biomes.IS_WASTELAND)
+                || biome.is(BiomeTags.IS_FOREST)
+                || biome.is(Tags.Biomes.IS_SPOOKY)
+                || biome.is(Tags.Biomes.IS_MAGICAL);
     }
 
-    public static boolean drudenBiome(net.minecraft.resources.ResourceLocation name) {
-        if (name == null) return false;
-        var key =
-                net.minecraft.resources.ResourceKey.create(
-                        net.minecraft.core.Registry.BIOME_REGISTRY, name);
-        return java.util.stream.Stream.of(
-                        BiomeDictionary.Type.FOREST,
-                        BiomeDictionary.Type.DENSE,
-                        BiomeDictionary.Type.CONIFEROUS,
-                        BiomeDictionary.Type.MAGICAL,
-                        BiomeDictionary.Type.SPOOKY)
-                .anyMatch(type -> BiomeDictionary.hasType(key, type));
+    public static boolean drudenBiome(Holder<Biome> biome) {
+        return biome.is(BiomeTags.IS_FOREST)
+                || biome.is(Tags.Biomes.IS_DENSE)
+                || biome.is(Tags.Biomes.IS_CONIFEROUS)
+                || biome.is(Tags.Biomes.IS_MAGICAL)
+                || biome.is(Tags.Biomes.IS_SPOOKY);
     }
 
-    public static boolean birdBiome(net.minecraft.resources.ResourceLocation name, boolean owl) {
-        if (name == null) return false;
-        var key =
-                net.minecraft.resources.ResourceKey.create(
-                        net.minecraft.core.Registry.BIOME_REGISTRY, name);
-        return (owl
-                        ? java.util.stream.Stream.of(
-                                BiomeDictionary.Type.FOREST,
-                                BiomeDictionary.Type.DENSE,
-                                BiomeDictionary.Type.SPOOKY)
-                        : java.util.stream.Stream.of(
-                                BiomeDictionary.Type.PLAINS,
-                                BiomeDictionary.Type.WASTELAND,
-                                BiomeDictionary.Type.SPOOKY))
-                .anyMatch(type -> BiomeDictionary.hasType(key, type));
+    public static boolean birdBiome(Holder<Biome> biome, boolean owl) {
+        return biome.is(Tags.Biomes.IS_SPOOKY)
+                || (owl
+                        ? biome.is(BiomeTags.IS_FOREST) || biome.is(Tags.Biomes.IS_DENSE)
+                        : biome.is(Tags.Biomes.IS_PLAINS) || biome.is(Tags.Biomes.IS_WASTELAND));
     }
 
-    public static boolean smallAnimalBiome(
-            net.minecraft.resources.ResourceLocation name, boolean toad) {
-        if (name == null) return false;
-        var key =
-                net.minecraft.resources.ResourceKey.create(
-                        net.minecraft.core.Registry.BIOME_REGISTRY, name);
-        return java.util.stream.Stream.of(
-                        BiomeDictionary.Type.SWAMP,
-                        BiomeDictionary.Type.JUNGLE,
-                        toad ? BiomeDictionary.Type.WET : BiomeDictionary.Type.FOREST)
-                .anyMatch(type -> BiomeDictionary.hasType(key, type));
+    public static boolean smallAnimalBiome(Holder<Biome> biome, boolean toad) {
+        return biome.is(Tags.Biomes.IS_SWAMP)
+                || biome.is(BiomeTags.IS_JUNGLE)
+                || biome.is(toad ? Tags.Biomes.IS_WET : BiomeTags.IS_FOREST);
     }
 
-    public static boolean snakeBiome(net.minecraft.resources.ResourceLocation name) {
-        if (name == null) return false;
-        var key =
-                net.minecraft.resources.ResourceKey.create(
-                        net.minecraft.core.Registry.BIOME_REGISTRY, name);
-        return java.util.stream.Stream.of(
-                        BiomeDictionary.Type.PLAINS,
-                        BiomeDictionary.Type.HILLS,
-                        BiomeDictionary.Type.SANDY)
-                .anyMatch(type -> BiomeDictionary.hasType(key, type));
+    public static boolean snakeBiome(Holder<Biome> biome) {
+        return biome.is(Tags.Biomes.IS_PLAINS)
+                || biome.is(BiomeTags.IS_HILL)
+                || biome.is(Tags.Biomes.IS_SANDY);
     }
 
     public static EntityType<?> structureCreature(StructureSpawnRules.Creature creature) {
@@ -386,18 +367,12 @@ public final class CreatureSpawning {
         }
     }
 
-    public static boolean werewolfBiome(net.minecraft.resources.ResourceLocation name) {
-        if (name == null) return false;
-        var key =
-                net.minecraft.resources.ResourceKey.create(
-                        net.minecraft.core.Registry.BIOME_REGISTRY, name);
-        return java.util.stream.Stream.of(
-                        BiomeDictionary.Type.FOREST,
-                        BiomeDictionary.Type.CONIFEROUS,
-                        BiomeDictionary.Type.SNOWY,
-                        BiomeDictionary.Type.MAGICAL,
-                        BiomeDictionary.Type.SPOOKY)
-                .anyMatch(type -> BiomeDictionary.hasType(key, type));
+    public static boolean werewolfBiome(Holder<Biome> biome) {
+        return biome.is(BiomeTags.IS_FOREST)
+                || biome.is(Tags.Biomes.IS_CONIFEROUS)
+                || biome.is(Tags.Biomes.IS_SNOWY)
+                || biome.is(Tags.Biomes.IS_MAGICAL)
+                || biome.is(Tags.Biomes.IS_SPOOKY);
     }
 
     private CreatureSpawning() {}

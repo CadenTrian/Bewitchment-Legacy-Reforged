@@ -1,6 +1,7 @@
 package com.bewitchment.item;
 
 import com.bewitchment.config.ToolConfig;
+import com.bewitchment.combat.LevelPayment;
 import com.bewitchment.registry.ModItems;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -41,13 +42,24 @@ public final class SkeletonKeyItem extends Item {
         return levels>=LEVEL_COST && !key.isEmpty() && key.getItem() instanceof SkeletonKeyItem && canPower(book,cost);
     }
     public static boolean pay(Player player,ItemStack key,int cost){
-        if(player.level.isClientSide)return false;
-        ItemStack book=powerSource(player,cost);
-        if(!canPay(player.experienceLevel,key,book,cost))return false;
-        if(!GrimoireMagiaItem.drain(book,cost))return false;
-        player.giveExperienceLevels(-LEVEL_COST);
-        key.hurtAndBreak(1,player,e->{});
-        player.getInventory().setChanged();
-        return true;
+        return payment(player, key, powerSource(player, cost), cost).getAsBoolean();
+    }
+
+    /** Capture the actual stacks before LockCheckedEvent, then recheck after each Forge callback. */
+    public static java.util.function.BooleanSupplier payment(
+            Player player, ItemStack key, ItemStack book, int cost) {
+        var keyBefore = key.copy();
+        var bookBefore = book.copy();
+        return () -> {
+            if (!LevelPayment.charge(player, LEVEL_COST, () ->
+                    canPay(player.experienceLevel, key, book, cost)
+                            && carried(player) == key && powerSource(player, cost) == book
+                            && ItemStack.matches(key, keyBefore) && ItemStack.matches(book, bookBefore)))
+                return false;
+            GrimoireMagiaItem.drain(book, cost);
+            key.hurtAndBreak(1, player, e -> {});
+            player.getInventory().setChanged();
+            return true;
+        };
     }
 }

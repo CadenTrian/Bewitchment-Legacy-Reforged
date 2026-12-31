@@ -63,3 +63,5 @@ hs_err_pid*
 /scripts/
 /PORT-*
 /foundation-*
+/AGENTS.md
+/porting/

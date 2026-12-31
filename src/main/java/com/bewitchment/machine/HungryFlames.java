@@ -34,7 +34,7 @@ public final class HungryFlames {
 
     static Outcome plan(ItemStack input, ItemStack cooked, double roll) {
         if (input.isEmpty()
-                || input.getItem().hasContainerItem(input)
+                || input.getItem().hasCraftingRemainingItem(input)
                 || cooked.isEmpty()
                 || cooked.getCount() > cooked.getMaxStackSize()) return null;
         if (!Double.isFinite(roll) || roll < 0 || roll >= 1)
@@ -61,7 +61,7 @@ public final class HungryFlames {
         for (ItemEntity entity : world.getEntitiesOfClass(ItemEntity.class, bounds(center))) {
             if (!entity.isAlive()) continue;
             ItemStack input = entity.getItem().copy();
-            if (input.isEmpty() || input.getItem().hasContainerItem(input)) continue;
+            if (input.isEmpty() || input.getItem().hasCraftingRemainingItem(input)) continue;
             ItemStack unit = input.copy();
             unit.setCount(1);
             SimpleContainer inventory = new SimpleContainer(unit);

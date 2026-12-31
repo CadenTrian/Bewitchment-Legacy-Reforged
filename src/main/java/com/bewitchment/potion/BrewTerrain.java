@@ -1,5 +1,6 @@
 package com.bewitchment.potion;
 
+import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -12,7 +13,7 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.common.util.FakePlayerFactory;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.world.BlockEvent;
+import net.minecraftforge.event.level.BlockEvent;
 
 import java.lang.ref.WeakReference;
 import java.util.Map;
@@ -82,7 +83,7 @@ public final class BrewTerrain {
     static boolean editable(ServerLevel world, Player player, BlockPos pos) {
         return allowed(world, player)
                 && !world.isOutsideBuildHeight(pos)
-                && world.hasChunkAt(pos)
+                && LoadedChunks.at(world, pos)
                 && world.getWorldBorder().isWithinBounds(pos)
                 && world.mayInteract(player, pos)
                 && player.mayUseItemAt(pos, Direction.UP, ItemStack.EMPTY);
@@ -154,10 +155,10 @@ public final class BrewTerrain {
 
     // Some brews also process unselected positions (water, fire, snow) in the sampled cube.
     static void tick(
-            TickEvent.WorldTickEvent event,
+            TickEvent.LevelTickEvent event,
             Function<ServerLevel, SampledTerrainWork> jobs,
             Change change) {
-        if (event.phase != TickEvent.Phase.END || !(event.world instanceof ServerLevel world))
+        if (event.phase != TickEvent.Phase.END || !(event.level instanceof ServerLevel world))
             return;
         var pending = jobs.apply(world);
         if (pending.pending() == 0) return;

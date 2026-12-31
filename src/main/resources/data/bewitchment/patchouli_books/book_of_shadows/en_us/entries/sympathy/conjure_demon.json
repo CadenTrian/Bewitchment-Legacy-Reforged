@@ -5,6 +5,7 @@
     "sortnum":  115,
     "pages":  [
                   {
+                      "title":  "Conjure Demon",
                       "type":  "patchouli:spotlight",
                       "item":  "bewitchment:demon_spawn_egg",
                       "text":  "Draw complete small, medium and large Nether circles around the focal glyph. Offer an Athame, Rotten Flesh, Hellebore, a Hellhound Horn, a Bottle of Blood, a Diamond and a Gold Ingot. Activate at night with an empty main hand. The original implementation permits this route without a sacrifice."
@@ -24,7 +25,7 @@
                   {
                       "type":  "patchouli:spotlight",
                       "item":  "bewitchment:demoness_spawn_egg",
-                      "text":  "Successful completion chooses Demon or Demoness with equal probability, initializes its name and skin, and returns a fresh Athame. The original tool\u0027s damage and enchantments are not carried onto that output. Both variants are potentially hostile merchants; wear a full Besmirched set to avoid ordinary prey selection and see Demon Merchants for trading rules."
+                      "text":  "The rite summons a Demon or Demoness with equal odds, assigns a name and skin, and returns a fresh Athame with no wear or enchantments. Both merchants can be hostile. A full Besmirched set prevents ordinary targeting. They can still retaliate. See Demon Merchants for trading rules."
                   },
                   {
                       "type":  "patchouli:text",

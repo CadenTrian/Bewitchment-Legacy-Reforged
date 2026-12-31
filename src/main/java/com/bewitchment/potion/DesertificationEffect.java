@@ -37,7 +37,7 @@ public final class DesertificationEffect extends TerrainBrewEffect {
     }
 
     @SubscribeEvent
-    public static void tick(TickEvent.WorldTickEvent event) {
+    public static void tick(TickEvent.LevelTickEvent event) {
         BrewTerrain.tick(
                 event,
                 DesertificationEffect::work,

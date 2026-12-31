@@ -22,7 +22,7 @@ public final class DragonsBloodChestBlock extends BaseEntityBlock {
     @Override public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(net.minecraft.world.level.Level world, BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
         return world.isClientSide ? createTickerHelper(type, com.bewitchment.machine.ModMachines.DRAGONS_BLOOD_CHEST.get(), DragonsBloodChestTile::clientTick) : createTickerHelper(type, com.bewitchment.machine.ModMachines.DRAGONS_BLOOD_CHEST.get(), DragonsBloodChestTile::serverTick);
     }
-    @Override public void tick(BlockState state, net.minecraft.server.level.ServerLevel world, BlockPos pos, java.util.Random random) {
+    @Override public void tick(BlockState state, net.minecraft.server.level.ServerLevel world, BlockPos pos, net.minecraft.util.RandomSource random) {
         if (world.getBlockEntity(pos) instanceof DragonsBloodChestTile chest) chest.recheckOpen();
     }
     public static final DirectionProperty FACING=BlockStateProperties.HORIZONTAL_FACING;

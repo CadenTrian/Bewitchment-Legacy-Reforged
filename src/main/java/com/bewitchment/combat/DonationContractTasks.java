@@ -18,7 +18,7 @@ public final class DonationContractTasks {
         for(int i=0;i<inventory.getContainerSize();i++){ItemStack contract=inventory.getItem(i);if(KillContractItem.donationData(contract)==null)continue;int consumed=DonationContractData.donate(contract.getTag(),owner,offered);if(consumed>0)return consumed;}return 0;
     }
     @SubscribeEvent(priority=EventPriority.LOWEST) public static void pickup(EntityItemPickupEvent event){
-        Player player=event.getPlayer();ItemEntity entity=event.getItem();
+        Player player=event.getEntity();ItemEntity entity=event.getItem();
         if(event.isCanceled() || player.level.isClientSide || !player.isAlive() || player.isSpectator() || !pickupAllowed(entity.getOwner(),player.getUUID(),entity.hasPickUpDelay()))return;
         // Mutate the existing stack: vanilla playerTouch retains this same reference across the hook.
         if(donateFirst(player.getInventory(),player.getUUID(),entity.getItem())>0){player.getInventory().setChanged();if(entity.getItem().isEmpty()){event.setCanceled(true);entity.discard();}}

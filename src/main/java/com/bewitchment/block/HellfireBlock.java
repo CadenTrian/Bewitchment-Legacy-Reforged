@@ -2,7 +2,7 @@ package com.bewitchment.block;
 
 import com.bewitchment.registry.*;
 
-import java.util.Random;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.*;
@@ -19,7 +19,7 @@ import net.minecraft.world.damagesource.DamageSource;
 /** Legacy hellfire is persistent, but never spreads or burns surrounding blocks. */
 public final class HellfireBlock extends Block {
     public HellfireBlock() {
-        super(Properties.of(Material.FIRE).noCollission().noOcclusion().strength(0).sound(SoundType.WOOL).lightLevel(state -> 15).noDrops());
+        super(Properties.of(Material.FIRE).noCollission().noOcclusion().strength(0).sound(SoundType.WOOL).lightLevel(state -> 15).noLootTable());
     }
     @Override public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         return world.getBlockState(pos.below()).isSolidRender(world, pos.below());
@@ -38,7 +38,7 @@ public final class HellfireBlock extends Block {
         return BottledFireCollection.collect(world, pos, player, hand, hit, ModItems.BOTTLED_HELLFIRE);
     }
 
-    @Override public void animateTick(BlockState state, Level world, BlockPos pos, Random random) {
+    @Override public void animateTick(BlockState state, Level world, BlockPos pos, RandomSource random) {
         if (random.nextBoolean()) world.addParticle(ParticleTypes.FLAME, pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(), pos.getZ() + random.nextDouble(), 0, 0, 0);
     }
     @Override public PushReaction getPistonPushReaction(BlockState state) { return PushReaction.DESTROY; }

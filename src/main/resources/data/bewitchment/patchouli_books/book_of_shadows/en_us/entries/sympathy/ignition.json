@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "minecraft:furnace",
+                      "title":  "Ignition",
                       "type":  "patchouli:spotlight",
                       "text":  "Ignition is the fifth restored positive contract effect. It replaces the drops of a block you harvest with that block's furnace recipe output. It uses the block itself as the recipe input, rather than individually smelting its normal dropped items."
                   },

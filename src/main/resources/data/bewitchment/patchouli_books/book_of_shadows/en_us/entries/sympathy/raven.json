@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:ravens_feather",
+                      "title":  "Ravens",
                       "type":  "patchouli:spotlight",
                       "text":  "Ravens fly in Plains, Wasteland and Spooky biome types. They use spawn weight twenty, groups of one to four and ordinary animal grass/light placement. Their original black plumage and cries are restored. Set ravenWeight to zero in bewitchment-creatures.toml and restart to disable natural spawning."
                   },

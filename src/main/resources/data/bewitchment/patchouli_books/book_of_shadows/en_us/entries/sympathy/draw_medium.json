@@ -2,6 +2,7 @@
     "pages":  [
                   {
                       "item":  "bewitchment:wood_ash",
+                      "title":  "Draw Medium Circle",
                       "type":  "patchouli:spotlight",
                       "text":  "Offer one Clay Ball and one Wood Ash. Both small and medium circles must already be complete, using any mix of non-focal chalks. Hold the desired chalk in your offhand with at least 28 uses left."
                   },

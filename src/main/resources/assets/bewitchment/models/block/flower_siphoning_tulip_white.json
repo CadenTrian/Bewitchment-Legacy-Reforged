@@ -1,0 +1,4 @@
+{
+  "parent": "minecraft:block/white_tulip",
+  "render_type": "minecraft:cutout"
+}
