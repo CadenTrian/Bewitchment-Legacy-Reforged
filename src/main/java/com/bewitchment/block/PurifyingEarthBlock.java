@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
 public final class PurifyingEarthBlock extends Block {
-    public static final TagKey<EntityType<?>> WEREWOLVES = TagKey.create(net.minecraft.core.Registry.ENTITY_TYPE_REGISTRY, ResourceLocation.fromNamespaceAndPath("bewitchment", "werewolves"));
+    public static final TagKey<EntityType<?>> WEREWOLVES = TagKey.create(net.minecraft.core.registries.Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("bewitchment", "werewolves"));
     public PurifyingEarthBlock() { super(Properties.copy(Blocks.DIRT)); }
     public static boolean shouldIgnite(boolean silverWeak, boolean werewolf, boolean coldWeak, boolean burning) {
         return silverWeak && !werewolf || coldWeak && !burning;
@@ -22,7 +22,7 @@ public final class PurifyingEarthBlock extends Block {
     }
     @Override public void animateTick(BlockState state, Level world, BlockPos pos, net.minecraft.util.RandomSource random) {
         for (int i = 0; i < 16; i++) if (random.nextBoolean()) world.addParticle(
-                new net.minecraft.core.particles.DustParticleOptions(new com.mojang.math.Vector3f(1, 1, 1), 1),
+                new net.minecraft.core.particles.DustParticleOptions(new org.joml.Vector3f(1, 1, 1), 1),
                 pos.getX() + random.nextDouble(), pos.getY() + random.nextDouble(), pos.getZ() + random.nextDouble(), 0, 0, 0);
     }
 }

@@ -2,6 +2,7 @@ package com.bewitchment.combat;
 
 import com.bewitchment.Bewitchment;
 import com.bewitchment.item.GrimoireMagiaItem;
+import com.bewitchment.item.WornCurios;
 import com.bewitchment.registry.ModItems;
 
 import net.minecraft.world.entity.player.Player;
@@ -10,20 +11,18 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import top.theillusivec4.curios.api.CuriosApi;
-
 @Mod.EventBusSubscriber(modid = Bewitchment.MOD_ID)
 public final class NazarEffects {
     // Spend only after Hellish (NORMAL), before Horseshoe (LOWEST).
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void hurt(LivingHurtEvent event) {
         if (event.isCanceled()
-                || event.getEntity().level.isClientSide
+                || event.getEntity().level().isClientSide
                 || !(event.getEntity() instanceof Player player)
                 || !Float.isFinite(event.getAmount())
                 || event.getAmount() <= 0
-                || !event.getSource().isMagic()) return;
-        if (CuriosApi.getCuriosHelper().findFirstCurio(player, ModItems.NAZAR.get()).isPresent()
+                || !LegacyDamage.isMagic(event.getSource())) return;
+        if (WornCurios.first(player, ModItems.NAZAR.get()).isPresent()
                 && GrimoireMagiaItem.drain(player, 20)) event.setAmount(event.getAmount() * .9F);
     }
 

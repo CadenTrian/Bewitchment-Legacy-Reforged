@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.network.chat.Component;
 import com.bewitchment.item.*;
 import com.bewitchment.machine.*;
@@ -26,7 +27,7 @@ public final class PlacedSigilBlock extends Block implements EntityBlock {
     }
     public static final DirectionProperty FACING=BlockStateProperties.FACING;
     public static final IntegerProperty VARIATION=IntegerProperty.create("variation",0,9);
-    public PlacedSigilBlock(){super(Properties.of(Material.DECORATION).strength(.8F).sound(SoundType.WOOL).noCollission().noOcclusion().noLootTable().lightLevel(state->4));registerDefaultState(stateDefinition.any().setValue(FACING,Direction.UP).setValue(VARIATION,0));}
+    public PlacedSigilBlock(){super(Properties.of().mapColor(MapColor.NONE).forceSolidOff().pushReaction(PushReaction.DESTROY).strength(.8F).sound(SoundType.WOOL).noCollission().noOcclusion().noLootTable().lightLevel(state->4));registerDefaultState(stateDefinition.any().setValue(FACING,Direction.UP).setValue(VARIATION,0));}
     public static int variation(BlockPos pos){return (int)(Math.abs((long)pos.getX()+pos.getY()+2L*pos.getZ())%10);}
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,VARIATION);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext context){return defaultBlockState().setValue(FACING,context.getClickedFace()).setValue(VARIATION,variation(context.getClickedPos()));}

@@ -59,7 +59,7 @@ public final class GlyphTile extends BlockEntity {
     private boolean permitted(Player player) {
         return !isRemoved()
                 && player != null
-                && player.level == level
+                && player.level() == level
                 && player.isAlive()
                 && !player.isSpectator()
                 && player.getAbilities().mayBuild
@@ -408,7 +408,7 @@ public final class GlyphTile extends BlockEntity {
             return;
         }
         if (active == null || isRemoved()) return;
-        ItemStack output = recipe.assemble(matrix);
+        ItemStack output = recipe.assemble(matrix, world.registryAccess());
         // Commit before any spawn callback. On rejection restore exactly the reserved offerings
         // once.
         clearCast();

@@ -101,7 +101,7 @@ public final class BrewPreview {
             return 0;
         }
         source.sendSuccess(
-                Component.translatable(
+                () -> Component.translatable(
                         "commands.bewitchment.brewpreview.header",
                         plan.potency,
                         plan.durationMultiplier,
@@ -111,7 +111,7 @@ public final class BrewPreview {
                 false);
         for (MobEffectInstance effect : plan.effects())
             source.sendSuccess(
-                    Component.translatable(
+                    () -> Component.translatable(
                             "commands.bewitchment.brewpreview.effect",
                             effect.getEffect().getDisplayName(),
                             effect.getAmplifier() + 1,

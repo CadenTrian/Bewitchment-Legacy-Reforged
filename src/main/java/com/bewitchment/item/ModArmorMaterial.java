@@ -1,6 +1,6 @@
 package com.bewitchment.item;
 
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -32,17 +32,16 @@ public enum ModArmorMaterial implements ArmorMaterial {
     }
 
     @Override
-    public int getDurabilityForSlot(EquipmentSlot slot) {
-        switch (slot) {
-            case FEET: return 13 * durabilityMultiplier;
-            case LEGS: return 15 * durabilityMultiplier;
-            case CHEST: return 16 * durabilityMultiplier;
-            case HEAD: return 11 * durabilityMultiplier;
-            default: throw new IllegalArgumentException("Not an armor slot: " + slot);
-        }
+    public int getDurabilityForType(ArmorItem.Type type) {
+        return durabilityMultiplier * switch (type) {
+            case BOOTS -> 13;
+            case LEGGINGS -> 15;
+            case CHESTPLATE -> 16;
+            case HELMET -> 11;
+        };
     }
 
-    @Override public int getDefenseForSlot(EquipmentSlot slot) { return defense[slot.getIndex()]; }
+    @Override public int getDefenseForType(ArmorItem.Type type) { return defense[type.getSlot().getIndex()]; }
     @Override public int getEnchantmentValue() { return enchantability; }
     @Override public SoundEvent getEquipSound() { return equipSound; }
     @Override public Ingredient getRepairIngredient() { return Ingredient.of(repairTag); }

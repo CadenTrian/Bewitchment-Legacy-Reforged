@@ -1,11 +1,9 @@
 package com.bewitchment.client;
 
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.GuiGraphics;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -24,24 +22,21 @@ abstract class ProcessingScreen<M extends AbstractContainerMenu> extends Abstrac
     }
 
     @Override
-    public void render(PoseStack pose, int x, int y, float partialTick) {
-        renderBackground(pose);
-        super.render(pose, x, y, partialTick);
-        renderTooltip(pose, x, y);
+    public void render(GuiGraphics graphics, int x, int y, float partialTick) {
+        renderBackground(graphics);
+        super.render(graphics, x, y, partialTick);
+        renderTooltip(graphics, x, y);
         if (menu.getCarried().isEmpty() && (hoveredSlot == null || !hoveredSlot.hasItem())) {
-            renderHint(pose, x, y);
+            renderHint(graphics, x, y);
         }
     }
 
     @Override
-    protected void renderBg(PoseStack pose, float partialTick, int x, int y) {
-        RenderSystem.setShader(GameRenderer::getPositionTexShader);
-        RenderSystem.setShaderColor(1, 1, 1, 1);
-        RenderSystem.setShaderTexture(0, texture);
-        blit(pose, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+    protected void renderBg(GuiGraphics graphics, float partialTick, int x, int y) {
+        graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
     }
 
-    protected abstract void renderHint(PoseStack pose, int x, int y);
+    protected abstract void renderHint(GuiGraphics graphics, int x, int y);
 
     protected static int arrowWidth(int ticks) {
         return ticks * 24 / CYCLE_TICKS;

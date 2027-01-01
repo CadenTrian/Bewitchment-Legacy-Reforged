@@ -28,10 +28,10 @@ public final class InfluenceBrewEffect extends InstantenousMobEffect {
             LivingEntity target,
             int amplifier,
             double intensity) {
-        if (target.level.isClientSide || !(owner instanceof Player) || !target.isAlive()) return;
+        if (target.level().isClientSide || !(owner instanceof Player) || !target.isAlive()) return;
         Player player = (Player) owner;
         if (!CombatBrewRules.owner(
-                true, player.isAlive(), player.isSpectator(), player.level == target.level)) return;
+                true, player.isAlive(), player.isSpectator(), player.level() == target.level())) return;
         if (friendship) {
             if (CombatBrewRules.friendship(
                     target instanceof TamableAnimal, target.getClass().getName())) {

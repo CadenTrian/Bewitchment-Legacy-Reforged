@@ -20,7 +20,7 @@ public final class BrewBonuses {
     public static BrewBonuses forPlayer(ServerPlayer player) {
         boolean alchemist = ModClothing.hasSet(player, "alchemist");
         int count = 0;
-        if (DemonPledges.get(player.getLevel())
+        if (DemonPledges.get(player.serverLevel())
                 .has(player.getUUID(), DemonPledges.Patron.LEONARD)) {
             AABB area =
                     new AABB(
@@ -31,7 +31,7 @@ public final class BrewBonuses {
                             player.getY() + 32,
                             player.getZ() + 32);
             count =
-                    player.getLevel()
+                    player.serverLevel()
                             .getEntitiesOfClass(
                                     LeonardEntity.class, area, entity -> entity.isAlive())
                             .size();

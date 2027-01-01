@@ -2,7 +2,7 @@ package com.bewitchment.world;
 
 import com.bewitchment.registry.ModBlocks;
 
-import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.feature.*;
@@ -15,7 +15,7 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.*;
 
 public final class ModOreGeneration {
-    public static final Map<String, RegistryObject<PlacedFeature>> ORES = new LinkedHashMap<>();
+    public static final Map<String, ResourceKey<PlacedFeature>> ORES = new LinkedHashMap<>();
 
     static {
         add("silver", ModBlocks.SILVER_ORE);
@@ -26,20 +26,9 @@ public final class ModOreGeneration {
     }
 
     private static void add(String name, RegistryObject<Block> block) {
-        var feature =
-                ElderWorldGeneration.FEATURES.register(
-                        name + "_ore", () -> new OreAttempts(name, block));
-        var configured =
-                ElderWorldGeneration.CONFIGURED.register(
-                        name + "_ore",
-                        () ->
-                                new ConfiguredFeature<>(
-                                        feature.get(), NoneFeatureConfiguration.INSTANCE));
-        ORES.put(
-                name,
-                ElderWorldGeneration.PLACED.register(
-                        name + "_ore",
-                        () -> new PlacedFeature(Holder.direct(configured.get()), List.of())));
+        String path = name + "_ore";
+        ElderWorldGeneration.FEATURES.register(path, () -> new OreAttempts(name, block));
+        ORES.put(name, WorldgenFeatures.placed(path));
     }
 
     // Called at mod construction to register the static features before registry freeze.
@@ -66,7 +55,7 @@ public final class ModOreGeneration {
             int max = Math.min(settings.maxY(), context.level().getMaxBuildHeight());
             if (!settings.enabled() || max <= min) return false;
             var state = block.get().defaultBlockState();
-            var placement = ORES.get(name).get();
+            var placement = WorldgenFeatures.placement(context.level(), ORES.get(name));
             var vein =
                     new ConfiguredFeature<>(
                             Feature.ORE,

@@ -54,7 +54,7 @@ public final class ModCreatures {
                                     FEUERWURM,
                                     0x7c0902,
                                     0x568203,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<EntityType<BafometyrEntity>> BAFOMETYR =
             ModProjectiles.ENTITIES.register(
                     "bafometyr",
@@ -68,14 +68,14 @@ public final class ModCreatures {
             ModSounds.SOUNDS.register(
                     "bafometyr_hurt",
                     () ->
-                            new net.minecraft.sounds.SoundEvent(
+                            net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
                                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                                             "bewitchment", "bafometyr_hurt")));
     public static final RegistryObject<net.minecraft.sounds.SoundEvent> BAFOMETYR_DEATH =
             ModSounds.SOUNDS.register(
                     "bafometyr_death",
                     () ->
-                            new net.minecraft.sounds.SoundEvent(
+                            net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
                                     net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                                             "bewitchment", "bafometyr_death")));
     public static final RegistryObject<Item> BAFOMETYR_EGG =
@@ -86,7 +86,7 @@ public final class ModCreatures {
                                     BAFOMETYR,
                                     0xf5f5dc,
                                     0x9f8170,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<EntityType<BaphometEntity>> BAPHOMET =
             ModProjectiles.ENTITIES.register(
                     "baphomet",
@@ -122,7 +122,7 @@ public final class ModCreatures {
                                     DEMON,
                                     0x555555,
                                     0xed2939,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> DEMONESS_EGG =
             ModItems.ITEMS.register(
                     "demoness_spawn_egg",
@@ -131,7 +131,7 @@ public final class ModCreatures {
                                     DEMONESS,
                                     0x555555,
                                     0xed2939,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<EntityType<CleaverEntity>> CLEAVER =
             ModProjectiles.ENTITIES.register(
                     "cleaver",
@@ -149,7 +149,7 @@ public final class ModCreatures {
                                     CLEAVER,
                                     0x5c4033,
                                     0x483c32,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<net.minecraft.sounds.SoundEvent>
             CLEAVER_IDLE = ModSounds.CLEAVER_LIVING,
             CLEAVER_HURT = cleaverSound("cleaver_hurt"),
@@ -159,7 +159,7 @@ public final class ModCreatures {
         return ModSounds.SOUNDS.register(
                 name,
                 () ->
-                        new net.minecraft.sounds.SoundEvent(
+                        net.minecraft.sounds.SoundEvent.createVariableRangeEvent(
                                 net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                                         "bewitchment", name)));
     }
@@ -181,7 +181,7 @@ public final class ModCreatures {
                                     HELLHOUND,
                                     0x555555,
                                     0xed2939,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<EntityType<ShadowPersonEntity>> SHADOW_PERSON =
             ModProjectiles.ENTITIES.register(
                     "shadow_person",
@@ -196,7 +196,7 @@ public final class ModCreatures {
                     "shadow_person_spawn_egg",
                     () ->
                             new ForgeSpawnEggItem(
-                                    SHADOW_PERSON, 0, 0, new Item.Properties().tab(ModItems.TAB)));
+                                    SHADOW_PERSON, 0, 0, new Item.Properties()));
     public static final RegistryObject<EntityType<GhostEntity>> GHOST =
             ModProjectiles.ENTITIES.register(
                     "ghost",
@@ -211,7 +211,7 @@ public final class ModCreatures {
                     "ghost_spawn_egg",
                     () ->
                             new ForgeSpawnEggItem(
-                                    GHOST, 0, 0x8f9779, new Item.Properties().tab(ModItems.TAB)));
+                                    GHOST, 0, 0x8f9779, new Item.Properties()));
     public static final RegistryObject<EntityType<DrudenEntity>> DRUDEN =
             ModProjectiles.ENTITIES.register(
                     "druden",
@@ -228,7 +228,7 @@ public final class ModCreatures {
                                     DRUDEN,
                                     0x228b22,
                                     0x8a3324,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<EntityType<RavenEntity>> RAVEN =
             ModProjectiles.ENTITIES.register(
                     "raven",
@@ -253,7 +253,7 @@ public final class ModCreatures {
                                     RAVEN,
                                     0x222222,
                                     0x280638,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> OWL_EGG =
             ModItems.ITEMS.register(
                     "owl_spawn_egg",
@@ -262,7 +262,7 @@ public final class ModCreatures {
                                     OWL,
                                     0xaf813f,
                                     0x6e5127,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<net.minecraft.sounds.SoundEvent>
             RAVEN_CRY = cleaverSound("raven_cry"),
             OWL_HOOT = cleaverSound("owl_hoot");
@@ -290,7 +290,7 @@ public final class ModCreatures {
                                     LIZARD,
                                     0x568203,
                                     0x0070bb,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> TOAD_EGG =
             ModItems.ITEMS.register(
                     "toad_spawn_egg",
@@ -299,7 +299,7 @@ public final class ModCreatures {
                                     TOAD,
                                     0xa9ba9d,
                                     0xc3b091,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<net.minecraft.sounds.SoundEvent>
             TOAD_IDLE = cleaverSound("toad_idle"),
             TOAD_HURT = cleaverSound("toad_hurt"),
@@ -320,7 +320,7 @@ public final class ModCreatures {
                                     SNAKE,
                                     0xff9779,
                                     0x696969,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<EntityType<BlackDogEntity>> BLACK_DOG =
             ModProjectiles.ENTITIES.register(
                     "black_dog",
@@ -335,7 +335,7 @@ public final class ModCreatures {
                     "black_dog_spawn_egg",
                     () ->
                             new ForgeSpawnEggItem(
-                                    BLACK_DOG, 0, 0, new Item.Properties().tab(ModItems.TAB)));
+                                    BLACK_DOG, 0, 0, new Item.Properties()));
     public static final RegistryObject<Item> BAPHOMET_EGG =
             ModItems.ITEMS.register(
                     "baphomet_spawn_egg",
@@ -344,7 +344,7 @@ public final class ModCreatures {
                                     BAPHOMET,
                                     0x472f22,
                                     0x690303,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<EntityType<LeonardEntity>> LEONARD =
             ModProjectiles.ENTITIES.register(
                     "leonard",
@@ -387,7 +387,7 @@ public final class ModCreatures {
                                     LEONARD,
                                     0x472f22,
                                     0xe8c91a,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> IMP_EGG =
             ModItems.ITEMS.register(
                     "imp_spawn_egg",
@@ -396,7 +396,7 @@ public final class ModCreatures {
                                     IMP,
                                     0x660000,
                                     0x555d50,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> WEREWOLF_EGG =
             ModItems.ITEMS.register(
                     "werewolf_spawn_egg",
@@ -405,7 +405,7 @@ public final class ModCreatures {
                                     WEREWOLF,
                                     0x9f8170,
                                     0x954535,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> CAMBION_EGG =
             ModItems.ITEMS.register(
                     "cambion_spawn_egg",
@@ -414,7 +414,7 @@ public final class ModCreatures {
                                     CAMBION,
                                     0xc41e3a,
                                     0x483c32,
-                                    new Item.Properties().tab(ModItems.TAB)));
+                                    new Item.Properties()));
 
     public static void init() {}
 

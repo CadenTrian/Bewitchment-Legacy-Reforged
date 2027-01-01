@@ -132,11 +132,11 @@ public final class BlackDogEntity extends SummonableMonster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (level.isClientSide) return false;
+        if (level().isClientSide) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity) {
             attackTimer = 5;
-            level.broadcastEntityEvent(this, (byte) 4);
+            level().broadcastEntityEvent(this, (byte) 4);
         }
         return hit;
     }
@@ -178,14 +178,14 @@ public final class BlackDogEntity extends SummonableMonster {
     public void aiStep() {
         super.aiStep();
         attackTimer = HellhoundRules.nextAttackTimer(attackTimer);
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;
         }
-        if (BlackDogRules.vanishes(level.isDay(), level.isRaining(), hasCustomName())) {
+        if (BlackDogRules.vanishes(level().isDay(), level().isRaining(), hasCustomName())) {
             discard();
             return;
         }
@@ -205,7 +205,7 @@ public final class BlackDogEntity extends SummonableMonster {
     @Override
     public boolean hurt(DamageSource source, float damage) {
         boolean hit = super.hurt(source, damage);
-        if (hit && !level.isClientSide && isAlive()) {
+        if (hit && !level().isClientSide && isAlive()) {
             addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 50, 1, false, false));
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 50, 1, false, false));
         }

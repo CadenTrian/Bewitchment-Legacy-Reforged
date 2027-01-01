@@ -2,11 +2,9 @@ package com.bewitchment.item;
 
 import com.bewitchment.machine.*;
 import com.bewitchment.combat.PlayerCurses;
-import com.bewitchment.registry.ModItems;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.sounds.*;
@@ -16,14 +14,16 @@ import java.util.List;
 import javax.annotation.Nullable;
 
 public final class KillContractItem extends Item {
-    public KillContractItem(){super(new Properties().tab(ModItems.TAB).stacksTo(1));}
+    public KillContractItem(){super(new Properties().stacksTo(1));}
     public static KillContractData data(ItemStack stack){return stack.getItem() instanceof KillContractItem && stack.getCount()==1?KillContractData.read(stack.getTag()):null;}
     public static DonationContractData donationData(ItemStack stack){return stack.getItem() instanceof KillContractItem && stack.getCount()==1?DonationContractData.read(stack.getTag()):null;}
     public static java.util.UUID targetId(ItemStack stack){return stack.getItem() instanceof TaglockItem && stack.hasTag()?ChestSigilData.parse(stack.getTag().getString("boundId")):null;}
     public static boolean signed(ItemStack stack){KillContractData kill=data(stack);DonationContractData donation=donationData(stack);return kill!=null && kill.owner!=null || donation!=null && donation.owner!=null;}
     public static ItemStack donationTask(Item item,CurseData.Kind kind,int... amounts){ItemStack stack=new ItemStack(item);stack.setTag(DonationContractData.create(kind,amounts));return stack;}
     public static ItemStack task(Item item,CurseData.Kind kind,int total){ItemStack stack=new ItemStack(item);stack.setTag(KillContractData.create(kind,total));return stack;}
-    @Override public void fillItemCategory(CreativeModeTab group,NonNullList<ItemStack> items){if(allowedIn(group))for(CurseData.Kind kind:ContractTasks.kinds())items.add(ContractTasks.creative(this,kind));}
+    public void addCreativeStacks(CreativeModeTab.Output output) {
+        for (CurseData.Kind kind : ContractTasks.kinds()) output.accept(ContractTasks.creative(this, kind));
+    }
     @Override public boolean isFoil(ItemStack stack){KillContractData data=data(stack);DonationContractData donation=donationData(stack);return data!=null && data.complete() || donation!=null && donation.complete();}
     @Override public boolean isEnchantable(ItemStack stack){return false;}
     @Override public boolean isBookEnchantable(ItemStack stack,ItemStack book){return false;}

@@ -22,7 +22,8 @@ public final class CambionRenderer extends MobRenderer<CambionEntity, LegacyCamb
                         CambionEntity, LegacyCambionModel, HumanoidModel<CambionEntity>>(
                         this,
                         new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR)),
-                        new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR))) {
+                        new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR)),
+                        context.getModelManager()) {
                     @Override
                     protected void setPartVisibility(
                             HumanoidModel<CambionEntity> armor, EquipmentSlot slot) {

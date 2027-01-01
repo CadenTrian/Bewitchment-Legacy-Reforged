@@ -4,7 +4,8 @@
     "model":  "bewitchment:book_of_shadows",
     "name":  "Book of Shadows",
     "show_toasts":  false,
-    "creative_tab":  "bewitchment",
+    "creative_tab":  "bewitchment:bewitchment",
+    "use_resource_pack":  true,
     "show_progress":  false,
     "landing_text":  "A practical guide to the witchcraft restored in Bewitchment Legacy Reforged. Begin with herbs, an oven and an altar. Explore brewing, circle magic, taming creatures, flying brooms and the risks of dealing with demons."
 }

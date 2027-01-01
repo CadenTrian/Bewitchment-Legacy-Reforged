@@ -97,7 +97,7 @@ public final class BafometyrEntity extends SummonableMonster {
                         target.getType()
                                 .is(
                                         net.minecraft.tags.TagKey.create(
-                                                net.minecraft.core.Registry.ENTITY_TYPE_REGISTRY,
+                                                net.minecraft.core.registries.Registries.ENTITY_TYPE,
                                                 ResourceLocation.fromNamespaceAndPath(
                                                         "bewitchment", "demons"))),
                         target.getMobType() == MobType.UNDEAD,
@@ -122,7 +122,7 @@ public final class BafometyrEntity extends SummonableMonster {
     @Override
     public boolean doHurtTarget(Entity target) {
         // The original ignites before damage is attempted, even when that damage is rejected.
-        if (!level.isClientSide && target instanceof LivingEntity) {
+        if (!level().isClientSide && target instanceof LivingEntity) {
             swing(net.minecraft.world.InteractionHand.MAIN_HAND);
             target.setSecondsOnFire(25);
         }
@@ -170,9 +170,9 @@ public final class BafometyrEntity extends SummonableMonster {
         super.aiStep();
         flameTimer = BafometyrRules.flame(flameTimer + 1);
         attackTimer = BafometyrRules.nextAttackTimer(attackTimer);
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;
@@ -186,7 +186,7 @@ public final class BafometyrEntity extends SummonableMonster {
             double spread = BafometyrRules.spread(distanceToSqr(target));
             SmallFireball fireball =
                     new SmallFireball(
-                            level,
+                            level(),
                             this,
                             target.getX() - getX() + random.nextGaussian() * spread,
                             target.getY()
@@ -194,10 +194,10 @@ public final class BafometyrEntity extends SummonableMonster {
                                     - (getY() + getBbHeight() / 2.0),
                             target.getZ() - getZ() + random.nextGaussian() * spread);
             fireball.setPos(getX(), getY() + getBbHeight() / 2.0 + .5, getZ());
-            if (level.addFreshEntity(fireball)) {
-                level.levelEvent(null, 1018, blockPosition(), 0);
+            if (level().addFreshEntity(fireball)) {
+                level().levelEvent(null, 1018, blockPosition(), 0);
                 attackTimer = 40;
-                level.broadcastEntityEvent(this, (byte) 4);
+                level().broadcastEntityEvent(this, (byte) 4);
             }
         }
     }

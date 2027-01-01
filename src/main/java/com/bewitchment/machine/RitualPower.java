@@ -12,7 +12,7 @@ public final class RitualPower {
         return visage ? (int)(cost * .85) : cost;
     }
     public static boolean pay(ServerLevel level, BlockPos origin, Player player, int amount) {
-        if (amount < 0 || player.level != level || !player.isAlive() || player.isSpectator()) return false;
+        if (amount < 0 || player.level() != level || !player.isAlive() || player.isSpectator()) return false;
         if (amount == 0) return true;
         AltarTile altar = AltarTile.nearest(level, origin);
         return altar != null && altar.tryDrainMagic(amount) || GrimoireMagiaItem.drain(player, amount);

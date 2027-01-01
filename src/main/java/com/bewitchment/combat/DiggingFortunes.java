@@ -9,7 +9,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
@@ -24,7 +24,7 @@ public final class DiggingFortunes {
         Player player = event.getPlayer();
         if (event.isCanceled()
                 || !(event.getLevel() instanceof ServerLevel world)
-                || player.level != world
+                || player.level() != world
                 || !PlayerFortunes.eligible(player)
                 || world.isOutsideBuildHeight(event.getPos())
                 || !LoadedChunks.at(world, event.getPos())) return;
@@ -53,15 +53,14 @@ public final class DiggingFortunes {
                                                     ? "materials"
                                                     : "nether_materials"));
                     Vec3 origin = Vec3.atCenterOf(event.getPos());
-                    LootContext context =
-                            new LootContext.Builder(world)
-                                    .withRandom(player.getRandom())
+                    LootParams params =
+                            new LootParams.Builder(world)
                                     .withLuck(player.getLuck())
                                     .withParameter(LootContextParams.ORIGIN, origin)
                                     .withParameter(LootContextParams.THIS_ENTITY, player)
                                     .create(LootContextParamSets.CHEST);
-                    for (ItemStack stack :
-                            world.getServer().getLootTables().get(table).getRandomItems(context)) {
+                    var loot = world.getServer().getLootData().getLootTable(table);
+                    for (ItemStack stack : loot.getRandomItems(params, player.getRandom().nextLong())) {
                         if (stack.isEmpty()) continue;
                         ItemEntity item =
                                 new ItemEntity(world, origin.x, origin.y, origin.z, stack);

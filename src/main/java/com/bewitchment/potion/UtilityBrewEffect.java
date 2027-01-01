@@ -2,7 +2,6 @@ package com.bewitchment.potion;
 
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -80,7 +79,7 @@ public final class UtilityBrewEffect extends InstantenousMobEffect {
             LivingEntity target,
             int amplifier,
             double intensity) {
-        if (target.level.isClientSide) return;
+        if (target.level().isClientSide) return;
         switch (kind) {
             case ABSENCE:
             case PURIFICATION:
@@ -98,7 +97,7 @@ public final class UtilityBrewEffect extends InstantenousMobEffect {
                 target.addEffect(
                         new MobEffectInstance(MobEffects.BLINDNESS, sleepDuration(amplifier), 3));
                 if (lethalSleep(target.getHealth(), amplifier))
-                    target.hurt(DamageSource.MAGIC, Integer.MAX_VALUE);
+                    target.hurt(target.damageSources().magic(), Integer.MAX_VALUE);
                 break;
             case CURSED_LEAPS:
                 target.setDeltaMovement(target.getDeltaMovement().add(0, leap(amplifier), 0));
@@ -126,8 +125,7 @@ public final class UtilityBrewEffect extends InstantenousMobEffect {
                             EquipmentSlot.HEAD
                         }) slots.add(equipment(target, slot));
                 if (target instanceof Player)
-                    CuriosApi.getCuriosHelper()
-                            .getCuriosHandler(target)
+                    CuriosApi.getCuriosInventory(target)
                             .ifPresent(
                                     handler ->
                                             handler.getCurios()
@@ -191,13 +189,13 @@ public final class UtilityBrewEffect extends InstantenousMobEffect {
                 stack -> {
                     ItemEntity item =
                             new ItemEntity(
-                                    target.level,
+                                    target.level(),
                                     target.getX(),
                                     target.getY() + height,
                                     target.getZ(),
                                     stack);
                     item.setDefaultPickUpDelay();
-                    return target.level.addFreshEntity(item);
+                    return target.level().addFreshEntity(item);
                 });
     }
 }

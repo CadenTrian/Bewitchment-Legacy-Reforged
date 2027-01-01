@@ -19,9 +19,9 @@ public final class ToolPoppetEffects {
     public static void broken(PlayerDestroyItemEvent event) {
         var player = event.getEntity();
         var original = event.getOriginal();
-        if (player.level.isClientSide || event.getHand() == null || original.isEmpty()
+        if (player.level().isClientSide || event.getHand() == null || original.isEmpty()
                 || !original.isDamageableItem() || original.getCount() != 1 || original.getItem() instanceof PoppetItem) return;
-        for (var frame : player.level.getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class,
+        for (var frame : player.level().getEntitiesOfClass(net.minecraft.world.entity.decoration.ItemFrame.class,
                 new net.minecraft.world.phys.AABB(player.getX()-5, player.getY()-5, player.getZ()-5,
                         player.getX()+5, player.getY()+5, player.getZ()+5))) {
             if (ItemStack.matches(frame.getItem(), original)) return;
@@ -33,7 +33,7 @@ public final class ToolPoppetEffects {
     @SubscribeEvent
     public static void finish(TickEvent.PlayerTickEvent event) {
         var player = event.player;
-        if (player.level.isClientSide || event.phase != TickEvent.Phase.END) return;
+        if (player.level().isClientSide || event.phase != TickEvent.Phase.END) return;
         var pending = BROKEN.remove(player);
         if (pending == null || !player.isAlive()) return;
         for (var entry : pending.entrySet()) {

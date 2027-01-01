@@ -17,7 +17,7 @@ import net.minecraft.sounds.*;
 import javax.annotation.Nullable;
 
 public final class LeonardsWandItem extends Item {
-    public LeonardsWandItem(){super(new Item.Properties().tab(ModItems.TAB).durability(128).setNoRepair());}
+    public LeonardsWandItem(){super(new Item.Properties().durability(128).setNoRepair());}
     public static int charges(ItemStack stack){return stack.hasTag()?Math.max(0,Math.min(8,stack.getTag().getInt("uses"))):0;}
     private static void clearPotion(CompoundTag tag){tag.remove("uses");tag.remove("Potion");tag.remove("CustomPotionEffects");tag.remove("CustomPotionColor");}
     public static ItemStack charge(ItemStack wand,ItemStack potion){

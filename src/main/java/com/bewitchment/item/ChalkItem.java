@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 public final class ChalkItem extends Item {
     private final int type;
-    public ChalkItem(int type) { super(new Properties().durability(128).tab(ModItems.TAB)); this.type = type; }
+    public ChalkItem(int type) { super(new Properties().durability(128)); this.type = type; }
     public int glyphType() { return type; }
     @Override public boolean isRepairable(ItemStack stack) { return false; }
     @Override public boolean isValidRepairItem(ItemStack stack, ItemStack ingredient) { return false; }

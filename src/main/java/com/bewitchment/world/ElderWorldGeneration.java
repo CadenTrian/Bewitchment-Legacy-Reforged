@@ -1,30 +1,22 @@
 package com.bewitchment.world;
 
 import com.bewitchment.Bewitchment;
-import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.*;
-import java.util.List;
 
 public final class ElderWorldGeneration {
     public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(ForgeRegistries.FEATURES, Bewitchment.MOD_ID);
-    public static final DeferredRegister<ConfiguredFeature<?, ?>> CONFIGURED = DeferredRegister.create(Registry.CONFIGURED_FEATURE_REGISTRY, Bewitchment.MOD_ID);
-    public static final DeferredRegister<PlacedFeature> PLACED = DeferredRegister.create(Registry.PLACED_FEATURE_REGISTRY, Bewitchment.MOD_ID);
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> WILD = FEATURES.register("elder_forest", WildElder::new);
-    public static final RegistryObject<ConfiguredFeature<?, ?>> TREE = CONFIGURED.register("elder", ElderTreeGrower::createFeature);
-    public static final RegistryObject<ConfiguredFeature<?, ?>> FOREST = CONFIGURED.register("elder_forest", () -> new ConfiguredFeature<>(WILD.get(), NoneFeatureConfiguration.INSTANCE));
-    public static final RegistryObject<PlacedFeature> FOREST_PLACED = PLACED.register("elder_forest", () -> new PlacedFeature(Holder.direct(FOREST.get()),
-            List.of(InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome())));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TREE = WorldgenFeatures.configured("elder");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FOREST = WorldgenFeatures.configured("elder_forest");
+    public static final ResourceKey<PlacedFeature> FOREST_PLACED = WorldgenFeatures.placed("elder_forest");
 
     public static void register(IEventBus bus) {
         FEATURES.register(bus);
-        CONFIGURED.register(bus);
-        PLACED.register(bus);
         BewitchmentBiomeModifier.register(bus);
     }
 
@@ -46,7 +38,7 @@ public final class ElderWorldGeneration {
                     (net.minecraftforge.common.IPlantable) com.bewitchment.registry.ModElder.SAPLING.get())) return false;
             double chance = settings.elderChance();
             if (chance <= 0 || (chance < 1 && context.random().nextFloat() >= chance)) return false;
-            return ElderWorldGeneration.TREE.get().place(context.level(), context.chunkGenerator(), context.random(), context.origin());
+            return WorldgenFeatures.placeTree(context, ElderWorldGeneration.TREE);
         }
     }
     private ElderWorldGeneration() {}

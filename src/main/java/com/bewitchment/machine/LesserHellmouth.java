@@ -60,7 +60,7 @@ public final class LesserHellmouth {
                 || !LoadedChunks.at(world, pos)
                 || !world.getWorldBorder().isWithinBounds(pos)) return null;
         while (pos.getY() > world.getMinBuildHeight()) {
-            if (world.getBlockState(pos.below()).getMaterial().blocksMotion()) return pos;
+            if (world.getBlockState(pos.below()).blocksMotion()) return pos;
             pos = pos.below();
         }
         return null;

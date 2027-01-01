@@ -72,7 +72,7 @@ public final class ModBlocks {
             shelves.put(wood, block);
             ModItems.ITEMS.register(
                     name,
-                    () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+                    () -> new BlockItem(block.get(), new Item.Properties()));
         }
         return java.util.Collections.unmodifiableMap(shelves);
     }
@@ -88,7 +88,7 @@ public final class ModBlocks {
         RegistryObject<Block> block =
                 BLOCKS.register(name, () -> new com.bewitchment.block.GobletBlock(filled));
         ModItems.ITEMS.register(
-                name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+                name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
 
@@ -180,7 +180,7 @@ public final class ModBlocks {
                                         BlockBehaviour.Properties.copy(base)
                                                 .requiresCorrectToolForDrops()));
         ModItems.ITEMS.register(
-                name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+                name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
 
@@ -199,7 +199,7 @@ public final class ModBlocks {
                                     : new Block(properties);
                         });
         ModItems.ITEMS.register(
-                name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+                name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
 

@@ -125,7 +125,7 @@ public final class CleaverEntity extends SummonableMonster {
                         target.getType()
                                 .is(
                                         net.minecraft.tags.TagKey.create(
-                                                net.minecraft.core.Registry.ENTITY_TYPE_REGISTRY,
+                                                net.minecraft.core.registries.Registries.ENTITY_TYPE,
                                                 net.minecraft.resources.ResourceLocation
                                                         .fromNamespaceAndPath(
                                                                 "bewitchment", "demons"))),
@@ -150,10 +150,10 @@ public final class CleaverEntity extends SummonableMonster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (level.isClientSide) return false;
+        if (level().isClientSide) return false;
         boolean hit =
                 target.hurt(
-                        DamageSource.mobAttack(this),
+                        damageSources().mobAttack(this),
                         CleaverRules.damage(getAttributeValue(Attributes.ATTACK_DAMAGE)));
         if (hit) {
             setLastHurtMob(target);
@@ -162,7 +162,7 @@ public final class CleaverEntity extends SummonableMonster {
                 int roll = random.nextInt(100);
                 if (target instanceof LivingEntity) {
                     attackTimer = 20;
-                    level.broadcastEntityEvent(this, (byte) 4);
+                    level().broadcastEntityEvent(this, (byte) 4);
                     if (CleaverRules.cripples(roll)) {
                         ((LivingEntity) target)
                                 .addEffect(
@@ -234,9 +234,9 @@ public final class CleaverEntity extends SummonableMonster {
     public void aiStep() {
         super.aiStep();
         attackTimer = BafometyrRules.nextAttackTimer(attackTimer);
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;
@@ -244,7 +244,7 @@ public final class CleaverEntity extends SummonableMonster {
         if (isAlive() && CleaverRules.enrages(tickCount, getHealth(), getMaxHealth())) {
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 2000, 0));
             addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 2000, 0));
-            level.playSound(
+            level().playSound(
                     null,
                     blockPosition(),
                     ModCreatures.CLEAVER_IDLE.get(),
@@ -252,7 +252,7 @@ public final class CleaverEntity extends SummonableMonster {
                     1,
                     1);
             attackTimer = Integer.MAX_VALUE - 1;
-            level.broadcastEntityEvent(this, (byte) 5);
+            level().broadcastEntityEvent(this, (byte) 5);
         }
         guardSummoner();
     }

@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class BloodBottleItem extends Item {
-    public BloodBottleItem() { super(new Properties().tab(ModItems.TAB).craftRemainder(Items.GLASS_BOTTLE)); }
+    public BloodBottleItem() { super(new Properties().craftRemainder(Items.GLASS_BOTTLE)); }
     @Override public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) { return ItemUtils.startUsingInstantly(world, player, hand); }
     @Override public int getUseDuration(ItemStack stack) { return 32; }
     @Override public UseAnim getUseAnimation(ItemStack stack) { return UseAnim.DRINK; }

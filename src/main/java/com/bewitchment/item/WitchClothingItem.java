@@ -1,18 +1,16 @@
 package com.bewitchment.item;
 
-import com.bewitchment.registry.ModItems;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraftforge.api.distmarker.*;
 import java.util.Locale;
 
 public final class WitchClothingItem extends ArmorItem {
     public final String family, texture;
     public final boolean pointed;
-    public WitchClothingItem(String family, String texture, EquipmentSlot slot, boolean pointed) {
-        super(WitchArmorMaterial.INSTANCE, slot, new Properties().tab(ModItems.TAB));
+    public WitchClothingItem(String family, String texture, ArmorItem.Type type, boolean pointed) {
+        super(WitchArmorMaterial.INSTANCE, type, new Properties());
         this.family = family; this.texture = texture; this.pointed = pointed;
     }
     public boolean faithVariant(ItemStack stack) {

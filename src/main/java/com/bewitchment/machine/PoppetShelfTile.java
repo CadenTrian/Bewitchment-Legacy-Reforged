@@ -34,7 +34,7 @@ public final class PoppetShelfTile extends BlockEntity {
     public void interact(Player player, int slot) {
         if (level == null
                 || level.isClientSide
-                || player.level != level
+                || player.level() != level
                 || capsInvalid
                 || isRemoved()
                 || transferring

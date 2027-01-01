@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 public final class JuniperKeyItem extends Item {
     private final boolean ring;
-    public JuniperKeyItem(boolean ring){super(new Item.Properties().tab(ModItems.TAB));this.ring=ring;}
+    public JuniperKeyItem(boolean ring){super(new Item.Properties());this.ring=ring;}
     public boolean ring(){return ring;}
     public static CompoundTag binding(ResourceLocation dimension,BlockPos pos){CompoundTag tag=new CompoundTag();tag.putString("dimension",dimension.toString());tag.putLong("location",pos.asLong());return tag;}
     public static boolean valid(CompoundTag tag){return tag.contains("location",4) && tag.contains("dimension",8) && ResourceLocation.tryParse(tag.getString("dimension"))!=null;}

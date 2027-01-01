@@ -75,8 +75,8 @@ tasks.named('jar', Jar).configure {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
     from('LICENSE')
-    from('LICENSE.txt') { rename { 'FORGE-LICENSE.txt' } }
-    from('CREDITS.txt') { rename { 'FORGE-CREDITS.txt' } }
+    from('gradle/notices/LICENSE.txt') { rename { 'FORGE-LICENSE.txt' } }
+    from('gradle/notices/CREDITS.txt') { rename { 'FORGE-CREDITS.txt' } }
     manifest {
         attributes([
                 'Specification-Title'     : mod_id,

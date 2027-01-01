@@ -24,7 +24,7 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid=Bewitchment.MOD_ID)
 public final class CaduceusItem extends Item {
-    public CaduceusItem(){super(new Item.Properties().tab(ModItems.TAB).durability(CaduceusRules.DURABILITY).setNoRepair());}
+    public CaduceusItem(){super(new Item.Properties().durability(CaduceusRules.DURABILITY).setNoRepair());}
     @Override public boolean isEnchantable(ItemStack stack){return false;}
     @Override public boolean isValidRepairItem(ItemStack stack,ItemStack repair){return false;}
     @Override public boolean isBookEnchantable(ItemStack stack,ItemStack book){return false;}
@@ -32,7 +32,7 @@ public final class CaduceusItem extends Item {
     private static boolean fits(ServerLevel world,FeuerwurmEntity entity){
         AABB box=entity.getBoundingBox();
         return CaduceusRules.fits(box,world.getWorldBorder().getMinX(),world.getWorldBorder().getMaxX(),world.getWorldBorder().getMinZ(),world.getWorldBorder().getMaxZ(),world.getMinBuildHeight(),world.getMaxBuildHeight())
-            && LoadedChunks.cover(world, new BlockPos(box.minX,box.minY,box.minZ),new BlockPos(box.maxX,box.maxY,box.maxZ))
+            && LoadedChunks.cover(world, BlockPos.containing(box.minX,box.minY,box.minZ),BlockPos.containing(box.maxX,box.maxY,box.maxZ))
             && world.noCollision(entity) && !world.containsAnyLiquid(box);
     }
     @Override public InteractionResult useOn(UseOnContext context){
@@ -58,7 +58,7 @@ public final class CaduceusItem extends Item {
     }
     @SubscribeEvent(priority=EventPriority.NORMAL)
     public static void rescue(LivingDeathEvent event){
-        if(event.isCanceled() || !(event.getEntity() instanceof Player) || event.getEntity().level.isClientSide)return;
+        if(event.isCanceled() || !(event.getEntity() instanceof Player) || event.getEntity().level().isClientSide)return;
         Player player=(Player)event.getEntity();
         InteractionHand hand=CaduceusRules.rescueHand(player.getMainHandItem().getItem() instanceof CaduceusItem,player.getOffhandItem().getItem() instanceof CaduceusItem);
         if(hand==null)return;

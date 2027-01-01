@@ -28,7 +28,7 @@ public final class ModScornedBricks {
     public static final RegistryObject<Block> WALL = add("scorned_brick_wall", () -> new WallBlock(properties()));
     private static RegistryObject<Block> add(String name, Supplier<Block> factory) {
         RegistryObject<Block> block = ModBlocks.BLOCKS.register(name, factory);
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
     public static void init() {}

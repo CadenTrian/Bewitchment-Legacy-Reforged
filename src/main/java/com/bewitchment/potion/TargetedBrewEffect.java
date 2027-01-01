@@ -7,7 +7,6 @@ import com.bewitchment.registry.ModEntityTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
@@ -94,8 +93,8 @@ public final class TargetedBrewEffect extends InstantenousMobEffect {
             LivingEntity target,
             int amplifier,
             double intensity) {
-        if (target.level.isClientSide || !target.isAlive() || !susceptible(target)) return;
+        if (target.level().isClientSide || !target.isAlive() || !susceptible(target)) return;
         // Legacy direct magic: no attacker attribution and no distance/intensity scaling.
-        target.hurt(DamageSource.MAGIC, damage(amplifier));
+        target.hurt(target.damageSources().magic(), damage(amplifier));
     }
 }

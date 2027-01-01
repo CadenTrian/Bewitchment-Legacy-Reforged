@@ -29,7 +29,7 @@ public final class TerrainBrewImpacts {
     public static void impact(ProjectileImpactEvent event) {
         if (event.isCanceled()
                 || !(event.getEntity() instanceof ThrownPotion)
-                || !(event.getEntity().level instanceof ServerLevel)) return;
+                || !(event.getEntity().level() instanceof ServerLevel)) return;
         BlockPos pos = center(event.getRayTraceResult());
         if (pos == null) return;
         ThrownPotion potion = (ThrownPotion) event.getEntity();
@@ -37,7 +37,7 @@ public final class TerrainBrewImpacts {
             if (effect.getEffect() instanceof TerrainBrewEffect)
                 ((TerrainBrewEffect) effect.getEffect())
                         .terrain(
-                                (ServerLevel) potion.level,
+                                (ServerLevel) potion.level(),
                                 pos,
                                 potion.getOwner(),
                                 effect.getAmplifier());

@@ -21,7 +21,7 @@ public final class ModCoquina {
     public static final RegistryObject<Block> BRICK_FENCE = add("coquina_brick_fence", () -> new FenceBlock(stone()));
     private static RegistryObject<Block> add(String name, Supplier<Block> factory) {
         RegistryObject<Block> block = ModBlocks.BLOCKS.register(name, factory);
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
     public static final RegistryObject<Block> SMOOTH = add("coquina_smooth", () -> new Block(stone()));

@@ -15,7 +15,7 @@
                       "type":  "patchouli:text"
                   },
                   {
-                      "text":  "The intended radius is strictly 32 blocks. Minecraft 1.19.2 stores biomes in four-block cells. Only whole horizontal cells inside that circle are changed, across the full build height, so the edge is stepped and slightly smaller. All blocks represented by each cell must pass edit and border checks.",
+                      "text":  "The intended radius is strictly 32 blocks. Minecraft 1.20.1 stores biomes in four-block cells. Only whole horizontal cells inside that circle are changed, across the full build height, so the edge is stepped and slightly smaller. All blocks represented by each cell must pass edit and border checks.",
                       "type":  "patchouli:text"
                   },
                   {

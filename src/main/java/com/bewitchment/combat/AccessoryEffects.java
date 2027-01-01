@@ -4,11 +4,13 @@ import com.bewitchment.Bewitchment;
 import com.bewitchment.item.BarkArmor;
 import com.bewitchment.item.GrimoireMagiaItem;
 import com.bewitchment.item.LegacyAccessoryItem.Kind;
+import com.bewitchment.item.WornCurios;
 import com.bewitchment.registry.ModAccessories;
 import com.bewitchment.registry.ModEntityTags;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,14 +21,12 @@ import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
-import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotResult;
 
 @Mod.EventBusSubscriber(modid = Bewitchment.MOD_ID)
 public final class AccessoryEffects {
     public static boolean wearing(LivingEntity wearer, Kind kind) {
-        return CuriosApi.getCuriosHelper()
-                .findFirstCurio(wearer, ModAccessories.ITEMS.get(kind).get())
+        return WornCurios.first(wearer, ModAccessories.ITEMS.get(kind).get())
                 .isPresent();
     }
 
@@ -39,25 +39,24 @@ public final class AccessoryEffects {
     public static void hurt(LivingHurtEvent event) {
         if (event.isCanceled()
                 || !(event.getEntity() instanceof Player player)
-                || player.level.isClientSide
+                || player.level().isClientSide
                 || !validDamage(event.getAmount())) return;
         var source = event.getSource();
         var girdle =
-                CuriosApi.getCuriosHelper()
-                        .findFirstCurio(player, ModAccessories.ITEMS.get(Kind.GIRDLE).get())
+                WornCurios.first(player, ModAccessories.ITEMS.get(Kind.GIRDLE).get())
                         .map(SlotResult::stack)
                         .orElse(ItemStack.EMPTY);
         var bark =
                 BarkArmor.hit(
                         girdle,
                         event.getAmount(),
-                        source.isFire(),
-                        source.isMagic(),
+                        source.is(DamageTypeTags.IS_FIRE),
+                        LegacyDamage.isMagic(source),
                         source.getEntity() != null);
         event.setAmount(bark.damage);
         if (bark.blocked) {
             event.setCanceled(true);
-            player.level.playSound(
+            player.level().playSound(
                     null,
                     player.blockPosition(),
                     SoundEvents.WOOD_STEP,
@@ -69,7 +68,7 @@ public final class AccessoryEffects {
         boolean demon =
                 source.getEntity() instanceof LivingEntity attacker
                         && attacker.getType().is(ModEntityTags.DEMONS);
-        if ((source.isFire() || source.isExplosion() || demon)
+        if ((source.is(DamageTypeTags.IS_FIRE) || source.is(DamageTypeTags.IS_EXPLOSION) || demon)
                 && wearing(player, Kind.HELLISH)
                 && GrimoireMagiaItem.drain(player, 20)) event.setAmount(event.getAmount() * .85F);
     }
@@ -82,7 +81,7 @@ public final class AccessoryEffects {
     public static void damage(LivingDamageEvent event) {
         if (event.isCanceled()
                 || !(event.getEntity() instanceof Player player)
-                || player.level.isClientSide
+                || player.level().isClientSide
                 || !validDamage(event.getAmount())) return;
         if (wearing(player, Kind.VAMPIRIC)
                 && vampiric(event.getAmount(), player.getRandom().nextDouble())

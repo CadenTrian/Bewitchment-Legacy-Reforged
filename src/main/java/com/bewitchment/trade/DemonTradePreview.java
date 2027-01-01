@@ -75,13 +75,13 @@ public final class DemonTradePreview {
         RandomSource random = RandomSource.create();
         int count = 0;
         source.sendSuccess(
-                Component.translatable(
+                () -> Component.translatable(
                         "commands.bewitchment.demontrades.header", career, level, discounted),
                 false);
         for (DemonTrades.Entry entry : DemonTrades.select(career, level, random)) {
             MerchantOffer offer = DemonTrades.generate(entry, random, discounted);
             source.sendSuccess(
-                    Component.translatable(
+                    () -> Component.translatable(
                             "commands.bewitchment.demontrades.offer",
                             offer.getCostA().getCount(),
                             offer.getCostA().getDisplayName(),
@@ -98,12 +98,13 @@ public final class DemonTradePreview {
         RandomSource random = RandomSource.create();
         DemonMerchantState state = new DemonMerchantState(career);
         state.open(random, discounted);
+        int initialOffers = state.offers().size();
         source.sendSuccess(
-                Component.translatable(
+                () -> Component.translatable(
                         "commands.bewitchment.demontrades.progression",
                         career,
                         1,
-                        state.offers().size(),
+                        initialOffers,
                         0),
                 false);
         for (int next = 2; next <= 5; next++) {
@@ -112,12 +113,14 @@ public final class DemonTradePreview {
                             state.offers().get(state.offers().size() - 1), null, random);
             for (int tick = 0; tick < 40; tick++) state.tick(false, discounted, random);
             state = DemonMerchantState.load(state.save());
+            int currentLevel = state.level();
+            int currentOffers = state.offers().size();
             source.sendSuccess(
-                    Component.translatable(
+                    () -> Component.translatable(
                             "commands.bewitchment.demontrades.progression",
                             career,
-                            state.level(),
-                            state.offers().size(),
+                            currentLevel,
+                            currentOffers,
                             trade.xp),
                     false);
         }

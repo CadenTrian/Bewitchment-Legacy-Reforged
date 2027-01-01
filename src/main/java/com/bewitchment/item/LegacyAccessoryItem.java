@@ -30,7 +30,7 @@ public class LegacyAccessoryItem extends Item implements ICurioItem {
     public final Kind kind;
 
     public LegacyAccessoryItem(Kind kind) {
-        super(new Properties().stacksTo(1).tab(ModItems.TAB));
+        super(new Properties().stacksTo(1));
         this.kind = kind;
     }
 
@@ -64,19 +64,13 @@ public class LegacyAccessoryItem extends Item implements ICurioItem {
     @Override
     public void curioTick(SlotContext context, ItemStack stack) {
         var wearer = context.entity();
-        if (context.cosmetic() || wearer.level.isClientSide || !(wearer instanceof Player player))
+        if (context.cosmetic() || wearer.level().isClientSide || !(wearer instanceof Player player))
             return;
-        if (!CuriosApi.getCuriosHelper()
-                .findFirstCurio(wearer, this)
-                .map(
-                        r ->
-                                r.slotContext().identifier().equals(context.identifier())
-                                        && r.slotContext().index() == context.index())
-                .orElse(false)) return;
+        if (!WornCurios.isFirst(context, this)) return;
         if (kind == Kind.GIRDLE
                 && BarkArmor.canGrow(
                         stack,
-                        player.level
+                        player.level()
                                 .getBlockState(player.blockPosition().below())
                                 .is(net.minecraft.world.level.block.Blocks.GRASS_BLOCK),
                         player.getRandom().nextDouble())
@@ -84,7 +78,7 @@ public class LegacyAccessoryItem extends Item implements ICurioItem {
             BarkArmor.set(stack, BarkArmor.get(stack) + 1);
             player.addEffect(
                     new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 10, false, false));
-            player.level.playSound(
+            player.level().playSound(
                     null,
                     player.blockPosition(),
                     net.minecraft.sounds.SoundEvents.CHORUS_FLOWER_GROW,
@@ -96,8 +90,8 @@ public class LegacyAccessoryItem extends Item implements ICurioItem {
     }
 
     public void applyPeriodic(Player player) {
-        if (player.level.isClientSide) return;
-        long time = player.level.getGameTime();
+        if (player.level().isClientSide) return;
+        long time = player.level().getGameTime();
         switch (kind) {
             case FORTUNE:
                 if (time % 20 == 0 && !player.hasEffect(MobEffects.DIG_SPEED))

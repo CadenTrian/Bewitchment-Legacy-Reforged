@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 public final class BottledFoodItem extends Item {
     private final boolean tea;
     public BottledFoodItem(boolean tea) {
-        super(new Properties().tab(ModItems.TAB).food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(tea ? 6 : 5)
+        super(new Properties().food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(tea ? 6 : 5)
                 .saturationMod(tea ? 0.55F : 0.8F).build()).craftRemainder(Items.GLASS_BOTTLE));
         this.tea = tea;
     }

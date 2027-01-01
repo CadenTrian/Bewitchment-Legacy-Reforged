@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import net.minecraft.world.level.material.MapColor;
 import com.bewitchment.registry.*;
 
 import net.minecraft.util.RandomSource;
@@ -14,12 +15,11 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.damagesource.DamageSource;
 
 /** Legacy hellfire is persistent, but never spreads or burns surrounding blocks. */
 public final class HellfireBlock extends Block {
     public HellfireBlock() {
-        super(Properties.of(Material.FIRE).noCollission().noOcclusion().strength(0).sound(SoundType.WOOL).lightLevel(state -> 15).noLootTable());
+        super(Properties.of().mapColor(MapColor.FIRE).forceSolidOff().pushReaction(PushReaction.DESTROY).replaceable().noCollission().noOcclusion().strength(0).sound(SoundType.WOOL).lightLevel(state -> 15).noLootTable());
     }
     @Override public boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
         return world.getBlockState(pos.below()).isSolidRender(world, pos.below());
@@ -29,7 +29,7 @@ public final class HellfireBlock extends Block {
     }
     @Override public void entityInside(BlockState state, Level world, BlockPos pos, Entity entity) {
         if (!world.isClientSide && entity instanceof LivingEntity) {
-            entity.hurt(DamageSource.IN_FIRE, 2);
+            entity.hurt(entity.damageSources().inFire(), 2);
             entity.setSecondsOnFire(5);
             ((LivingEntity)entity).addEffect(new MobEffectInstance(ModEffects.HELLFIRE.get(), 200));
         }

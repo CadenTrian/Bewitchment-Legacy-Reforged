@@ -179,11 +179,11 @@ public final class CambionEntity extends SummonableMonster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (level.isClientSide) return false;
+        if (level().isClientSide) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity) {
             attackTimer = 10;
-            level.broadcastEntityEvent(this, (byte) 4);
+            level().broadcastEntityEvent(this, (byte) 4);
             int effect = CambionRules.attackEffect(random.nextInt(100), random.nextInt(100));
             if (effect == 1) target.setSecondsOnFire(25);
             else if (effect == 2)
@@ -213,9 +213,9 @@ public final class CambionEntity extends SummonableMonster {
     public void aiStep() {
         super.aiStep();
         attackTimer = ImpRules.nextAttackTimer(attackTimer);
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;

@@ -67,7 +67,7 @@ public final class SnakeEntity extends TamableAnimal {
     @Override public InteractionResult mobInteract(Player player,InteractionHand hand){
         ItemStack held=player.getItemInHand(hand);
         if(held.getItem()==Items.GLASS_BOTTLE){
-            if(!level.isClientSide){
+            if(!level().isClientSide){
                 boolean roll=random.nextBoolean();
                 if(SnakeRules.canMilk(isBaby(),milkTimer,roll)){
                     ItemStack venom=new ItemStack(com.bewitchment.registry.ModItems.SNAKE_VENOM.get());
@@ -77,32 +77,32 @@ public final class SnakeEntity extends TamableAnimal {
                     setOrderedToSit(false);setTarget(player);setLastHurtByMob(player);
                 }
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if(!isTame() && SnakeRules.tamingFood(held.getItem())){
-            if(!level.isClientSide){
+            if(!level().isClientSide){
                 if(!player.isCreative())held.shrink(1);
                 if(!isSilent())playSound(SoundEvents.PARROT_EAT,1,1+(random.nextFloat()-random.nextFloat())*.2F);
                 if(CreatureRules.tameRoll(random.nextInt(5)) && !ForgeEventFactory.onAnimalTame(this,player)){
-                    tame(player);heal(getMaxHealth());setTarget(null);level.broadcastEntityEvent(this,(byte)7);
-                }else level.broadcastEntityEvent(this,(byte)6);
+                    tame(player);heal(getMaxHealth());setTarget(null);level().broadcastEntityEvent(this,(byte)7);
+                }else level().broadcastEntityEvent(this,(byte)6);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if(isTame() && isOwnedBy(player) && !isFood(held)){
-            if(!level.isClientSide){setOrderedToSit(!isOrderedToSit());setJumping(false);getNavigation().stop();setTarget(null);}
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            if(!level().isClientSide){setOrderedToSit(!isOrderedToSit());setJumping(false);getNavigation().stop();setTarget(null);}
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         return super.mobInteract(player,hand);
     }
     @Override public boolean hurt(DamageSource source,float amount){
         Entity attacker=source.getEntity();
         boolean hit=super.hurt(source,CreatureRules.reducedDamage(amount,attacker!=null && !(attacker instanceof Player) && !(attacker instanceof AbstractArrow)));
-        if(hit && !level.isClientSide)setOrderedToSit(false);
+        if(hit && !level().isClientSide)setOrderedToSit(false);
         return hit;
     }
     @Override public boolean doHurtTarget(Entity target){
-        if(level.isClientSide)return false;
+        if(level().isClientSide)return false;
         boolean hit=super.doHurtTarget(target);
         if(hit && target instanceof LivingEntity)((LivingEntity)target).addEffect(new MobEffectInstance(MobEffects.POISON,100,0,false,false));
         return hit;
@@ -111,12 +111,12 @@ public final class SnakeEntity extends TamableAnimal {
     @Override public int getMaxSpawnClusterSize(){return 6;}
     @Override public void aiStep(){
         super.aiStep();
-        if(!isOnGround() && getDeltaMovement().y<=0)setDeltaMovement(getDeltaMovement().multiply(1,.6,1));
-        if(!level.isClientSide){
+        if(!onGround() && getDeltaMovement().y<=0)setDeltaMovement(getDeltaMovement().multiply(1,.6,1));
+        if(!level().isClientSide){
             if(CreatureRules.lizardHeals(tickCount))heal(2);
             if(milkTimer>0)milkTimer--;
             int hiss=hissTime();
-            if((!isOnGround() || getMoveControl().hasWanted()) && hiss<=61)hiss=80;
+            if((!onGround() || getMoveControl().hasWanted()) && hiss<=61)hiss=80;
             entityData.set(HISS,--hiss<=0?random.nextInt(600)+30:hiss);
         }
     }
@@ -130,7 +130,7 @@ public final class SnakeEntity extends TamableAnimal {
         if(isPersistenceRequired())converted.setPersistenceRequired();
         net.minecraft.world.phys.AABB box=converted.getBoundingBox();
         if(box.minY<world.getMinBuildHeight() || box.maxY>world.getMaxBuildHeight() || !world.getWorldBorder().isWithinBounds(box)
-                || !LoadedChunks.cover(world, new net.minecraft.core.BlockPos(box.minX,box.minY,box.minZ),new net.minecraft.core.BlockPos(box.maxX,box.maxY,box.maxZ))
+                || !LoadedChunks.cover(world, net.minecraft.core.BlockPos.containing(box.minX,box.minY,box.minZ),net.minecraft.core.BlockPos.containing(box.maxX,box.maxY,box.maxZ))
                 || !world.noCollision(this,box) || world.containsAnyLiquid(box))return;
         // Legacy conversion starts with skin zero; ownership and baby state are not inherited.
         if(world.addFreshEntity(converted))discard();

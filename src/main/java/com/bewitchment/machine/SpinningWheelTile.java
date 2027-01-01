@@ -62,7 +62,7 @@ public final class SpinningWheelTile extends BlockEntity implements MenuProvider
         for (ItemStack output : results) {
             ItemStack result = output.copy();
             for (ItemStack slot : planned) {
-                if (!slot.isEmpty() && ItemStack.isSame(slot, result) && ItemStack.tagMatches(slot, result)) {
+                if (!slot.isEmpty() && ItemStack.isSameItemSameTags(slot, result)) {
                     int moved = Math.min(result.getCount(), slot.getMaxStackSize() - slot.getCount());
                     slot.grow(moved); result.shrink(moved);
                     if (result.isEmpty()) break;

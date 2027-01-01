@@ -29,11 +29,11 @@ public final class JuniperLocks {
     public static BlockPos base(BlockState state, BlockPos pos) { return state.getBlock() instanceof JuniperDoor && state.getValue(DoorBlock.HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos; }
     public static boolean access(Player player, BlockGetter world, BlockPos pos, boolean message) {
         var target = base(world, pos);
-        boolean simulation = !message || player.level.isClientSide;
+        boolean simulation = !message || player.level().isClientSide;
         boolean ordinary = MinecraftForge.EVENT_BUS.post(new LockCheckEvent(player, target, simulation));
         for (int i = 0; !ordinary && i < player.getInventory().getContainerSize(); i++) {
             var stack = player.getInventory().getItem(i);
-            if (!stack.isEmpty()) ordinary = JuniperKeyItem.opens(stack, player.level.dimension().location(), target)
+            if (!stack.isEmpty()) ordinary = JuniperKeyItem.opens(stack, player.level().dimension().location(), target)
                     || MinecraftForge.EVENT_BUS.post(new LockCheckEvent.KeyCheckEvent(player, target, simulation, stack));
         }
         ItemStack skeleton = ordinary ? ItemStack.EMPTY : SkeletonKeyItem.carried(player);

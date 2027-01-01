@@ -26,8 +26,8 @@ public final class EverflameCurse {
             player.getAbilities().mayBuild,world.mayInteract(player,pos) && player.mayUseItemAt(pos,Direction.DOWN,ItemStack.EMPTY));
     }
     public static void apply(Player player){
-        if(!(player.level instanceof ServerLevel) || !player.isAlive() || player.isSpectator())return;
-        ServerLevel world=(ServerLevel)player.level;
+        if(!(player.level() instanceof ServerLevel) || !player.isAlive() || player.isSpectator())return;
+        ServerLevel world=(ServerLevel)player.level();
         for(BlockPos pos:candidates(player.blockPosition(),()->player.getRandom().nextDouble(),p->allowed(world,player,p)))
             if(allowed(world,player,pos))world.setBlockAndUpdate(pos,Blocks.FIRE.defaultBlockState());
     }

@@ -80,47 +80,47 @@ public class DemonEntity extends Monster implements Merchant {
         goalSelector.addGoal(3,new RandomLookAroundGoal(this));goalSelector.addGoal(3,new RandomStrollGoal(this,.8*2/3));
         targetSelector.addGoal(0,new HurtByTargetGoal(this).setAlertOthers());targetSelector.addGoal(1,new NearestAttackableTargetGoal<>(this,LivingEntity.class,10,false,false,this::prey));
     }
-    private boolean validCustomer(){return buyer!=null && DemonRules.customer(isAlive() && !isRemoved(),buyer.isAlive(),buyer.isSpectator(),buyer.level==level,isInWater(),isOnGround(),hurtMarked,getTarget()!=null,distanceToSqr(buyer))
+    private boolean validCustomer(){return buyer!=null && DemonRules.customer(isAlive() && !isRemoved(),buyer.isAlive(),buyer.isSpectator(),buyer.level()==level(),isInWater(),onGround(),hurtMarked,getTarget()!=null,distanceToSqr(buyer))
         && (!(buyer instanceof ServerPlayer) || !((ServerPlayer)buyer).hasDisconnected()) && (opening || buyer.containerMenu==tradingMenu);}
     private void closeTrade(){Player old=buyer;AbstractContainerMenu menu=tradingMenu;buyer=null;tradingMenu=null;opening=false;if(old!=null && menu!=null && old.containerMenu==menu)old.closeContainer();}
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand){
         if(player.getItemInHand(hand).getItem()==Items.NAME_TAG || player.getItemInHand(hand).getItem()==Items.LEAD)return super.mobInteract(player,hand);
-        if(invalidTrades || buyer!=null || player.isShiftKeyDown() || !DemonRules.customer(isAlive(),player.isAlive(),player.isSpectator(),player.level==level,isInWater(),isOnGround(),hurtMarked,getTarget()!=null,distanceToSqr(player)))return InteractionResult.PASS;
-        if(!level.isClientSide){
+        if(invalidTrades || buyer!=null || player.isShiftKeyDown() || !DemonRules.customer(isAlive(),player.isAlive(),player.isSpectator(),player.level()==level(),isInWater(),onGround(),hurtMarked,getTarget()!=null,distanceToSqr(player)))return InteractionResult.PASS;
+        if(!level().isClientSide){
             buyer=player;opening=true;getNavigation().stop();
             try{trades.open(random,ModClothing.hasSet(player,"besmirched"));openTradingScreen(player,getDisplayName(),trades.level());tradingMenu=player.containerMenu;if(hand==InteractionHand.MAIN_HAND)player.awardStat(net.minecraft.stats.Stats.TALKED_TO_VILLAGER);}
             catch(IllegalArgumentException ex){closeTrade();return InteractionResult.PASS;}
             finally{opening=false;}
             if(tradingMenu==player.inventoryMenu)closeTrade();
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
+        return InteractionResult.sidedSuccess(level().isClientSide);
     }
     @Override public void setTradingPlayer(Player player){buyer=player;if(player==null){tradingMenu=null;opening=false;}}
-    @Override public Player getTradingPlayer(){return level.isClientSide?buyer:validCustomer()?buyer:null;}
+    @Override public Player getTradingPlayer(){return level().isClientSide?buyer:validCustomer()?buyer:null;}
     @Override public MerchantOffers getOffers(){
-        if(level.isClientSide)return clientOffers;
+        if(level().isClientSide)return clientOffers;
         MerchantOffers offers=new MerchantOffers();if(!invalidTrades)offers.addAll(trades.offers());return offers;
     }
-    @Override public void overrideOffers(MerchantOffers offers){if(level.isClientSide)clientOffers=offers==null?new MerchantOffers():offers;}
+    @Override public void overrideOffers(MerchantOffers offers){if(level().isClientSide)clientOffers=offers==null?new MerchantOffers():offers;}
     @Override public void notifyTrade(MerchantOffer offer){
-        if(level.isClientSide || !validCustomer() || invalidTrades)return;
+        if(level().isClientSide || !validCustomer() || invalidTrades)return;
         DemonMerchantState.TradeResult result=trades.completeTrade(offer,buyer.getUUID(),random);
-        if(result.accepted && result.xp>0)level.addFreshEntity(new ExperienceOrb(level,getX()+.5,getY(),getZ(),result.xp));
+        if(result.accepted && result.xp>0)level().addFreshEntity(new ExperienceOrb(level(),getX()+.5,getY(),getZ(),result.xp));
     }
     @Override public void notifyTradeUpdated(ItemStack stack){}
-    @Override public boolean isClientSide(){return level.isClientSide;}
+    @Override public boolean isClientSide(){return level().isClientSide;}
     @Override public int getVillagerXp(){return 0;}
     @Override public void overrideXp(int xp){}
     @Override public boolean showProgressBar(){return false;}
     @Override public boolean canRestock(){return true;}
     @Override public SoundEvent getNotifyTradeSound(){return SoundEvents.VILLAGER_YES;}
     @Override public void setTarget(LivingEntity target){if(target!=null && buyer!=null)closeTrade();super.setTarget(target);}
-    @Override public boolean hurt(DamageSource source,float amount){boolean hit=super.hurt(source,amount);if(hit && !level.isClientSide)closeTrade();return hit;}
+    @Override public boolean hurt(DamageSource source,float amount){boolean hit=super.hurt(source,amount);if(hit && !level().isClientSide)closeTrade();return hit;}
     @Override public void die(DamageSource source){closeTrade();super.die(source);}
     @Override public void remove(RemovalReason reason){closeTrade();super.remove(reason);}
     @Override public boolean doHurtTarget(Entity target){
         boolean hit=super.doHurtTarget(target);
-        if(hit && !level.isClientSide){attackTimer=10;level.broadcastEntityEvent(this,(byte)4);
+        if(hit && !level().isClientSide){attackTimer=10;level().broadcastEntityEvent(this,(byte)4);
             if(target instanceof LivingEntity){((LivingEntity)target).addEffect(new MobEffectInstance(MobEffects.CONFUSION,200,1,false,false));target.setSecondsOnFire(25);target.setDeltaMovement(target.getDeltaMovement().add(0,.6,0));
                 if(target instanceof ServerPlayer)((ServerPlayer)target).connection.send(new ClientboundSetEntityMotionPacket(target));}}
         return hit;
@@ -132,15 +132,15 @@ public class DemonEntity extends Monster implements Merchant {
     @Override public boolean removeWhenFarAway(double distance){return false;}
     @Override protected ResourceLocation getDefaultLootTable(){return ResourceLocation.fromNamespaceAndPath("bewitchment","entities/demon"+skin());}
     @Override public void aiStep(){
-        if(!level.isClientSide && buyer!=null && !validCustomer())closeTrade();
-        super.aiStep();if(attackTimer>0)attackTimer--;if(level.isClientSide)return;
+        if(!level().isClientSide && buyer!=null && !validCustomer())closeTrade();
+        super.aiStep();if(attackTimer>0)attackTimer--;if(level().isClientSide)return;
         if(tickCount%20==0 && isInLava())heal(6);
-        if(isAlive() && !invalidTrades && !generationBlocked){Player last=trades.lastBuyer()==null?null:level.getServer().getPlayerList().getPlayer(trades.lastBuyer());
+        if(isAlive() && !invalidTrades && !generationBlocked){Player last=trades.lastBuyer()==null?null:level().getServer().getPlayerList().getPlayer(trades.lastBuyer());
             try{if(trades.tick(buyer!=null,last!=null && ModClothing.hasSet(last,"besmirched"),random))addEffect(new MobEffectInstance(MobEffects.REGENERATION,200,0));}catch(IllegalArgumentException ex){generationBlocked=true;org.apache.logging.log4j.LogManager.getLogger().warn("Demon trade progression paused: {}",ex.getMessage());}}
         LivingEntity target=getTarget();
         if(isAlive() && buyer==null && target!=null && target.isAlive() && DemonRules.fires(tickCount,distanceToSqr(target))){
-            double spread=DemonRules.spread(distanceToSqr(target));SmallFireball ball=new SmallFireball(level,this,target.getX()-getX()+random.nextGaussian()*spread,target.getY()+target.getBbHeight()/2-(getY()+getBbHeight()/2),target.getZ()-getZ()+random.nextGaussian()*spread);
-            ball.setPos(getX(),getY()+getBbHeight()/2+.5,getZ());swing(InteractionHand.MAIN_HAND);if(level.addFreshEntity(ball))level.levelEvent(null,1018,blockPosition(),0);
+            double spread=DemonRules.spread(distanceToSqr(target));SmallFireball ball=new SmallFireball(level(),this,target.getX()-getX()+random.nextGaussian()*spread,target.getY()+target.getBbHeight()/2-(getY()+getBbHeight()/2),target.getZ()-getZ()+random.nextGaussian()*spread);
+            ball.setPos(getX(),getY()+getBbHeight()/2+.5,getZ());swing(InteractionHand.MAIN_HAND);if(level().addFreshEntity(ball))level().levelEvent(null,1018,blockPosition(),0);
         }
     }
     @Override public void addAdditionalSaveData(CompoundTag tag){super.addAdditionalSaveData(tag);tag.putInt("skin",skin());if(!invalidTrades)tag.put("demonTrades",trades.save());tag.putBoolean("invalidTrades",invalidTrades);}

@@ -36,8 +36,10 @@ public final class SigilTableMenu extends MachineMenu<SigilTableTile> {
     @Override
     public void broadcastChanges() {
         if (tile != null) {
+            var level = tile.getLevel();
             SigilRecipe recipe = tile.recipe();
-            preview.setItem(0, recipe == null ? ItemStack.EMPTY : recipe.assemble(tile.matrix));
+            preview.setItem(0, level == null || recipe == null
+                    ? ItemStack.EMPTY : recipe.assemble(tile.matrix, level.registryAccess()));
         }
         super.broadcastChanges();
     }
@@ -51,12 +53,12 @@ public final class SigilTableMenu extends MachineMenu<SigilTableTile> {
         if (tile == null) return;
         if (type == ClickType.PICKUP && (button == 0 || button == 1)) {
             SimpleContainer cursor = new SimpleContainer(getCarried().copy());
-            if (SigilCrafting.craft(tile.recipe(), tile.matrix, cursor, 1))
+            if (SigilCrafting.craft(tile.recipe(), tile.matrix, cursor, 1, player.level()))
                 setCarried(cursor.getItem(0));
         } else if (type == ClickType.QUICK_MOVE) {
             // Bound a packet to one stack of crafts; stop before consuming if inventory fills.
             for (int i = 0; i < 64; i++)
-                if (!SigilCrafting.craft(tile.recipe(), tile.matrix, player.getInventory(), 36))
+                if (!SigilCrafting.craft(tile.recipe(), tile.matrix, player.getInventory(), 36, player.level()))
                     break;
         }
         // Output clicks are server-authoritative, so vanilla's prediction-suppressed

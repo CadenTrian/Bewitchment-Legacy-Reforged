@@ -8,7 +8,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,7 +25,7 @@ public final class CombatBrewEvents {
     public static void attack(LivingAttackEvent event) {
         LivingEntity target = event.getEntity();
         if (event.isCanceled()
-                || target.level.isClientSide
+                || target.level().isClientSide
                 || !(event.getSource().getDirectEntity() instanceof Projectile)) return;
         MobEffectInstance effect = target.getEffect(ModEffects.DEFLECTION.get());
         if (effect == null) return;
@@ -41,14 +41,14 @@ public final class CombatBrewEvents {
     public static void damage(LivingDamageEvent event) {
         LivingEntity target = event.getEntity();
         if (event.isCanceled()
-                || !(target.level instanceof ServerLevel)
+                || !(target.level() instanceof ServerLevel)
                 || !CombatBrewRules.trigger(
                         event.getAmount(),
-                        event.getSource().isMagic(),
-                        event.getSource().isProjectile())) return;
+                        LegacyDamage.isMagic(event.getSource()),
+                        event.getSource().is(DamageTypeTags.IS_PROJECTILE))) return;
         MobEffectInstance effect = target.getEffect(ModEffects.VOLATILITY.get());
         if (effect == null) return;
-        ServerLevel world = (ServerLevel) target.level;
+        ServerLevel world = (ServerLevel) target.level();
         float amount = CombatBrewRules.blast(effect.getAmplifier());
         CombatBrewRules.detonate(
                 () -> {
@@ -80,7 +80,7 @@ public final class CombatBrewEvents {
                             0,
                             0);
                     for (LivingEntity victim : victims)
-                        victim.hurt(DamageSource.explosion(target), amount);
+                        victim.hurt(target.damageSources().explosion(target, target), amount);
                 });
     }
 

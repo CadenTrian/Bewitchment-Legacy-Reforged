@@ -3,7 +3,7 @@ package com.bewitchment.client;
 import com.bewitchment.block.JuniperChestBlock;
 import com.bewitchment.machine.JuniperChestTile;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
@@ -25,7 +25,7 @@ public final class JuniperChestRenderer implements BlockEntityRenderer<JuniperCh
     }
     @Override public void render(JuniperChestTile tile, float partial, PoseStack matrix, MultiBufferSource buffer, int light, int overlay) {
         matrix.pushPose(); matrix.translate(0, 1, 1); matrix.scale(1, -1, -1);
-        matrix.translate(.5, .5, .5); matrix.mulPose(Vector3f.YP.rotationDegrees(tile.getBlockState().getValue(JuniperChestBlock.FACING).toYRot())); matrix.translate(-.5, -.5, -.5);
+        matrix.translate(.5, .5, .5); matrix.mulPose(Axis.YP.rotationDegrees(tile.getBlockState().getValue(JuniperChestBlock.FACING).toYRot())); matrix.translate(-.5, -.5, -.5);
         float remaining = 1 - tile.getOpenNess(partial);
         lid.xRot = -(1 - remaining * remaining * remaining) * (float) Math.PI / 2; latch.xRot = lid.xRot;
         var vertices = buffer.getBuffer(RenderType.entityCutout(TEXTURE));

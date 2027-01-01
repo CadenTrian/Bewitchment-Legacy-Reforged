@@ -124,7 +124,7 @@ public final class BrazierTile extends BlockEntity {
         if (!active()
                 || busy
                 || invalidIncense
-                || player.level != level
+                || player.level() != level
                 || !player.isAlive()
                 || player.isSpectator()
                 || !player.getAbilities().mayBuild

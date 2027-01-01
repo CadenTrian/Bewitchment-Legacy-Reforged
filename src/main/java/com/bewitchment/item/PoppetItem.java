@@ -22,7 +22,7 @@ public class PoppetItem extends Item {
         Kind(String suffix, int uses) { this.suffix = suffix; this.uses = uses; }
     }
     private final Kind kind;
-    public PoppetItem(Kind kind) { super(new Properties().tab(ModItems.TAB).durability(kind.uses)); this.kind = kind; }
+    public PoppetItem(Kind kind) { super(new Properties().durability(kind.uses)); this.kind = kind; }
     public Kind kind() { return kind; }
     public static UUID binding(ItemStack stack) {
         if (!stack.hasTag() || !stack.getTag().contains("boundId", 8)) return null;

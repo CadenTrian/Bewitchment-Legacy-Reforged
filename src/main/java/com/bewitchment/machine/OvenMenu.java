@@ -66,19 +66,19 @@ public final class OvenMenu extends MachineMenu<OvenTile> {
                     stack.getItem() == ModItems.EMPTY_JAR.get()
                             ? 1
                             : stack.is(ItemTags.SAPLINGS)
-                                            || player.level
+                                            || player.level()
                                                     .getRecipeManager()
                                                     .getRecipeFor(
                                                             OvenRecipe.TYPE,
                                                             new SimpleContainer(stack),
-                                                            player.level)
+                                                            player.level())
                                                     .isPresent()
-                                            || player.level
+                                            || player.level()
                                                     .getRecipeManager()
                                                     .getRecipeFor(
                                                             RecipeType.SMELTING,
                                                             new SimpleContainer(stack),
-                                                            player.level)
+                                                            player.level())
                                                     .isPresent()
                                     ? 2
                                     : ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0

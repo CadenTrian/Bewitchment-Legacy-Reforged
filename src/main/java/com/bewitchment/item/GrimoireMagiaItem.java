@@ -1,11 +1,9 @@
 package com.bewitchment.item;
 
 import com.bewitchment.machine.MagicPowerSource;
-import com.bewitchment.registry.ModItems;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.*;
 import net.minecraft.world.level.Level;
 import java.util.List;
@@ -14,7 +12,7 @@ import javax.annotation.Nullable;
 /** Legacy portable magic: a single carried book must cover the complete cost. */
 public class GrimoireMagiaItem extends Item {
     public static final int CAPACITY = 1000;
-    public GrimoireMagiaItem() { super(new Properties().stacksTo(1).tab(ModItems.TAB)); }
+    public GrimoireMagiaItem() { super(new Properties().stacksTo(1)); }
     public int storageCapacity() { return CAPACITY; }
     public static int capacity(ItemStack stack) {
         int limit = stack.getItem() instanceof GrimoireMagiaItem ? ((GrimoireMagiaItem)stack.getItem()).storageCapacity() : CAPACITY;
@@ -34,7 +32,7 @@ public class GrimoireMagiaItem extends Item {
         setPower(stack, power(stack) - amount); return true;
     }
     public static boolean drain(Player player, int amount) {
-        if (player.level.isClientSide || amount <= 0) return false;
+        if (player.level().isClientSide || amount <= 0) return false;
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
             if (drain(player.getInventory().getItem(slot), amount)) { player.getInventory().setChanged(); return true; }
         }
@@ -50,9 +48,12 @@ public class GrimoireMagiaItem extends Item {
         String name = stack.getHoverName().getString();
         return name.equalsIgnoreCase("The Grimoire of Alice") || name.equalsIgnoreCase("Grimoire of Alice");
     }
-    @Override public void fillItemCategory(CreativeModeTab tab, NonNullList<ItemStack> items) {
-        if (!allowedIn(tab)) return;
-        for (int amount : new int[]{0, CAPACITY}) { ItemStack stack = new ItemStack(this); setPower(stack, amount); items.add(stack); }
+    public void addCreativeStacks(CreativeModeTab.Output output) {
+        for (int amount : new int[]{0, CAPACITY}) {
+            ItemStack stack = new ItemStack(this);
+            setPower(stack, amount);
+            output.accept(stack);
+        }
     }
     @Override public boolean isBarVisible(ItemStack stack) { return power(stack) < capacity(stack); }
     @Override public int getBarWidth(ItemStack stack) { return Math.round(13.0F * power(stack) / capacity(stack)); }

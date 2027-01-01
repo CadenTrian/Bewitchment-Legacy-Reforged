@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:dirt_path",
+    "minecraft:packed_mud",
+    "minecraft:soul_soil",
+    "bewitchment:purifying_earth"
+  ]
+}

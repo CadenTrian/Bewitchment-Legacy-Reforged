@@ -19,18 +19,18 @@ public final class ThyrsusItem extends SwordItem {
         public int getEnchantmentValue(){return 20;}
         public Ingredient getRepairIngredient(){return Ingredient.of(Items.STICK);}
     };
-    public ThyrsusItem(){super(TIER,3,-2.4F,new Item.Properties().tab(ModItems.TAB));}
+    public ThyrsusItem(){super(TIER,3,-2.4F,new Item.Properties());}
     @Override public InteractionResult interactLivingEntity(ItemStack stack,Player player,LivingEntity target,InteractionHand hand){
-        if(!player.level.isClientSide){
+        if(!player.level().isClientSide){
             if(target instanceof Animal)((Animal)target).setInLove(null);
             if(target instanceof TamableAnimal)((TamableAnimal)target).tame(player);
             stack.hurtAndBreak(6,player,e->e.broadcastBreakEvent(hand));
         }
-        return InteractionResult.sidedSuccess(player.level.isClientSide);
+        return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
     public static boolean nauseates(boolean playerTarget,boolean playerAttacker,int roll){return !(playerTarget && playerAttacker) && roll>=0 && roll<10;}
     @Override public boolean hurtEnemy(ItemStack stack,LivingEntity target,LivingEntity attacker){
-        if(!target.level.isClientSide && nauseates(target instanceof Player,attacker instanceof Player,attacker.getRandom().nextInt(100))){
+        if(!target.level().isClientSide && nauseates(target instanceof Player,attacker instanceof Player,attacker.getRandom().nextInt(100))){
             target.addEffect(new MobEffectInstance(MobEffects.CONFUSION,100,0,false,false));
             stack.hurtAndBreak(6,attacker,e->e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
         }

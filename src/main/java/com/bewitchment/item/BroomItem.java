@@ -28,7 +28,7 @@ public final class BroomItem extends Item {
     public final BroomRules.Kind kind;
 
     public BroomItem(BroomRules.Kind kind) {
-        super(new Properties().stacksTo(1).tab(ModItems.TAB));
+        super(new Properties().stacksTo(1));
         this.kind = kind;
     }
 

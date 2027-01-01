@@ -2,7 +2,7 @@ package com.bewitchment.registry;
 
 import com.bewitchment.Bewitchment;
 
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
@@ -21,7 +21,7 @@ public final class ModEntityTags {
 
     private static TagKey<EntityType<?>> tag(String name) {
         return TagKey.create(
-                Registry.ENTITY_TYPE_REGISTRY,
+                Registries.ENTITY_TYPE,
                 ResourceLocation.fromNamespaceAndPath(Bewitchment.MOD_ID, name));
     }
 

@@ -34,7 +34,7 @@ public final class FortuneCommands {
                                     FortuneData data = PlayerFortunes.read(target);
                                     ctx.getSource()
                                             .sendSuccess(
-                                                    Component.translatable(
+                                                    () -> Component.translatable(
                                                             "commands.bewitchment.fortune.get",
                                                             target.getDisplayName(),
                                                             data.kind() == null
@@ -79,7 +79,7 @@ public final class FortuneCommands {
                                             PlayerFortunes.assign(target, kind);
                                             ctx.getSource()
                                                     .sendSuccess(
-                                                            Component.translatable(
+                                                            () -> Component.translatable(
                                                                     "commands.bewitchment.fortune.set",
                                                                     target.getDisplayName(),
                                                                     kind.key(),
@@ -96,7 +96,7 @@ public final class FortuneCommands {
 
     private static void feedback(CommandSourceStack source, ServerPlayer target, String outcome) {
         source.sendSuccess(
-                Component.translatable(
+                () -> Component.translatable(
                         "commands.bewitchment.fortune." + outcome, target.getDisplayName()),
                 true);
     }

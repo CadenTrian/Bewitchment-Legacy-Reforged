@@ -38,9 +38,9 @@ public final class HostileFortunes {
     }
 
     public static boolean spawn(Player player, FortuneData.Kind kind) {
-        if (!(player.level instanceof ServerLevel) || !PlayerFortunes.eligible(player))
+        if (!(player.level() instanceof ServerLevel) || !PlayerFortunes.eligible(player))
             return false;
-        ServerLevel world = (ServerLevel) player.level;
+        ServerLevel world = (ServerLevel) player.level();
         BlockPos origin = player.blockPosition();
         return HostileFortuneEncounter.execute(
                 kind,

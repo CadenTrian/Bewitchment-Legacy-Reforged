@@ -1,4 +1,5 @@
 package com.bewitchment.registry;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -42,12 +43,12 @@ public final class ModJuniper {
     public static final RegistryObject<Block> GATE = register("juniper_fence_gate", com.bewitchment.block.JuniperGate::new);
     public static final RegistryObject<Block> DOOR = register("juniper_door", com.bewitchment.block.JuniperDoor::new);
     public static final RegistryObject<Block> TRAPDOOR = register("juniper_trapdoor", com.bewitchment.block.JuniperTrapdoor::new);
-    public static final RegistryObject<Block> BUTTON = register("juniper_button", () -> new WoodButtonBlock(props(Blocks.OAK_BUTTON)) {});
-    public static final RegistryObject<Block> PLATE = register("juniper_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, props(Blocks.OAK_PRESSURE_PLATE)) {});
+    public static final RegistryObject<Block> BUTTON = register("juniper_button", () -> new ButtonBlock(props(Blocks.OAK_BUTTON), BlockSetType.OAK, 30, true));
+    public static final RegistryObject<Block> PLATE = register("juniper_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, props(Blocks.OAK_PRESSURE_PLATE), BlockSetType.OAK));
     public static final RegistryObject<Block> POTTED = ModBlocks.BLOCKS.register("potted_juniper_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, SAPLING, props(Blocks.POTTED_OAK_SAPLING)));
     private static RegistryObject<Block> register(String name, Supplier<Block> factory) {
         var block = ModBlocks.BLOCKS.register(name, factory);
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
     private static BlockBehaviour.Properties props(Block base) { return BlockBehaviour.Properties.copy(base); }

@@ -20,11 +20,11 @@ import java.util.*;
 public final class TaglockItem extends Item {
     private static final TagKey<EntityType<?>> EXCLUDED =
             TagKey.create(
-                    net.minecraft.core.Registry.ENTITY_TYPE_REGISTRY,
+                    net.minecraft.core.registries.Registries.ENTITY_TYPE,
                     ResourceLocation.fromNamespaceAndPath("bewitchment", "taglock_immune"));
 
     public TaglockItem() {
-        super(new Properties().tab(ModItems.TAB));
+        super(new Properties());
     }
 
     public static boolean eligible(LivingEntity entity) {
@@ -86,7 +86,7 @@ public final class TaglockItem extends Item {
 
     public static boolean giveBound(Player player, InteractionHand hand, UUID id, String name) {
         ItemStack held = player.getItemInHand(hand);
-        if (player.level.isClientSide
+        if (player.level().isClientSide
                 || !empty(held)
                 || id == null
                 || name == null
@@ -126,10 +126,10 @@ public final class TaglockItem extends Item {
     public InteractionResult interactLivingEntity(
             ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (!empty(stack) || !eligible(target)) return InteractionResult.PASS;
-        if (!player.level.isClientSide
+        if (!player.level().isClientSide
                 && !giveBound(player, hand, target.getUUID(), target.getName().getString()))
             return InteractionResult.FAIL;
-        return InteractionResult.sidedSuccess(player.level.isClientSide);
+        return InteractionResult.sidedSuccess(player.level().isClientSide);
     }
 
     @Override

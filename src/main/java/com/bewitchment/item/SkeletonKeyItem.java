@@ -11,7 +11,7 @@ import net.minecraft.world.item.*;
 /** A bypass is paid only after the final lock event accepts it. */
 public final class SkeletonKeyItem extends Item {
     public static final int LEVEL_COST=10;
-    public SkeletonKeyItem(){super(new Properties().tab(ModItems.TAB).durability(10).setNoRepair());}
+    public SkeletonKeyItem(){super(new Properties().durability(10).setNoRepair());}
     @Override public int getMaxDamage(ItemStack stack){return ToolConfig.SKELETON_KEY_USES.get();}
     @Override public boolean isEnchantable(ItemStack stack){return false;}
     @Override public boolean isValidRepairItem(ItemStack stack,ItemStack repair){return false;}

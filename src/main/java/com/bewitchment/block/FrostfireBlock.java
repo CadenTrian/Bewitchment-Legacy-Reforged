@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import net.minecraft.world.level.material.MapColor;
 import com.bewitchment.combat.MaterialEffects;
 import com.bewitchment.registry.ModItems;
 
@@ -14,7 +15,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -60,7 +59,7 @@ public final class FrostfireBlock extends Block {
 
     public FrostfireBlock() {
         super(
-                Properties.of(Material.FIRE)
+                Properties.of().mapColor(MapColor.FIRE).forceSolidOff().pushReaction(PushReaction.DESTROY).replaceable()
                         .noCollission()
                         .noOcclusion()
                         .strength(0)
@@ -137,7 +136,7 @@ public final class FrostfireBlock extends Block {
         if (!world.isClientSide
                 && entity instanceof LivingEntity
                 && entity.getType().is(MaterialEffects.COLD_IRON_WEAK))
-            entity.hurt(DamageSource.MAGIC, 2);
+            entity.hurt(entity.damageSources().magic(), 2);
     }
 
     @Override

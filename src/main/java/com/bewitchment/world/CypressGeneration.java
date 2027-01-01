@@ -4,17 +4,16 @@ import com.bewitchment.registry.ModCypress;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import net.minecraftforge.registries.RegistryObject;
 
@@ -23,15 +22,18 @@ import java.util.*;
 public final class CypressGeneration {
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> FEATURE = ElderWorldGeneration.FEATURES.register("cypress", Tree::new);
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> WILD_FEATURE = ElderWorldGeneration.FEATURES.register("cypress_wild", Wild::new);
-    public static final RegistryObject<ConfiguredFeature<?, ?>> TREE = ElderWorldGeneration.CONFIGURED.register("cypress", () -> new ConfiguredFeature<>(FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
-    public static final RegistryObject<ConfiguredFeature<?, ?>> WILD = ElderWorldGeneration.CONFIGURED.register("cypress_wild", () -> new ConfiguredFeature<>(WILD_FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
-    public static final RegistryObject<PlacedFeature> PLACED = ElderWorldGeneration.PLACED.register("cypress_wild", () -> new PlacedFeature(Holder.direct(WILD.get()),
-            List.of(InSquarePlacement.spread(), HeightmapPlacement.onHeightmap(Heightmap.Types.WORLD_SURFACE_WG), BiomeFilter.biome())));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TREE = WorldgenFeatures.configured("cypress");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> WILD = WorldgenFeatures.configured("cypress_wild");
+    public static final ResourceKey<PlacedFeature> PLACED = WorldgenFeatures.placed("cypress_wild");
+
     // Called at mod construction to register the static features before registry freeze.
     public static void init() {}
 
     public static final class Grower extends AbstractTreeGrower {
-        @Override protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) { return Holder.direct(TREE.get()); }
+        @Override
+        protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
+            return TREE;
+        }
     }
     private static final class Wild extends Feature<NoneFeatureConfiguration> {
         private Wild() { super(NoneFeatureConfiguration.CODEC); }
@@ -39,7 +41,7 @@ public final class CypressGeneration {
             if (!WorldGenerationConfig.get().allowsDimension(context.level().getLevel().dimension().location())) return false;
             double chance = WorldGenerationConfig.cypressChance();
             if (chance <= 0 || (chance < 1 && context.random().nextFloat() >= chance)) return false;
-            return CypressGeneration.TREE.get().place(context.level(), context.chunkGenerator(), context.random(), context.origin());
+            return WorldgenFeatures.placeTree(context, CypressGeneration.TREE);
         }
     }
     /** Plan all logs and canopy availability before changing soil or blocks. */
@@ -71,7 +73,7 @@ public final class CypressGeneration {
         }
         private static boolean available(WorldGenLevel world, BlockPos pos) { return !world.isOutsideBuildHeight(pos) && LoadedChunks.at(world, pos); }
         private static boolean replaceable(BlockState state) {
-            return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.SAPLINGS) || (state.getMaterial().isReplaceable() && state.getFluidState().isEmpty());
+            return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.SAPLINGS) || (state.canBeReplaced() && state.getFluidState().isEmpty());
         }
     }
     private CypressGeneration() {}

@@ -6,7 +6,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,8 +24,8 @@ public final class WednesdayEffect extends MobEffect {
 
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
-        if (entity.level.isClientSide) return;
-        ServerLevel world = (ServerLevel) entity.level;
+        if (entity.level().isClientSide) return;
+        ServerLevel world = (ServerLevel) entity.level();
         world.sendParticles(
                 ParticleTypes.EXPLOSION_EMITTER,
                 entity.getX(),
@@ -44,7 +43,7 @@ public final class WednesdayEffect extends MobEffect {
                 SoundSource.NEUTRAL,
                 1,
                 1);
-        if (entity instanceof Player) entity.hurt(DamageSource.OUT_OF_WORLD, Integer.MAX_VALUE);
+        if (entity instanceof Player) entity.hurt(entity.damageSources().fellOutOfWorld(), Integer.MAX_VALUE);
         else entity.discard();
     }
 }

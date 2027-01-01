@@ -9,6 +9,7 @@ import com.bewitchment.registry.ModEntityTags;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +35,7 @@ public final class PoppetEffects {
 
     @Nullable
     private static BooleanSupplier prepareCharge(Player player, Kind kind) {
-        if (player.level.isClientSide) return null;
+        if (player.level().isClientSide) return null;
         for (int slot = 0; slot < player.getInventory().getContainerSize(); slot++) {
             ItemStack stack = player.getInventory().getItem(slot);
             if (!PoppetItem.usable(stack, kind, player.getUUID())) continue;
@@ -71,7 +72,7 @@ public final class PoppetEffects {
                         || !(drop.isAddedToWorld() || captures != null && captures.contains(drop))
                         || mob.isRemoved()
                         || player.isRemoved()
-                        || mob.level != player.level
+                        || mob.level() != player.level()
                         || mob.getMainHandItem() != held
                         || !ItemStack.matches(held, before)
                         || !payment.getAsBoolean()) return;
@@ -93,10 +94,11 @@ public final class PoppetEffects {
     }
 
     public static Kind protection(DamageSource source) {
-        if (source == DamageSource.FALL) return Kind.EARTH;
-        if (source == DamageSource.ON_FIRE || source == DamageSource.IN_FIRE) return Kind.FLAME;
-        if (source == DamageSource.STARVE) return Kind.HUNGER;
-        if (source == DamageSource.DROWN) return Kind.WATER;
+        if (source == null) return null;
+        if (source.is(DamageTypes.FALL)) return Kind.EARTH;
+        if (source.is(DamageTypes.ON_FIRE) || source.is(DamageTypes.IN_FIRE)) return Kind.FLAME;
+        if (source.is(DamageTypes.STARVE)) return Kind.HUNGER;
+        if (source.is(DamageTypes.DROWN)) return Kind.WATER;
         return null;
     }
 
@@ -111,7 +113,7 @@ public final class PoppetEffects {
     public static void damage(LivingDamageEvent event) {
         if (event.isCanceled()
                 || !(event.getEntity() instanceof Player)
-                || event.getEntity().level.isClientSide
+                || event.getEntity().level().isClientSide
                 || !Float.isFinite(event.getAmount())
                 || event.getAmount() <= 0) return;
         Player player = (Player) event.getEntity();
@@ -147,7 +149,7 @@ public final class PoppetEffects {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void voodoo(com.bewitchment.api.event.VoodooEvent event) {
-        if (event.isCanceled() || event.getTarget().level.isClientSide) return;
+        if (event.isCanceled() || event.getTarget().level().isClientSide) return;
         boolean protectedTarget =
                 event.getTarget() instanceof Player
                         ? spend((Player) event.getTarget(), Kind.VOODOO_PROTECTION)
@@ -159,7 +161,7 @@ public final class PoppetEffects {
     public static void death(LivingDeathEvent event) {
         if (event.isCanceled()
                 || !(event.getEntity() instanceof Player)
-                || event.getEntity().level.isClientSide) return;
+                || event.getEntity().level().isClientSide) return;
         Player player = (Player) event.getEntity();
         if (spend(player, Kind.DEATH)) {
             event.setCanceled(true);

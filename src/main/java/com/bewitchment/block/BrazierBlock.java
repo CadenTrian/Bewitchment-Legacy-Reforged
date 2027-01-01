@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import net.minecraft.world.level.material.MapColor;
 import com.bewitchment.machine.BrazierTile;
 
 import net.minecraft.core.BlockPos;
@@ -19,7 +20,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.material.Material;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -29,7 +29,7 @@ public final class BrazierBlock extends BaseEntityBlock {
             LIT = BooleanProperty.create("lit");
 
     public BrazierBlock() {
-        super(Properties.of(Material.METAL).strength(5, 30).sound(SoundType.STONE).noOcclusion());
+        super(Properties.of().mapColor(MapColor.METAL).strength(5, 30).sound(SoundType.STONE).noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(HANGING, false).setValue(LIT, false));
     }
 

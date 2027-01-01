@@ -62,36 +62,36 @@ public final class ToadEntity extends TamableAnimal {
     @Override public InteractionResult mobInteract(Player player,InteractionHand hand){
         ItemStack held=player.getItemInHand(hand);
         if(!isTame() && held.getItem()==Items.SPIDER_EYE){
-            if(!level.isClientSide){
+            if(!level().isClientSide){
                 if(!player.isCreative())held.shrink(1);
                 if(!isSilent())playSound(SoundEvents.PARROT_EAT,1,1+(random.nextFloat()-random.nextFloat())*.2F);
                 if(CreatureRules.tameRoll(random.nextInt(5)) && !ForgeEventFactory.onAnimalTame(this,player)){
-                    tame(player);heal(getMaxHealth());setTarget(null);level.broadcastEntityEvent(this,(byte)7);
-                }else level.broadcastEntityEvent(this,(byte)6);
+                    tame(player);heal(getMaxHealth());setTarget(null);level().broadcastEntityEvent(this,(byte)7);
+                }else level().broadcastEntityEvent(this,(byte)6);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if(isTame() && isOwnedBy(player) && !isFood(held)){
-            if(!level.isClientSide){setOrderedToSit(!isOrderedToSit());setJumping(false);getNavigation().stop();setTarget(null);}
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            if(!level().isClientSide){setOrderedToSit(!isOrderedToSit());setJumping(false);getNavigation().stop();setTarget(null);}
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         return super.mobInteract(player,hand);
     }
     @Override public boolean hurt(DamageSource source,float amount){
         Entity attacker=source.getEntity();
         boolean hit=super.hurt(source,CreatureRules.reducedDamage(amount,attacker!=null && !(attacker instanceof Player) && !(attacker instanceof AbstractArrow)));
-        if(hit && !level.isClientSide)setOrderedToSit(false);
+        if(hit && !level().isClientSide)setOrderedToSit(false);
         return hit;
     }
     @Override public boolean doHurtTarget(Entity target){
-        if(level.isClientSide)return false;
+        if(level().isClientSide)return false;
         boolean hit=super.doHurtTarget(target);
         if(hit && target instanceof LivingEntity)((LivingEntity)target).addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,100,1,false,false));
         return hit;
     }
     @Override public boolean canBeAffected(MobEffectInstance effect){return effect.getEffect()!=MobEffects.MOVEMENT_SLOWDOWN && super.canBeAffected(effect);}
     @Override public int getMaxSpawnClusterSize(){return 6;}
-    @Override public void aiStep(){super.aiStep();if(!level.isClientSide && CreatureRules.toadHeals(tickCount,isInWaterRainOrBubble()))heal(1);}
+    @Override public void aiStep(){super.aiStep();if(!level().isClientSide && CreatureRules.toadHeals(tickCount,isInWaterRainOrBubble()))heal(1);}
     @Override protected SoundEvent getAmbientSound(){return ModCreatures.TOAD_IDLE.get();}
     @Override protected SoundEvent getHurtSound(DamageSource source){return ModCreatures.TOAD_HURT.get();}
     @Override protected SoundEvent getDeathSound(){return ModCreatures.TOAD_DEATH.get();}

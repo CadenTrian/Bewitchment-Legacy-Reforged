@@ -4,7 +4,6 @@ import com.bewitchment.Bewitchment;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -24,7 +23,7 @@ public final class DesertificationEffect extends TerrainBrewEffect {
     @Override
     protected void affectLiving(LivingEntity target, int amplifier) {
         if (DesertificationRules.susceptible(target.getClass()))
-            target.hurt(DamageSource.MAGIC, DesertificationRules.damage(amplifier));
+            target.hurt(target.damageSources().magic(), DesertificationRules.damage(amplifier));
     }
 
     private static DesertificationWork work(ServerLevel world) {

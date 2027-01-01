@@ -46,7 +46,7 @@ public final class PoppetShelfNetwork {
      */
     @Nullable
     public static BooleanSupplier prepareCharge(LivingEntity target, PoppetItem.Kind kind) {
-        Level world = target.level;
+        Level world = target.level();
         if (world.isClientSide) return null;
         Set<BlockPos> shelves = LOADED.get(world);
         if (shelves == null) return null;
@@ -63,7 +63,7 @@ public final class PoppetShelfNetwork {
             var payment = shelf.inventory.prepareCharge(kind, target.getUUID());
             if (payment != null) {
                 return () ->
-                        target.level == world
+                        target.level() == world
                                 && LOADED.get(world) == shelves
                                 && shelves.contains(pos)
                                 && !shelf.isRemoved()

@@ -80,7 +80,7 @@ public final class SiphoningFlowerBlock extends BushBlock implements EntityBlock
                 tile.boundId = entity.getUUID();
                 tile.boundName = entity.getName().getString();
                 tile.changed();
-                entity.hurt(net.minecraft.world.damagesource.DamageSource.CACTUS, 2);
+                entity.hurt(entity.damageSources().cactus(), 2);
             }
         }
     }

@@ -15,7 +15,7 @@ public final class ModCandles {
     private static void add(String name, boolean candelabra) {
         RegistryObject<Block> block = ModBlocks.BLOCKS.register(name, () -> new CandleBlock(candelabra));
         BLOCKS.put(name, block);
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
     }
     public static void init() {}
     private ModCandles() {}

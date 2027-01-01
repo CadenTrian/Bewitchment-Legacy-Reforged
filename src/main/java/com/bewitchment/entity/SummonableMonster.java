@@ -58,7 +58,7 @@ public abstract class SummonableMonster extends Monster implements SpectralCreat
 
     protected final void guardSummoner() {
         if (summoner == null || tickCount % 60 != 0) return;
-        Player owner = level.getPlayerByUUID(summoner);
+        Player owner = level().getPlayerByUUID(summoner);
         if (owner == null) return;
         LivingEntity attacker = owner.getLastHurtByMob();
         if (validTarget(attacker)) {
@@ -72,7 +72,7 @@ public abstract class SummonableMonster extends Monster implements SpectralCreat
     private boolean validTarget(LivingEntity target) {
         return target != null
                 && target != this
-                && target.level == level
+                && target.level() == level()
                 && target.isAlive()
                 && canAttack(target);
     }

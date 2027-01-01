@@ -3,6 +3,7 @@ package com.bewitchment.world;
 import com.bewitchment.registry.ModBlocks;
 
 import net.minecraft.core.*;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -10,21 +11,11 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import net.minecraftforge.registries.RegistryObject;
 
-import java.util.List;
-
 public final class MossGeneration {
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> FEATURE =
             ElderWorldGeneration.FEATURES.register("spanish_moss", Moss::new);
-    public static final RegistryObject<ConfiguredFeature<?, ?>> CONFIGURED =
-            ElderWorldGeneration.CONFIGURED.register(
-                    "spanish_moss",
-                    () ->
-                            new ConfiguredFeature<>(
-                                    FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
-    public static final RegistryObject<PlacedFeature> PLACED =
-            ElderWorldGeneration.PLACED.register(
-                    "spanish_moss",
-                    () -> new PlacedFeature(Holder.direct(CONFIGURED.get()), List.of()));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CONFIGURED = WorldgenFeatures.configured("spanish_moss");
+    public static final ResourceKey<PlacedFeature> PLACED = WorldgenFeatures.placed("spanish_moss");
 
     // Called at mod construction to register the static features before registry freeze.
     public static void init() {}
@@ -43,6 +34,7 @@ public final class MossGeneration {
             if (chance <= 0 || (chance < 1 && context.random().nextFloat() >= chance)) return false;
             int x = (context.origin().getX() >> 4) * 16 + 8,
                     z = (context.origin().getZ() >> 4) * 16 + 8;
+            var placement = WorldgenFeatures.placement(world, PLACED);
             boolean placed = false;
             // Preserve the legacy swamp canopy scan while respecting actual level bounds.
             for (int y = Math.max(64, world.getMinBuildHeight());
@@ -70,7 +62,7 @@ public final class MossGeneration {
                         if (!world.getBiome(pos)
                                         .value()
                                         .getGenerationSettings()
-                                        .hasFeature(PLACED.get())
+                                        .hasFeature(placement)
                                 || !world.setBlock(pos, state, 2)) break;
                         placed = true;
                     }

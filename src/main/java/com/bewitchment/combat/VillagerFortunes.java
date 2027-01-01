@@ -26,9 +26,9 @@ public final class VillagerFortunes {
     }
 
     public static boolean spawn(Player player, boolean child) {
-        if (!(player.level instanceof ServerLevel) || !PlayerFortunes.eligible(player))
+        if (!(player.level() instanceof ServerLevel) || !PlayerFortunes.eligible(player))
             return false;
-        ServerLevel world = (ServerLevel) player.level;
+        ServerLevel world = (ServerLevel) player.level();
         BlockPos origin = player.blockPosition();
         Villager villager = EntityType.VILLAGER.create(world);
         if (villager == null) return false;

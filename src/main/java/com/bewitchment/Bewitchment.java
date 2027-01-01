@@ -9,7 +9,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 import org.slf4j.Logger;
 
-/** Entry point for Bewitchment Legacy Reforged on Forge 1.19.2. */
+/** Entry point for Bewitchment Legacy Reforged on Forge 1.20.1. */
 @Mod(Bewitchment.MOD_ID)
 public final class Bewitchment {
     public static final String MOD_ID = "bewitchment";
@@ -71,6 +71,7 @@ public final class Bewitchment {
         com.bewitchment.loot.HerbSeedLoot.SERIALIZERS.register(bus);
         com.bewitchment.registry.ModBlocks.BLOCKS.register(bus);
         com.bewitchment.registry.ModItems.ITEMS.register(bus);
+        com.bewitchment.registry.ModItems.TABS.register(bus);
         bus.addListener(this::setup);
     }
 
@@ -99,6 +100,6 @@ public final class Bewitchment {
         event.enqueueWork(com.bewitchment.registry.ModCypress::setup);
         event.enqueueWork(com.bewitchment.registry.ModDragonTree::setup);
         event.enqueueWork(com.bewitchment.registry.ModJuniper::setup);
-        LOGGER.info("Bewitchment Legacy Reforged 1.19.2 initialized");
+        LOGGER.info("Bewitchment Legacy Reforged 1.20.1 initialized");
     }
 }

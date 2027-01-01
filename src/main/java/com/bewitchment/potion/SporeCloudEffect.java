@@ -39,7 +39,7 @@ public final class SporeCloudEffect extends TerrainBrewEffect {
     protected void affectLiving(LivingEntity original, int amplifier) {
         if (!(original instanceof Cow) || !candidate((Mob) original)) return;
         Cow source = (Cow) original;
-        MushroomCow mushroom = EntityType.MOOSHROOM.create(source.level);
+        MushroomCow mushroom = EntityType.MOOSHROOM.create(source.level());
         if (mushroom == null) return;
         boolean converted =
                 BlightRules.convert(
@@ -62,7 +62,7 @@ public final class SporeCloudEffect extends TerrainBrewEffect {
                             if (source.isPersistenceRequired()) mushroom.setPersistenceRequired();
                             mushroom.setHealth(
                                     Math.min(mushroom.getMaxHealth(), source.getHealth()));
-                            return ((ServerLevel) source.level).addFreshEntity(mushroom);
+                            return ((ServerLevel) source.level()).addFreshEntity(mushroom);
                         },
                         source::discard);
         if (converted) ForgeEventFactory.onLivingConvert(source, mushroom);

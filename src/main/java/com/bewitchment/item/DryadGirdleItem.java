@@ -18,11 +18,11 @@ public final class DryadGirdleItem extends LegacyAccessoryItem {
         if (!world.isClientSide && slot >= 0) BarkArmor.clear(stack);
     }
     @Override public boolean onEntityItemUpdate(ItemStack stack, ItemEntity dropped) {
-        if (!dropped.level.isClientSide) BarkArmor.clear(stack);
+        if (!dropped.level().isClientSide) BarkArmor.clear(stack);
         return false;
     }
     @Override public void onUnequip(SlotContext context, ItemStack replacement, ItemStack stack) {
-        if (!context.entity().level.isClientSide && replacement.getItem() != this) {
+        if (!context.entity().level().isClientSide && replacement.getItem() != this) {
             BarkArmor.clear(stack);
             // Curios passes its previous-stack snapshot here. Also clear the moved live stack.
             if (context.entity() instanceof net.minecraft.world.entity.player.Player) {

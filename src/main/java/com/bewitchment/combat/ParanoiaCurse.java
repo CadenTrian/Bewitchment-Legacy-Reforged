@@ -26,7 +26,7 @@ public final class ParanoiaCurse {
         player.addEffect(blindness());
         if(data.paranoiaTick(player.getRandom().nextInt(100))){
             SoundEvent event=ForgeRegistries.SOUND_EVENTS.getValue(sound(player.getRandom().nextInt(soundCount())));
-            if(event!=null)player.level.playSound(null,player.blockPosition(),event,SoundSource.HOSTILE,1,1);
+            if(event!=null)player.level().playSound(null,player.blockPosition(),event,SoundSource.HOSTILE,1,1);
         }
     }
     public static void verify(){

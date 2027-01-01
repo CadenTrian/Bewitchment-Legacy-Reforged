@@ -153,10 +153,10 @@ public final class WerewolfEntity extends SummonableMonster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (level.isClientSide) return false;
+        if (level().isClientSide) return false;
         boolean hit =
                 target.hurt(
-                        DamageSource.mobAttack(this),
+                        damageSources().mobAttack(this),
                         WerewolfRules.damage(getAttributeValue(Attributes.ATTACK_DAMAGE)));
         if (hit) {
             doEnchantDamageEffects(this, target);
@@ -178,14 +178,14 @@ public final class WerewolfEntity extends SummonableMonster {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;
         }
-        if (WerewolfRules.vanishes(level.isDay(), hasCustomName())) {
+        if (WerewolfRules.vanishes(level().isDay(), hasCustomName())) {
             discard();
             return;
         }

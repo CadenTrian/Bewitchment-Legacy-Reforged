@@ -43,29 +43,29 @@ public final class BaphometEntity extends GreaterDemonEntity {
     @Override public SpawnGroupData finalizeSpawn(ServerLevelAccessor world,DifficultyInstance difficulty,MobSpawnType reason,SpawnGroupData data,CompoundTag tag){setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(ModItems.CADUCEUS.get()));return super.finalizeSpawn(world,difficulty,reason,data,tag);}
     @Override protected InteractionResult mobInteract(Player player,InteractionHand hand){
         if(hand!=InteractionHand.MAIN_HAND)return super.mobInteract(player,hand);
-        if(level.isClientSide)return InteractionResult.SUCCESS;
+        if(level().isClientSide)return InteractionResult.SUCCESS;
         if(!isAlive() || !player.isAlive() || player.isSpectator())return InteractionResult.PASS;
         CurseData data=PlayerCurses.read(player);
-        String failure=BaphometRules.contractFailure(DemonPledges.get((ServerLevel)level).has(player.getUUID(),patron()),player.experienceLevel,data);
+        String failure=BaphometRules.contractFailure(DemonPledges.get((ServerLevel)level()).has(player.getUUID(),patron()),player.experienceLevel,data);
         if(failure!=null){player.displayClientMessage(Component.translatable("baphomet.bewitchment."+failure),true);return InteractionResult.CONSUME;}
         var before = data.save();
         CurseData.Kind kind=BaphometRules.grant(data,player.getRandom());
         if (kind != null && LevelPayment.charge(player, BaphometRules.CONTRACT_LEVELS,
-                () -> isAlive() && player.isAlive() && !player.isSpectator() && player.level == level
-                        && DemonPledges.get((ServerLevel) level).has(player.getUUID(), patron())
+                () -> isAlive() && player.isAlive() && !player.isSpectator() && player.level() == level()
+                        && DemonPledges.get((ServerLevel) level()).has(player.getUUID(), patron())
                         && PlayerCurses.read(player).save().equals(before))) {
             PlayerCurses.write(player,data);
             player.displayClientMessage(Component.translatable("baphomet.bewitchment.getcontract",Component.translatable(kind.id.replace(':','.'))),true);
-            level.playSound(null,player.blockPosition(),SoundEvents.EVOKER_CAST_SPELL,SoundSource.PLAYERS,5,1);
+            level().playSound(null,player.blockPosition(),SoundEvents.EVOKER_CAST_SPELL,SoundSource.PLAYERS,5,1);
         }
         return InteractionResult.CONSUME;
     }
     @Override public void aiStep(){
-        super.aiStep();if(level.isClientSide || !isAlive() || !(getTarget() instanceof Player) || !getTarget().isAlive())return;
-        Player target=(Player)getTarget();ServerLevel world=(ServerLevel)level;
+        super.aiStep();if(level().isClientSide || !isAlive() || !(getTarget() instanceof Player) || !getTarget().isAlive())return;
+        Player target=(Player)getTarget();ServerLevel world=(ServerLevel)level();
         if(BaphometRules.pulse(tickCount,600)){
             world.sendParticles(ParticleTypes.FLAME,getX(),getY(),getZ(),100,getBbWidth(),getBbHeight()+1,getBbWidth(),.1);
-            level.playSound(null,blockPosition(),SoundEvents.FIRECHARGE_USE,SoundSource.HOSTILE,5,1);
+            level().playSound(null,blockPosition(),SoundEvents.FIRECHARGE_USE,SoundSource.HOSTILE,5,1);
             for(MobEffect effect:new MobEffect[]{MobEffects.DAMAGE_BOOST,MobEffects.DAMAGE_RESISTANCE,MobEffects.MOVEMENT_SPEED})addEffect(new MobEffectInstance(effect,300,1));return;
         }
         BaphometRules.Summons summons=BaphometRules.summons(getHealth()/getMaxHealth(),mobSpawnTicks);mobSpawnTicks=summons.timer;
@@ -78,8 +78,8 @@ public final class BaphometEntity extends GreaterDemonEntity {
         }else if(pullCooldown>0)pullCooldown--;
         if(BaphometRules.fireball(tickCount,distanceToSqr(target))){
             double spread=BafometyrRules.spread(distanceToSqr(target));
-            SmallFireball ball=new SmallFireball(level,this,target.getX()-getX()+random.nextGaussian()*spread,target.getY()+target.getBbHeight()/2-(getY()+getBbHeight()/2),target.getZ()-getZ()+random.nextGaussian()*spread);
-            ball.setPos(getX(),getY()+getBbHeight()/2+.5,getZ());if(level.addFreshEntity(ball))level.levelEvent(null,1018,blockPosition(),0);
+            SmallFireball ball=new SmallFireball(level(),this,target.getX()-getX()+random.nextGaussian()*spread,target.getY()+target.getBbHeight()/2-(getY()+getBbHeight()/2),target.getZ()-getZ()+random.nextGaussian()*spread);
+            ball.setPos(getX(),getY()+getBbHeight()/2+.5,getZ());if(level().addFreshEntity(ball))level().levelEvent(null,1018,blockPosition(),0);
         }
     }
     private void summonMinions(ServerLevel world,Player target,int kind){
@@ -95,7 +95,7 @@ public final class BaphometEntity extends GreaterDemonEntity {
         }
         swing(InteractionHand.MAIN_HAND);
     }
-    @Override public boolean doHurtTarget(Entity entity){if(!level.isClientSide && entity instanceof Player){((Player)entity).addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40));heal(2);}return super.doHurtTarget(entity);}
+    @Override public boolean doHurtTarget(Entity entity){if(!level().isClientSide && entity instanceof Player){((Player)entity).addEffect(new MobEffectInstance(MobEffects.BLINDNESS,40));heal(2);}return super.doHurtTarget(entity);}
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
     // The original resets its air supply every underwater tick.
     @Override public boolean canBreatheUnderwater(){return true;}

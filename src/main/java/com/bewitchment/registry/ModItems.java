@@ -1,7 +1,11 @@
 package com.bewitchment.registry;
 
 import com.bewitchment.Bewitchment;
+import com.bewitchment.item.GrimoireMagiaItem;
+import com.bewitchment.item.KillContractItem;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -12,13 +16,25 @@ import net.minecraftforge.registries.RegistryObject;
 public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, Bewitchment.MOD_ID);
-    public static final CreativeModeTab TAB =
-            new CreativeModeTab(Bewitchment.MOD_ID) {
-                @Override
-                public ItemStack makeIcon() {
-                    return new ItemStack(SILVER_INGOT.get());
-                }
-            };
+    public static final DeferredRegister<CreativeModeTab> TABS =
+            DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Bewitchment.MOD_ID);
+    public static final RegistryObject<CreativeModeTab> TAB =
+            TABS.register(Bewitchment.MOD_ID, () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.bewitchment"))
+                    .icon(() -> new ItemStack(ModItems.SILVER_INGOT.get()))
+                    .displayItems((parameters, output) -> addCreativeItems(output))
+                    .build());
+
+    private static void addCreativeItems(CreativeModeTab.Output output) {
+        for (var entry : ITEMS.getEntries()) {
+            Item item = entry.get();
+            if (item == ModBrooms.HIDDEN_BAT.get()) continue;
+            if (item instanceof KillContractItem contract) contract.addCreativeStacks(output);
+            else if (item instanceof GrimoireMagiaItem grimoire) grimoire.addCreativeStacks(output);
+            else output.accept(item);
+        }
+    }
+
     public static final RegistryObject<Item> STEW_OF_THE_GROTESQUE =
             ITEMS.register("stew_of_the_grotesque", com.bewitchment.item.GrotesqueStewItem::new);
     public static final RegistryObject<Item> HELLHOUND_HORN = material("hellhound_horn");
@@ -32,7 +48,6 @@ public final class ModItems {
                     () ->
                             new Item(
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .craftRemainder(
                                                     net.minecraft.world.item.Items.GLASS_BOTTLE)));
     public static final RegistryObject<Item> BOX_OF_SEALED_EVIL =
@@ -44,7 +59,7 @@ public final class ModItems {
                     "sigil_table",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.SIGIL_TABLE.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.SIGIL_TABLE.get(), new Item.Properties()));
     public static final RegistryObject<Item> SILVER_INGOT = material("silver_ingot");
     public static final RegistryObject<Item> GOLDEN_THREAD = material("golden_thread");
     public static final RegistryObject<Item> SPIRIT_STRING = material("spirit_string");
@@ -56,7 +71,6 @@ public final class ModItems {
                             new com.bewitchment.item.BottledHellfireItem(
                                     ModBlocks.HELLFIRE.get(),
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .craftRemainder(
                                                     net.minecraft.world.item.Items.GLASS_BOTTLE)));
     public static final RegistryObject<Item> BOTTLED_FROSTFIRE =
@@ -66,7 +80,6 @@ public final class ModItems {
                             new com.bewitchment.item.BottledFrostfireItem(
                                     ModBlocks.FROSTFIRE.get(),
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .craftRemainder(
                                                     net.minecraft.world.item.Items.GLASS_BOTTLE)));
     public static final RegistryObject<Item> DRAGONS_BLOOD_WOOD =
@@ -75,20 +88,20 @@ public final class ModItems {
                     () ->
                             new net.minecraft.world.item.BlockItem(
                                     ModBlocks.DRAGONS_BLOOD_WOOD.get(),
-                                    new Item.Properties().tab(TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> DRAGONS_BLOOD_PLANKS =
             ITEMS.register(
                     "dragons_blood_planks",
                     () ->
                             new net.minecraft.world.item.BlockItem(
                                     ModBlocks.DRAGONS_BLOOD_PLANKS.get(),
-                                    new Item.Properties().tab(TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> POPPET_SHELF =
             ITEMS.register(
                     "poppet_shelf_oak",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.POPPET_SHELF.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.POPPET_SHELF.get(), new Item.Properties()));
     public static final RegistryObject<Item> VOODOO_PROTECTION_POPPET =
             ITEMS.register(
                     "poppet_voodooprotection",
@@ -190,7 +203,7 @@ public final class ModItems {
                 name,
                 () ->
                         new net.minecraft.world.item.BlockItem(
-                                block.get(), new Item.Properties().tab(TAB)));
+                                block.get(), new Item.Properties()));
     }
 
     public static final RegistryObject<Item> FLYING_OINTMENT = material("flying_ointment");
@@ -203,7 +216,7 @@ public final class ModItems {
                     "spanish_moss",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.SPANISH_MOSS.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.SPANISH_MOSS.get(), new Item.Properties()));
     public static final RegistryObject<Item> DIABOLICAL_VEIN = material("diabolical_vein");
     public static final RegistryObject<Item> SANGUINE_CLOTH = material("sanguine_cloth");
     public static final RegistryObject<Item> WITCHES_STITCHING = material("witches_stitching");
@@ -213,13 +226,13 @@ public final class ModItems {
                     () ->
                             new net.minecraft.world.item.BlockItem(
                                     ModBlocks.SPINNING_WHEEL.get(),
-                                    new Item.Properties().tab(TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> BLESSED_STONE =
             ITEMS.register(
                     "blessed_stone",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.BLESSED_STONE.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.BLESSED_STONE.get(), new Item.Properties()));
     public static final RegistryObject<Item> JUNIPER_KEY =
             ITEMS.register("juniper_key", () -> new com.bewitchment.item.JuniperKeyItem(false));
     public static final RegistryObject<Item> BASTARDS_GRIMOIRE =
@@ -246,7 +259,6 @@ public final class ModItems {
                     () ->
                             new Item(
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .food(
                                                     new net.minecraft.world.food.FoodProperties
                                                                     .Builder()
@@ -290,7 +302,7 @@ public final class ModItems {
                     "juniper_chest",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.JUNIPER_CHEST.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.JUNIPER_CHEST.get(), new Item.Properties()));
     public static final RegistryObject<Item> JUNIPER_KEY_RING =
             ITEMS.register("juniper_key_ring", () -> new com.bewitchment.item.JuniperKeyItem(true));
     public static final RegistryObject<Item> JUNIPER_BERRIES =
@@ -299,7 +311,6 @@ public final class ModItems {
                     () ->
                             new Item(
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .food(
                                                     new net.minecraft.world.food.FoodProperties
                                                                     .Builder()
@@ -319,20 +330,20 @@ public final class ModItems {
                     "distillery",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.DISTILLERY.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.DISTILLERY.get(), new Item.Properties()));
     public static final RegistryObject<Item> STONE_WITCHES_ALTAR =
             ITEMS.register(
                     "stone_witches_altar",
                     () ->
                             new net.minecraft.world.item.BlockItem(
                                     ModBlocks.STONE_WITCHES_ALTAR.get(),
-                                    new Item.Properties().tab(TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> WITCHES_OVEN =
             ITEMS.register(
                     "witches_oven",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.WITCHES_OVEN.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.WITCHES_OVEN.get(), new Item.Properties()));
     public static final RegistryObject<Item> TALLOW = material("tallow");
     public static final RegistryObject<Item> ECTOPLASM = material("ectoplasm");
     public static final RegistryObject<Item> DIMENSIONAL_SAND = material("dimensional_sand");
@@ -376,7 +387,6 @@ public final class ModItems {
                     () ->
                             new Item(
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .food(
                                                     new net.minecraft.world.food.FoodProperties
                                                                     .Builder()
@@ -389,7 +399,6 @@ public final class ModItems {
                     () ->
                             new Item(
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .food(
                                                     new net.minecraft.world.food.FoodProperties
                                                                     .Builder()
@@ -402,7 +411,6 @@ public final class ModItems {
                     () ->
                             new Item(
                                     new Item.Properties()
-                                            .tab(TAB)
                                             .food(
                                                     new net.minecraft.world.food.FoodProperties
                                                                     .Builder()
@@ -415,20 +423,20 @@ public final class ModItems {
                     "garlic_seeds",
                     () ->
                             new net.minecraft.world.item.ItemNameBlockItem(
-                                    ModBlocks.CROP_GARLIC.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.CROP_GARLIC.get(), new Item.Properties()));
     public static final RegistryObject<Item> WHITE_SAGE_SEEDS =
             ITEMS.register(
                     "white_sage_seeds",
                     () ->
                             new net.minecraft.world.item.ItemNameBlockItem(
                                     ModBlocks.CROP_WHITE_SAGE.get(),
-                                    new Item.Properties().tab(TAB)));
+                                    new Item.Properties()));
     public static final RegistryObject<Item> SALT =
             ITEMS.register(
                     "salt",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.SALT_BARRIER.get(), new Item.Properties().tab(TAB)) {
+                                    ModBlocks.SALT_BARRIER.get(), new Item.Properties()) {
                                 @Override
                                 public String getDescriptionId() {
                                     return "item.bewitchment.salt";
@@ -439,13 +447,13 @@ public final class ModItems {
                     "salt_ore",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.SALT_ORE.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.SALT_ORE.get(), new Item.Properties()));
     public static final RegistryObject<Item> BLOCK_OF_SALT =
             ITEMS.register(
                     "block_of_salt",
                     () ->
                             new net.minecraft.world.item.BlockItem(
-                                    ModBlocks.BLOCK_OF_SALT.get(), new Item.Properties().tab(TAB)));
+                                    ModBlocks.BLOCK_OF_SALT.get(), new Item.Properties()));
 
     public static final RegistryObject<Item> OAK_SPIRIT = fume("oak_spirit");
     public static final RegistryObject<Item> SPRUCE_HEART = fume("spruce_heart");
@@ -480,22 +488,22 @@ public final class ModItems {
                 metal + "_sword",
                 () ->
                         new net.minecraft.world.item.SwordItem(
-                                tier, 3, -2.4F, new Item.Properties().tab(TAB)));
+                                tier, 3, -2.4F, new Item.Properties()));
         ITEMS.register(
                 metal + "_pickaxe",
                 () ->
                         new net.minecraft.world.item.PickaxeItem(
-                                tier, 1, -2.8F, new Item.Properties().tab(TAB)));
+                                tier, 1, -2.8F, new Item.Properties()));
         ITEMS.register(
                 metal + "_axe",
                 () ->
                         new net.minecraft.world.item.AxeItem(
-                                tier, 5.0F, -3.1F, new Item.Properties().tab(TAB)));
+                                tier, 5.0F, -3.1F, new Item.Properties()));
         ITEMS.register(
                 metal + "_shovel",
                 () ->
                         new net.minecraft.world.item.ShovelItem(
-                                tier, 1.5F, -3.0F, new Item.Properties().tab(TAB)));
+                                tier, 1.5F, -3.0F, new Item.Properties()));
         ITEMS.register(
                 metal + "_hoe",
                 () ->
@@ -503,7 +511,7 @@ public final class ModItems {
                                 tier,
                                 -tier.getLevel(),
                                 tier.getLevel() - 3.0F,
-                                new Item.Properties().tab(TAB)));
+                                new Item.Properties()));
     }
 
     private static void armor(String metal, com.bewitchment.item.ModArmorMaterial material) {
@@ -512,39 +520,39 @@ public final class ModItems {
                 () ->
                         new net.minecraft.world.item.ArmorItem(
                                 material,
-                                net.minecraft.world.entity.EquipmentSlot.HEAD,
-                                new Item.Properties().tab(TAB)));
+                                net.minecraft.world.item.ArmorItem.Type.HELMET,
+                                new Item.Properties()));
         ITEMS.register(
                 metal + "_chestplate",
                 () ->
                         new net.minecraft.world.item.ArmorItem(
                                 material,
-                                net.minecraft.world.entity.EquipmentSlot.CHEST,
-                                new Item.Properties().tab(TAB)));
+                                net.minecraft.world.item.ArmorItem.Type.CHESTPLATE,
+                                new Item.Properties()));
         ITEMS.register(
                 metal + "_leggings",
                 () ->
                         new net.minecraft.world.item.ArmorItem(
                                 material,
-                                net.minecraft.world.entity.EquipmentSlot.LEGS,
-                                new Item.Properties().tab(TAB)));
+                                net.minecraft.world.item.ArmorItem.Type.LEGGINGS,
+                                new Item.Properties()));
         ITEMS.register(
                 metal + "_boots",
                 () ->
                         new net.minecraft.world.item.ArmorItem(
                                 material,
-                                net.minecraft.world.entity.EquipmentSlot.FEET,
-                                new Item.Properties().tab(TAB)));
+                                net.minecraft.world.item.ArmorItem.Type.BOOTS,
+                                new Item.Properties()));
     }
 
     private static RegistryObject<Item> fume(String name) {
         return ITEMS.register(
                 name,
-                () -> new Item(new Item.Properties().tab(TAB).craftRemainder(EMPTY_JAR.get())));
+                () -> new Item(new Item.Properties().craftRemainder(EMPTY_JAR.get())));
     }
 
     private static RegistryObject<Item> material(String name) {
-        return ITEMS.register(name, () -> new Item(new Item.Properties().tab(TAB)));
+        return ITEMS.register(name, () -> new Item(new Item.Properties()));
     }
 
     private ModItems() {}

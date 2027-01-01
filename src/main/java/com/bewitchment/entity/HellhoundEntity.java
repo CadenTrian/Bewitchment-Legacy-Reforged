@@ -112,7 +112,7 @@ public final class HellhoundEntity extends SummonableMonster {
                         target.getType()
                                 .is(
                                         net.minecraft.tags.TagKey.create(
-                                                net.minecraft.core.Registry.ENTITY_TYPE_REGISTRY,
+                                                net.minecraft.core.registries.Registries.ENTITY_TYPE,
                                                 net.minecraft.resources.ResourceLocation
                                                         .fromNamespaceAndPath(
                                                                 "bewitchment", "demons"))),
@@ -140,11 +140,11 @@ public final class HellhoundEntity extends SummonableMonster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (level.isClientSide) return false;
+        if (level().isClientSide) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity) {
             attackTimer = 5;
-            level.broadcastEntityEvent(this, (byte) 4);
+            level().broadcastEntityEvent(this, (byte) 4);
             ((LivingEntity) target)
                     .addEffect(
                             new MobEffectInstance(
@@ -191,16 +191,16 @@ public final class HellhoundEntity extends SummonableMonster {
     public void aiStep() {
         super.aiStep();
         attackTimer = HellhoundRules.nextAttackTimer(attackTimer);
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;
         }
         if (isInWaterRainOrBubble()) {
-            if (hurt(DamageSource.MAGIC, 2.5F)) {
-                ((ServerLevel) level)
+            if (hurt(damageSources().magic(), 2.5F)) {
+                ((ServerLevel) level())
                         .sendParticles(
                                 ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .5, .4, .5, 0);
                 playSound(SoundEvents.FIRE_EXTINGUISH, 1, 1);

@@ -8,7 +8,7 @@ import net.minecraft.client.renderer.*;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.renderer.blockentity.*;
 import net.minecraft.resources.ResourceLocation;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 import java.util.*;
 
 public final class StatueRenderer implements BlockEntityRenderer<StatueTile> {
@@ -32,8 +32,8 @@ public final class StatueRenderer implements BlockEntityRenderer<StatueTile> {
         ResourceLocation texture = ResourceLocation.fromNamespaceAndPath("bewitchment", "textures/block/" + kind + "/" + block.material + "_" + block.deity + ".png");
         matrix.pushPose();
         matrix.translate(0.5, 1.5, 0.5);
-        matrix.mulPose(Vector3f.ZP.rotationDegrees(180));
-        matrix.mulPose(Vector3f.YP.rotationDegrees(angle));
+        matrix.mulPose(Axis.ZP.rotationDegrees(180));
+        matrix.mulPose(Axis.YP.rotationDegrees(angle));
         model.renderToBuffer(matrix, buffer.getBuffer(RenderType.entityCutoutNoCull(texture)), light, overlay, 1, 1, 1, 1);
         matrix.popPose();
     }

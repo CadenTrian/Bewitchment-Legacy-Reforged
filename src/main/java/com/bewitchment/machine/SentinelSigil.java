@@ -47,10 +47,10 @@ public final class SentinelSigil {
 
     public static void apply(LivingEntity target) {
         if (!(target instanceof Player)
-                || !(target.level instanceof ServerLevel)
+                || !(target.level() instanceof ServerLevel)
                 || !target.isAlive()
                 || target.isSpectator()) return;
-        ServerLevel world = (ServerLevel) target.level;
+        ServerLevel world = (ServerLevel) target.level();
         if (world.getDifficulty() == Difficulty.PEACEFUL) return;
         spawn(
                 target.getRandom().nextInt(3),
@@ -76,8 +76,8 @@ public final class SentinelSigil {
                                     world.getWorldBorder().getMinZ(),
                                     world.getWorldBorder().getMaxZ())
                             || !LoadedChunks.cover(world,
-                                    new BlockPos(box.minX, box.minY, box.minZ),
-                                    new BlockPos(box.maxX, box.maxY, box.maxZ))) return false;
+                                    BlockPos.containing(box.minX, box.minY, box.minZ),
+                                    BlockPos.containing(box.maxX, box.maxY, box.maxZ))) return false;
                     // Ghosts phase through terrain; no solid-block or fluid rejection is needed.
                     ghost.finalizeSpawn(
                             world,

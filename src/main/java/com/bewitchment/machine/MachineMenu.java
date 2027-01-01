@@ -33,13 +33,13 @@ abstract class MachineMenu<T extends BlockEntity> extends AbstractContainerMenu 
 
     @Override
     public final boolean stillValid(Player player) {
-        if (tile == null) return player.level.isClientSide;
+        if (tile == null) return player.level().isClientSide;
         var pos = tile.getBlockPos();
         return !tile.isRemoved()
-                && tile.getLevel() == player.level
+                && tile.getLevel() == player.level()
                 && player.distanceToSqr(Vec3.atCenterOf(pos)) <= 64
-                && LoadedChunks.at(player.level, pos)
-                && player.level.getBlockEntity(pos) == tile;
+                && LoadedChunks.at(player.level(), pos)
+                && player.level().getBlockEntity(pos) == tile;
     }
 
     @Override

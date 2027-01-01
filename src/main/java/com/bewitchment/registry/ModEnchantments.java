@@ -1,7 +1,9 @@
 package com.bewitchment.registry;
 
+import com.bewitchment.combat.LegacyDamage;
 import com.bewitchment.enchantment.MagicProtectionEnchantment;
 
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -19,7 +21,7 @@ public final class ModEnchantments {
 
     @SubscribeEvent
     public static void hurt(LivingHurtEvent event) {
-        if (event.isCanceled() || event.getEntity().level.isClientSide) return;
+        if (event.isCanceled() || event.getEntity().level().isClientSide) return;
         int total = 0;
         for (ItemStack stack : event.getEntity().getArmorSlots())
             total += stack.getEnchantmentLevel(MAGIC_PROTECTION.get());
@@ -27,8 +29,8 @@ public final class ModEnchantments {
                 MagicProtectionEnchantment.reduce(
                         event.getAmount(),
                         total,
-                        event.getSource().isMagic(),
-                        event.getSource().isBypassInvul()));
+                        LegacyDamage.isMagic(event.getSource()),
+                        event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)));
     }
 
     private ModEnchantments() {}

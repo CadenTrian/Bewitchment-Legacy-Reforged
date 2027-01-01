@@ -17,7 +17,7 @@ public final class ArachnophobiaRules {
     public static boolean webCandidate(BlockState state) {
         return !state.hasBlockEntity()
                 && state.getFluidState().isEmpty()
-                && state.getMaterial().isReplaceable()
+                && state.canBeReplaced()
                 && (!(state.getBlock() instanceof SnowLayerBlock)
                         || state.getValue(SnowLayerBlock.LAYERS) == 1);
     }

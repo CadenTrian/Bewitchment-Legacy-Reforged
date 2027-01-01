@@ -1,7 +1,7 @@
 package com.bewitchment.world;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.StructureTags;
 import net.minecraft.world.entity.MobCategory;
@@ -72,7 +72,7 @@ public final class StructureSpawns {
             case MINESHAFT -> structure -> structure.type() == StructureType.MINESHAFT;
             case VILLAGE -> {
                 // Several unrelated structures use JIGSAW in 1.19. Only villages qualify.
-                var registry = level.registryAccess().registryOrThrow(Registry.STRUCTURE_REGISTRY);
+                var registry = level.registryAccess().registryOrThrow(Registries.STRUCTURE);
                 yield structure -> registry.getResourceKey(structure)
                         .flatMap(registry::getHolder)
                         .map(holder -> holder.is(StructureTags.VILLAGE))

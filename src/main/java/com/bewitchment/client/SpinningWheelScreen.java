@@ -1,7 +1,7 @@
 package com.bewitchment.client;
 
 import com.bewitchment.machine.SpinningWheelMenu;
-import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.gui.GuiGraphics;
 
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.resources.ResourceLocation;
@@ -16,16 +16,16 @@ public final class SpinningWheelScreen extends ProcessingScreen<SpinningWheelMen
     }
 
     @Override
-    protected void renderHint(PoseStack pose, int x, int y) {
+    protected void renderHint(GuiGraphics graphics, int x, int y) {
         if (isHovering(85, 33, 24, 17, x, y)) {
-            renderComponentTooltip(pose, poweredProgress(
+            graphics.renderComponentTooltip(font, poweredProgress(
                     menu.data.get(0), "tooltip.bewitchment.spinning_wheel_power"), x, y);
         }
     }
 
     @Override
-    protected void renderBg(PoseStack pose, float partialTick, int x, int y) {
-        super.renderBg(pose, partialTick, x, y);
-        blit(pose, leftPos + 85, topPos + 33, 176, 0, arrowWidth(menu.data.get(0)), 17);
+    protected void renderBg(GuiGraphics graphics, float partialTick, int x, int y) {
+        super.renderBg(graphics, partialTick, x, y);
+        graphics.blit(TEXTURE, leftPos + 85, topPos + 33, 176, 0, arrowWidth(menu.data.get(0)), 17);
     }
 }

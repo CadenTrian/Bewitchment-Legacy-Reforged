@@ -32,8 +32,8 @@ public final class RitualConjuration {
                 && box.minZ >= border.getMinZ()
                 && box.maxZ <= border.getMaxZ()
                 && LoadedChunks.cover(world,
-                        new BlockPos(box.minX, box.minY, box.minZ),
-                        new BlockPos(
+                        BlockPos.containing(box.minX, box.minY, box.minZ),
+                        BlockPos.containing(
                                 Math.nextDown(box.maxX),
                                 Math.nextDown(box.maxY),
                                 Math.nextDown(box.maxZ)));
@@ -81,7 +81,7 @@ public final class RitualConjuration {
     public static boolean spawn(RitualEffect effect, ServerLevel world, BlockPos pos, Mob entity) {
         if (entity == null
                 || entity.isRemoved()
-                || entity.level != world
+                || entity.level() != world
                 || world.getDifficulty() == Difficulty.PEACEFUL) return false;
         entity.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5, world.random.nextInt(360), 0);
         entity.finalizeSpawn(
@@ -104,7 +104,7 @@ public final class RitualConjuration {
     }
 
     static void sacrifice(LivingEntity victim, RitualEffect... effects) {
-        if (!(victim.level instanceof ServerLevel world)) return;
+        if (!(victim.level() instanceof ServerLevel world)) return;
         Player player =
                 world.players().stream()
                         .filter(

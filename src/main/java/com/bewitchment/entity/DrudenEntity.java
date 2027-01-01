@@ -106,7 +106,7 @@ public final class DrudenEntity extends SummonableMonster {
                         target.getType()
                                 .is(
                                         net.minecraft.tags.TagKey.create(
-                                                net.minecraft.core.Registry.ENTITY_TYPE_REGISTRY,
+                                                net.minecraft.core.registries.Registries.ENTITY_TYPE,
                                                 net.minecraft.resources.ResourceLocation
                                                         .fromNamespaceAndPath(
                                                                 "bewitchment", "demons"))),
@@ -145,7 +145,7 @@ public final class DrudenEntity extends SummonableMonster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (level.isClientSide) return false;
+        if (level().isClientSide) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity) {
             playSound(SoundEvents.GHAST_SCREAM, 1.3F, 1);
@@ -186,9 +186,9 @@ public final class DrudenEntity extends SummonableMonster {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;
@@ -200,8 +200,8 @@ public final class DrudenEntity extends SummonableMonster {
             addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 2));
             playSound(SoundEvents.GRASS_PLACE, 3, 1);
         }
-        if (isOnFire() && hurt(DamageSource.ON_FIRE, 6.66F)) {
-            ((ServerLevel) level)
+        if (isOnFire() && hurt(damageSources().onFire(), 6.66F)) {
+            ((ServerLevel) level())
                     .sendParticles(
                             ParticleTypes.LARGE_SMOKE,
                             getX(),

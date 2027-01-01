@@ -150,12 +150,12 @@ public final class RitualRecipe implements Recipe<SimpleContainer> {
     }
 
     @Override
-    public ItemStack assemble(SimpleContainer inventory) {
+    public ItemStack assemble(SimpleContainer inventory, RegistryAccess registries) {
         return output.copy();
     }
 
     @Override
-    public ItemStack getResultItem() {
+    public ItemStack getResultItem(RegistryAccess registries) {
         return output.copy();
     }
 

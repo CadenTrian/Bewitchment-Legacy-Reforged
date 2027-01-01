@@ -23,7 +23,7 @@ import java.util.function.IntPredicate;
 
 public final class PlayerTarot {
     public static void read(Player reader, boolean allowed, IntPredicate pay) {
-        if (reader.level.isClientSide) return;
+        if (reader.level().isClientSide) return;
         UUID id = TarotReading.boundId(reader.getMainHandItem().getTag());
         ServerPlayer target = id == null ? null : reader.getServer().getPlayerList().getPlayer(id);
         int[] count = {0};
@@ -136,7 +136,7 @@ public final class PlayerTarot {
                                                 : "no_boss";
                                     case PLEDGES:
                                         return TarotHistory.pledged(
-                                                        DemonPledges.get(target.getLevel()),
+                                                        DemonPledges.get(target.serverLevel()),
                                                         target.getUUID())
                                                 ? "pledged"
                                                 : "not_pledged";

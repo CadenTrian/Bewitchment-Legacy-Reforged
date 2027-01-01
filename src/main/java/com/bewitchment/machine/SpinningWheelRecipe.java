@@ -7,6 +7,7 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.RecipeMatcher;
@@ -32,8 +33,8 @@ public final class SpinningWheelRecipe implements Recipe<SimpleContainer> {
     public List<ItemStack> getOutputs() {
         List<ItemStack> copy = new ArrayList<>(); for (ItemStack stack : outputs) copy.add(stack.copy()); return copy;
     }
-    @Override public ItemStack assemble(SimpleContainer inventory) { return outputs.get(0).copy(); }
-    @Override public ItemStack getResultItem() { return outputs.get(0); }
+    @Override public ItemStack assemble(SimpleContainer inventory, RegistryAccess registries) { return outputs.get(0).copy(); }
+    @Override public ItemStack getResultItem(RegistryAccess registries) { return outputs.get(0); }
     @Override public NonNullList<Ingredient> getIngredients() { return ingredients; }
     @Override public boolean canCraftInDimensions(int width, int height) { return width * height >= ingredients.size(); }
     @Override public ResourceLocation getId() { return id; }

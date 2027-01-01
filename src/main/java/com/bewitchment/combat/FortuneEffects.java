@@ -4,7 +4,6 @@ import com.bewitchment.machine.FortuneData;
 import com.bewitchment.machine.FortuneExecution;
 
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
@@ -13,8 +12,8 @@ import net.minecraft.world.entity.player.Player;
 /** Server adapter for conditional fortunes; does not own or replace pending state. */
 public final class FortuneEffects {
     public static void apply(Player player, FortuneData.Kind kind) {
-        if (!(player.level instanceof ServerLevel) || !PlayerFortunes.eligible(player)) return;
-        ServerLevel world = (ServerLevel) player.level;
+        if (!(player.level() instanceof ServerLevel) || !PlayerFortunes.eligible(player)) return;
+        ServerLevel world = (ServerLevel) player.level();
         FortuneExecution.apply(
                 kind,
                 new FortuneExecution.Access() {
@@ -45,7 +44,7 @@ public final class FortuneEffects {
 
                     // Legacy damage is independent of whether the visual entity is inserted.
                     public void lightningDamage(float amount) {
-                        player.hurt(DamageSource.LIGHTNING_BOLT, amount);
+                        player.hurt(player.damageSources().lightningBolt(), amount);
                     }
 
                     public void villager(boolean child) {

@@ -4,6 +4,8 @@ import com.bewitchment.registry.ModItems;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import java.util.Map;
+import java.util.function.Consumer;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
@@ -12,7 +14,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParam;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraftforge.common.loot.*;
@@ -45,19 +48,48 @@ public final class BolineHarvest extends LootModifier {
             return generated;
         ItemStack shears = new ItemStack(Items.SHEARS);
         if (tool.hasTag()) shears.setTag(tool.getTag().copy());
-        LootContext replacement =
-                new LootContext.Builder(context)
-                        .withParameter(LootContextParams.TOOL, shears)
-                        .create(LootContextParamSets.BLOCK);
+        LootContext replacement = new LootContext.Builder(new ShearsParams(context, shears))
+                .withQueriedLootTableId(context.getQueriedLootTableId())
+                .withOptionalRandomSeed(context.getRandom().nextLong())
+                .create(null);
         ObjectArrayList<ItemStack> drops = new ObjectArrayList<>();
         // Raw evaluation avoids recursively running global modifiers. This modifier is ordered
         // before our plant modifiers.
-        context.getLevel()
-                .getServer()
-                .getLootTables()
-                .get(state.getBlock().getLootTable())
+        context.getResolver()
+                .getLootTable(context.getQueriedLootTableId())
                 .getRandomItemsRaw(replacement, drops::add);
         return drops;
+    }
+
+    // The 1.19.2 copy builder kept every Forge parameter and dynamic drop. In 1.20.1
+    // the builder shares LootParams, so delegate all lookups except the substituted tool.
+    private static final class ShearsParams extends LootParams {
+        private final LootContext source;
+
+        ShearsParams(LootContext source, ItemStack shears) {
+            super(source.getLevel(), Map.of(LootContextParams.TOOL, shears), Map.of(), source.getLuck());
+            this.source = source;
+        }
+
+        @Override public boolean hasParam(LootContextParam<?> key) {
+            return key == LootContextParams.TOOL || source.hasParam(key);
+        }
+
+        @Override public <T> T getParameter(LootContextParam<T> key) {
+            return key == LootContextParams.TOOL ? super.getParameter(key) : source.getParam(key);
+        }
+
+        @Override public <T> T getParamOrNull(LootContextParam<T> key) {
+            return key == LootContextParams.TOOL ? super.getParamOrNull(key) : source.getParamOrNull(key);
+        }
+
+        @Override public <T> T getOptionalParameter(LootContextParam<T> key) {
+            return getParamOrNull(key);
+        }
+
+        @Override public void addDynamicDrops(ResourceLocation id, Consumer<ItemStack> output) {
+            source.addDynamicDrops(id, output);
+        }
     }
 
     @Override

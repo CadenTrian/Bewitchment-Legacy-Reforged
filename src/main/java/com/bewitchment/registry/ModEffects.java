@@ -1,7 +1,9 @@
 package com.bewitchment.registry;
 
 import com.bewitchment.Bewitchment;
+import com.bewitchment.combat.LegacyDamage;
 
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraftforge.registries.*;
@@ -143,8 +145,8 @@ public final class ModEffects {
     @net.minecraftforge.eventbus.api.SubscribeEvent
     public static void fireDamage(net.minecraftforge.event.entity.living.LivingHurtEvent event) {
         if (event.isCanceled()
-                || event.getEntity().level.isClientSide
-                || !event.getSource().isFire()) return;
+                || event.getEntity().level().isClientSide
+                || !event.getSource().is(DamageTypeTags.IS_FIRE)) return;
         var effect = event.getEntity().getEffect(HELLFIRE.get());
         if (effect != null) {
             float amplifier = effect.getAmplifier();
@@ -157,8 +159,8 @@ public final class ModEffects {
             priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
     public static void magicDamage(net.minecraftforge.event.entity.living.LivingDamageEvent event) {
         if (event.isCanceled()
-                || event.getEntity().level.isClientSide
-                || !event.getSource().isMagic()) return;
+                || event.getEntity().level().isClientSide
+                || !LegacyDamage.isMagic(event.getSource())) return;
         var effect = event.getEntity().getEffect(MAGIC_WEAKNESS.get());
         if (effect != null)
             event.setAmount(

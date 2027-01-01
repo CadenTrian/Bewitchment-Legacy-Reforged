@@ -1,5 +1,8 @@
 package com.bewitchment.enchantment;
 
+import com.bewitchment.combat.LegacyDamage;
+
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -24,7 +27,7 @@ public final class MagicProtectionEnchantment extends Enchantment {
 
     @Override
     public int getDamageProtection(int level, DamageSource source) {
-        return !source.isBypassInvul() && source.isMagic() ? Math.max(0, level) : 0;
+        return !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && LegacyDamage.isMagic(source) ? Math.max(0, level) : 0;
     }
 
     @Override

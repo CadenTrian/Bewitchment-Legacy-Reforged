@@ -55,7 +55,7 @@ public final class OvenTile extends BlockEntity implements MenuProvider {
 
     private boolean fits(int slot, ItemStack stack) {
         ItemStack existing = inventory.getStackInSlot(slot);
-        return existing.isEmpty() || (ItemStack.isSame(existing, stack) && ItemStack.tagMatches(existing, stack)
+        return existing.isEmpty() || (ItemStack.isSameItemSameTags(existing, stack)
                 && existing.getCount() + stack.getCount() <= Math.min(existing.getMaxStackSize(), inventory.getSlotLimit(slot)));
     }
 
@@ -70,14 +70,14 @@ public final class OvenTile extends BlockEntity implements MenuProvider {
         boolean wasLit = burnTime > 0;
         if (burnTime > 0) burnTime--;
         ItemStack input = inventory.getStackInSlot(2);
-        if (!ItemStack.isSame(input, processingInput) || !ItemStack.tagMatches(input, processingInput)) progress = 0;
+        if (!ItemStack.isSameItemSameTags(input, processingInput)) progress = 0;
         processingInput = input.copy();
         SimpleContainer recipeInput = new SimpleContainer(input);
         OvenRecipe recipe = level.getRecipeManager().getRecipeFor(OvenRecipe.TYPE, recipeInput, level).orElse(null);
         ItemStack byproduct = recipe == null ? ItemStack.EMPTY : recipe.getByproduct();
         net.minecraft.world.item.crafting.Recipe<? super SimpleContainer> selected = recipe;
         if (selected == null && !input.isEmpty()) selected = level.getRecipeManager().getRecipeFor(RecipeType.SMELTING, recipeInput, level).orElse(null);
-        ItemStack output = selected == null ? ItemStack.EMPTY : selected.assemble(recipeInput);
+        ItemStack output = selected == null ? ItemStack.EMPTY : selected.assemble(recipeInput, level.registryAccess());
         if (savedRecipe != null) {
             if (selected == null || !savedRecipe.equals(recipeSnapshot(selected, output))) progress = 0;
             activeRecipe = selected; savedRecipe = null;
@@ -127,8 +127,11 @@ public final class OvenTile extends BlockEntity implements MenuProvider {
         super.saveAdditional(tag); tag.put("Inventory", inventory.serializeNBT());
         tag.putInt("BurnTime", burnTime); tag.putInt("FuelTime", fuelTime); tag.putInt("Progress", progress);
         if (savedRecipe != null) tag.put("RecipeSnapshot", savedRecipe.copy());
-        else if (activeRecipe != null) tag.put("RecipeSnapshot", recipeSnapshot(activeRecipe, activeRecipe.assemble(new SimpleContainer(inventory.getStackInSlot(2)))));
-        else tag.remove("RecipeSnapshot");
+        else if (activeRecipe != null && level != null) {
+            SimpleContainer recipeInput = new SimpleContainer(inventory.getStackInSlot(2));
+            ItemStack output = activeRecipe.assemble(recipeInput, level.registryAccess());
+            tag.put("RecipeSnapshot", recipeSnapshot(activeRecipe, output));
+        } else tag.remove("RecipeSnapshot");
         
     }
     @Override public void load(CompoundTag tag) {

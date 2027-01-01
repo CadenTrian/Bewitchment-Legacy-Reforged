@@ -34,8 +34,8 @@ public abstract class TerrainBrewEffect extends InstantenousMobEffect {
             LivingEntity target,
             int amplifier,
             double intensity) {
-        if (!(target.level instanceof ServerLevel)) return;
-        ServerLevel world = (ServerLevel) target.level;
+        if (!(target.level() instanceof ServerLevel)) return;
+        ServerLevel world = (ServerLevel) target.level();
         if (source instanceof AreaEffectCloud) {
             String key = "bewitchment:terrain_" + ForgeRegistries.MOB_EFFECTS.getKey(this);
             if (BrewTerrain.cloudPulse(source.getPersistentData(), key, world.getGameTime()))

@@ -45,7 +45,7 @@ public final class SigilEffects {
 
     public static boolean trigger(ChestSigilData data, LivingEntity target) {
         if (target == null
-                || target.level.isClientSide
+                || target.level().isClientSide
                 || !target.isAlive()
                 || target.isSpectator()
                 || !supported(data.kind())
@@ -58,7 +58,7 @@ public final class SigilEffects {
     public static boolean apply(SigilKind kind, LivingEntity target) {
         if (!supported(kind)
                 || target == null
-                || target.level.isClientSide
+                || target.level().isClientSide
                 || !target.isAlive()
                 || target.isSpectator()) return false;
         if (kind == SigilKind.PURITY) com.bewitchment.combat.PlayerCurses.purify(target);

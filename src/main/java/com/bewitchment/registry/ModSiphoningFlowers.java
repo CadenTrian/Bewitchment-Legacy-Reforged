@@ -13,7 +13,7 @@ public final class ModSiphoningFlowers {
             String name = "flower_siphoning_" + flower;
             RegistryObject<Block> block = ModBlocks.BLOCKS.register(name, SiphoningFlowerBlock::new);
             FLOWERS.put(flower, block);
-            ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+            ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         }
     }
     public static void init() {}

@@ -24,7 +24,7 @@ import net.minecraft.server.level.ServerLevel;
 import java.util.stream.Collectors;
 
 public final class SealedEvilBoxItem extends Item {
-    public SealedEvilBoxItem(){super(new Properties().tab(ModItems.TAB));}
+    public SealedEvilBoxItem(){super(new Properties());}
     public static boolean usable(boolean alive,boolean spectator,boolean sneaking){return alive && !spectator && !sneaking;}
     @Override public InteractionResultHolder<ItemStack> use(Level level,Player player,InteractionHand hand){
         ItemStack held=player.getItemInHand(hand);
@@ -57,9 +57,13 @@ public final class SealedEvilBoxItem extends Item {
         for(SealedBoxPlan.Potion effect:plan.potions){MobEffect type=ForgeRegistries.MOB_EFFECTS.getValue(ResourceLocation.parse(effect.id));if(type!=null)potion(player,type,effect.ticks,effect.amplifier);}
         switch(plan.outcome){
             case 0:
-                LootContext context=new LootContext.Builder(world).withRandom(player.getRandom()).withLuck(player.getLuck())
-                    .withParameter(LootContextParams.ORIGIN,player.position()).withOptionalParameter(LootContextParams.THIS_ENTITY,player).create(LootContextParamSets.CHEST);
-                for(ItemStack stack:world.getServer().getLootTables().get(ResourceLocation.parse("minecraft:chests/desert_pyramid")).getRandomItems(context))give(player,stack);
+                LootParams params = new LootParams.Builder(world)
+                        .withLuck(player.getLuck())
+                        .withParameter(LootContextParams.ORIGIN, player.position())
+                        .withParameter(LootContextParams.THIS_ENTITY, player)
+                        .create(LootContextParamSets.CHEST);
+                var table = world.getServer().getLootData().getLootTable(BuiltInLootTables.DESERT_PYRAMID);
+                for (ItemStack stack : table.getRandomItems(params, player.getRandom().nextLong())) give(player, stack);
                 break;
             case 1:
                 List<Item> accessories=ForgeRegistries.ITEMS.getValues().stream().filter(i->accessory(i))
@@ -77,7 +81,7 @@ public final class SealedEvilBoxItem extends Item {
                 if(bolt!=null){bolt.moveTo(player.getX(),player.getY(),player.getZ());bolt.setVisualOnly(true);world.addFreshEntity(bolt);}break;
             case 25:
                 for(BlockPos pos:BlockPos.betweenClosed(player.blockPosition().offset(-1,0,-1),player.blockPosition().offset(1,2,1)))
-                    if(pos.getY()>=world.getMinBuildHeight() && pos.getY()<world.getMaxBuildHeight() && LoadedChunks.at(world, pos) && world.getBlockState(pos).getMaterial().isReplaceable()
+                    if(pos.getY()>=world.getMinBuildHeight() && pos.getY()<world.getMaxBuildHeight() && LoadedChunks.at(world, pos) && world.getBlockState(pos).canBeReplaced()
                         && player.getAbilities().mayBuild && world.mayInteract(player,pos) && player.mayUseItemAt(pos,Direction.DOWN,ItemStack.EMPTY))world.setBlockAndUpdate(pos,Blocks.COBWEB.defaultBlockState());
                 break;
             default:break;
@@ -94,7 +98,7 @@ public final class SealedEvilBoxItem extends Item {
                 double spread=request.id.equals("minecraft:bat") || request.id.equals("bewitchment:raven")?1:2;
                 entity.moveTo(player.getX()+player.getRandom().nextGaussian()*spread,player.getY()+(spread==1?1:.5),player.getZ()+player.getRandom().nextGaussian()*spread,0,0);
                 BlockPos pos=entity.blockPosition();
-                if(pos.getY()<world.getMinBuildHeight() || entity.getBoundingBox().maxY>world.getMaxBuildHeight() || !LoadedChunks.cover(world, new BlockPos(entity.getBoundingBox().minX,pos.getY(),entity.getBoundingBox().minZ),new BlockPos(entity.getBoundingBox().maxX,pos.getY(),entity.getBoundingBox().maxZ))
+                if(pos.getY()<world.getMinBuildHeight() || entity.getBoundingBox().maxY>world.getMaxBuildHeight() || !LoadedChunks.cover(world, BlockPos.containing(entity.getBoundingBox().minX,pos.getY(),entity.getBoundingBox().minZ),BlockPos.containing(entity.getBoundingBox().maxX,pos.getY(),entity.getBoundingBox().maxZ))
                     || !world.getWorldBorder().isWithinBounds(entity.getBoundingBox()) || !world.noCollision(entity))return false;
                 if(entity instanceof Mob){Mob mob=(Mob)entity;mob.finalizeSpawn(world,world.getCurrentDifficultyAt(pos),MobSpawnType.MOB_SUMMONED,null,null);
                     if(spectral && mob instanceof FeuerwurmEntity)((FeuerwurmEntity)mob).summon(null,1200,((FeuerwurmEntity)mob).skin());

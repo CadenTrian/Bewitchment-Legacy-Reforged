@@ -31,7 +31,7 @@ public final class HellworldEffect extends TerrainBrewEffect {
         boolean exact =
                 source.getType() == EntityType.WOLF
                         || source.getType() == com.bewitchment.registry.ModCreatures.SNAKE.get();
-        return source.level == world
+        return source.level() == world
                 && HellworldRules.conversionCandidate(
                         source.isAlive(),
                         exact,
@@ -47,13 +47,13 @@ public final class HellworldEffect extends TerrainBrewEffect {
     private static boolean safe(ServerLevel world, Mob source, Mob destination) {
         net.minecraft.world.phys.AABB box = destination.getBoundingBox();
         return candidate(source, world)
-                && destination.level == world
+                && destination.level() == world
                 && destination.isAlive()
                 && box.minY >= world.getMinBuildHeight()
                 && box.maxY <= world.getMaxBuildHeight()
                 && LoadedChunks.cover(world,
-                        new BlockPos(box.minX, box.minY, box.minZ),
-                        new BlockPos(box.maxX, box.maxY, box.maxZ))
+                        BlockPos.containing(box.minX, box.minY, box.minZ),
+                        BlockPos.containing(box.maxX, box.maxY, box.maxZ))
                 && world.getWorldBorder().isWithinBounds(box)
                 && world.noCollision(source, box)
                 && !world.containsAnyLiquid(box);
@@ -61,7 +61,7 @@ public final class HellworldEffect extends TerrainBrewEffect {
 
     @Override
     protected void affectLiving(LivingEntity original, int amplifier) {
-        ServerLevel world = (ServerLevel) original.level;
+        ServerLevel world = (ServerLevel) original.level();
         LivingEntity affected = original;
         if (original instanceof Mob && candidate((Mob) original, world)) {
             Mob source = (Mob) original;

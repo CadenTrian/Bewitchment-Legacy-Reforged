@@ -3,6 +3,7 @@ package com.bewitchment.machine;
 import com.google.gson.*;
 
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.GsonHelper;
@@ -57,12 +58,12 @@ public final class CauldronRecipe implements Recipe<SimpleContainer> {
     }
 
     @Override
-    public ItemStack assemble(SimpleContainer inventory) {
+    public ItemStack assemble(SimpleContainer inventory, RegistryAccess registries) {
         return outputs.get(0).copy();
     }
 
     @Override
-    public ItemStack getResultItem() {
+    public ItemStack getResultItem(RegistryAccess registries) {
         return outputs.get(0).copy();
     }
 

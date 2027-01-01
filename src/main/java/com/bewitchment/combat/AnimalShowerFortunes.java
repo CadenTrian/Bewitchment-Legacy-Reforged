@@ -18,8 +18,8 @@ import net.minecraft.world.level.storage.ServerLevelData;
 /** Bounded loaded-column search and final elevated collision check. */
 public final class AnimalShowerFortunes {
     public static void spawn(Player player, boolean catsAndDogs) {
-        if (!(player.level instanceof ServerLevel) || !PlayerFortunes.eligible(player)) return;
-        ServerLevel world = (ServerLevel) player.level;
+        if (!(player.level() instanceof ServerLevel) || !PlayerFortunes.eligible(player)) return;
+        ServerLevel world = (ServerLevel) player.level();
         if (catsAndDogs
                 && world.dimensionType().hasSkyLight()
                 && !world.dimensionType().hasCeiling()) {
@@ -37,7 +37,7 @@ public final class AnimalShowerFortunes {
             boolean placed = false;
             for (int attempt = 0; attempt < 16; attempt++) {
                 BlockPos pos =
-                        new BlockPos(
+                        BlockPos.containing(
                                         player.getX(),
                                         Mth.clamp(
                                                 player.getY(),
@@ -50,7 +50,7 @@ public final class AnimalShowerFortunes {
                                         AnimalShowerRules.offset(world.random));
                 if (!LoadedChunks.at(world, pos)) continue;
                 while (pos.getY() > world.getMinBuildHeight()
-                        && !world.getBlockState(pos.below()).getMaterial().blocksMotion())
+                        && !world.getBlockState(pos.below()).blocksMotion())
                     pos = pos.below();
                 if (!FortuneEncounterSpace.fits(world, entity, pos)) continue;
                 entity.moveTo(

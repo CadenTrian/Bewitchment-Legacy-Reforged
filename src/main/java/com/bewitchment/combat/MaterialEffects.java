@@ -4,9 +4,10 @@ import com.bewitchment.entity.MetalArrowEntity;
 import com.bewitchment.registry.ModEntityTags;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -36,9 +37,9 @@ public final class MaterialEffects {
 
     private static void onHurt(LivingHurtEvent event) {
         LivingEntity target = event.getEntity();
-        if (target.level.isClientSide || event.isCanceled()) return;
+        if (target.level().isClientSide || event.isCanceled()) return;
         var direct = event.getSource().getDirectEntity();
-        if (direct instanceof MetalArrowEntity arrow && event.getSource().isProjectile()) {
+        if (direct instanceof MetalArrowEntity arrow && event.getSource().is(DamageTypeTags.IS_PROJECTILE)) {
             // A separate post-hit damage call is swallowed by the target's hurt cooldown.
             // Keep one cancellable projectile hit with its original owner and armor handling.
             float damage = event.getAmount();
@@ -50,7 +51,7 @@ public final class MaterialEffects {
             return;
         }
         // Retaliation must not trigger another retaliation between two armored entities.
-        if ("thorns".equals(event.getSource().getMsgId())
+        if (event.getSource().is(DamageTypes.THORNS)
                 || !(direct instanceof LivingEntity attacker)) return;
         float damage =
                 apply(event.getAmount(), target, attacker, SILVER_WEAK, SILVER_TOOLS, SILVER_ARMOR);
@@ -72,12 +73,12 @@ public final class MaterialEffects {
                 attacker.getMainHandItem().is(tools),
                 attacker.getType().is(weakness),
                 armorPieces(target, armor),
-                pieces -> attacker.hurt(DamageSource.thorns(target), pieces));
+                pieces -> attacker.hurt(target.damageSources().thorns(target), pieces));
     }
 
     private static void onLivingTick(LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
-        if (entity.level.isClientSide || entity.tickCount % 20 != 0) return;
+        if (entity.level().isClientSide || entity.tickCount % 20 != 0) return;
         harmWearer(entity, SILVER_WEAK, SILVER_ARMOR);
         harmWearer(entity, COLD_IRON_WEAK, COLD_IRON_ARMOR);
     }
@@ -86,7 +87,7 @@ public final class MaterialEffects {
             LivingEntity entity, TagKey<EntityType<?>> weakness, TagKey<Item> armor) {
         if (entity.getType().is(weakness)) {
             int pieces = armorPieces(entity, armor);
-            if (pieces > 0) entity.hurt(DamageSource.MAGIC, pieces);
+            if (pieces > 0) entity.hurt(entity.damageSources().magic(), pieces);
         }
     }
 

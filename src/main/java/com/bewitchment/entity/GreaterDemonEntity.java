@@ -21,19 +21,19 @@ public abstract class GreaterDemonEntity extends Monster implements Pledgeable {
     }
     public static boolean showBar(boolean tracked,boolean alive,boolean pledged){return tracked && alive && !pledged;}
     private void refresh(ServerPlayer player){
-        if(!(level instanceof ServerLevel))return;
-        boolean pledged=DemonPledges.get((ServerLevel)level).has(player.getUUID(),patron());
+        if(!(level() instanceof ServerLevel))return;
+        boolean pledged=DemonPledges.get((ServerLevel)level()).has(player.getUUID(),patron());
         if(showBar(tracking.contains(player),isAlive() && !isRemoved(),pledged))boss.addPlayer(player);else boss.removePlayer(player);
     }
     @Override public void startSeenByPlayer(ServerPlayer player){super.startSeenByPlayer(player);tracking.add(player);refresh(player);}
     @Override public void stopSeenByPlayer(ServerPlayer player){super.stopSeenByPlayer(player);tracking.remove(player);boss.removePlayer(player);}
     @Override public void pledgeChanged(Player player,boolean pledged){if(player instanceof ServerPlayer)refresh((ServerPlayer)player);}
     @Override public void tick(){
-        super.tick();if(level.isClientSide)return;
+        super.tick();if(level().isClientSide)return;
         boss.setName(getDisplayName());boss.setProgress(healthFraction(getHealth(),getMaxHealth()));
         // Includes operator changes and revocations affecting other instances of this patron.
         for(ServerPlayer player:new ArrayList<>(tracking)){
-            if(player.hasDisconnected() || player.level!=level){tracking.remove(player);boss.removePlayer(player);}else refresh(player);
+            if(player.hasDisconnected() || player.level()!=level()){tracking.remove(player);boss.removePlayer(player);}else refresh(player);
         }
     }
     @Override public void die(DamageSource source){boss.removeAllPlayers();tracking.clear();super.die(source);}

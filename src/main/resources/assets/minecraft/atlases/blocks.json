@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:single",
+      "resource": "bewitchment:models/caduceus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "bewitchment:models/leonards_wand"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "bewitchment:models/thyrsus"
+    }
+  ]
+}

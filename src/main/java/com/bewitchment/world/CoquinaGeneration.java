@@ -3,7 +3,7 @@ package com.bewitchment.world;
 import com.bewitchment.registry.ModCoquina;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -11,28 +11,15 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.*;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraft.world.level.levelgen.placement.*;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
 import net.minecraftforge.registries.RegistryObject;
-
-import java.util.List;
 
 public final class CoquinaGeneration {
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> FEATURE =
             ElderWorldGeneration.FEATURES.register("coquina", Deposit::new);
-    public static final RegistryObject<ConfiguredFeature<?, ?>> CONFIGURED =
-            ElderWorldGeneration.CONFIGURED.register(
-                    "coquina",
-                    () ->
-                            new ConfiguredFeature<>(
-                                    FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
-    public static final RegistryObject<PlacedFeature> PLACED =
-            ElderWorldGeneration.PLACED.register(
-                    "coquina",
-                    () ->
-                            new PlacedFeature(
-                                    Holder.direct(CONFIGURED.get()),
-                                    List.of(InSquarePlacement.spread())));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CONFIGURED = WorldgenFeatures.configured("coquina");
+    public static final ResourceKey<PlacedFeature> PLACED = WorldgenFeatures.placed("coquina");
 
     // Called at mod construction to register the static features before registry freeze.
     public static void init() {}
@@ -42,7 +29,7 @@ public final class CoquinaGeneration {
             super(NoneFeatureConfiguration.CODEC);
         }
 
-        private static boolean eligible(WorldGenLevel world, BlockPos pos) {
+        private static boolean eligible(WorldGenLevel world, BlockPos pos, PlacedFeature placement) {
             // FEATURES can read a much larger region than it can edit. A deep random walk
             // may leave both its starting biome and the writable 3x3 before it runs out of sand.
             if (world.isOutsideBuildHeight(pos) || !LoadedChunks.at(world, pos)) return false;
@@ -50,7 +37,7 @@ public final class CoquinaGeneration {
                     && region.getCenter().getChessboardDistance(new ChunkPos(pos)) > 1)
                 return false;
             return world.getBlockState(pos).is(Blocks.SAND)
-                    && world.getBiome(pos).value().getGenerationSettings().hasFeature(PLACED.get());
+                    && world.getBiome(pos).value().getGenerationSettings().hasFeature(placement);
         }
 
         @Override
@@ -74,15 +61,16 @@ public final class CoquinaGeneration {
                                             origin.getZ())
                                     - 1,
                             origin.getZ());
+            var placement = WorldgenFeatures.placement(world, PLACED);
             boolean placed = false;
-            for (int depth = 0; depth < settings.depth() && eligible(world, center); depth++) {
+            for (int depth = 0; depth < settings.depth() && eligible(world, center, placement); depth++) {
                 for (int blob = 0; blob < 3; blob++) {
                     int x = random.nextInt(2), y = random.nextInt(2), z = random.nextInt(2);
                     double radius = (x + y + z) / 3.0 + 0.5;
                     for (var p :
                             BlockPos.betweenClosed(
                                     center.offset(-x, -y, -z), center.offset(x, y, z))) {
-                        if (p.distSqr(center) <= radius * radius && eligible(world, p))
+                        if (p.distSqr(center) <= radius * radius && eligible(world, p, placement))
                             placed |=
                                     world.setBlock(p, ModCoquina.RAW.get().defaultBlockState(), 2);
                     }

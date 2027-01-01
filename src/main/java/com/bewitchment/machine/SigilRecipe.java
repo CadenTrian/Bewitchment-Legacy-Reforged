@@ -23,8 +23,8 @@ public final class SigilRecipe implements Recipe<SimpleContainer> {
         this.id=id;this.inputs=NonNullList.create();this.inputs.addAll(inputs);this.result=result.copy();
     }
     @Override public boolean matches(SimpleContainer inventory,Level world){if(inventory.getContainerSize()!=25)return false;for(int i=0;i<25;i++)if(!inputs.get(i).test(inventory.getItem(i)))return false;return true;}
-    @Override public ItemStack assemble(SimpleContainer inventory){return result.copy();}
-    @Override public ItemStack getResultItem(){return result.copy();}
+    @Override public ItemStack assemble(SimpleContainer inventory, RegistryAccess registries){return result.copy();}
+    @Override public ItemStack getResultItem(RegistryAccess registries){return result.copy();}
     @Override public NonNullList<Ingredient> getIngredients(){NonNullList<Ingredient> copy=NonNullList.create();copy.addAll(inputs);return copy;}
     @Override public boolean canCraftInDimensions(int width,int height){return width==5 && height==5;}
     @Override public ResourceLocation getId(){return id;}

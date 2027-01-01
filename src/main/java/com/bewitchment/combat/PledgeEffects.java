@@ -28,7 +28,7 @@ public final class PledgeEffects {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void target(LivingChangeTargetEvent event) {
-        if (!(event.getEntity().level instanceof ServerLevel level)
+        if (!(event.getEntity().level() instanceof ServerLevel level)
                 || !(event.getEntity() instanceof Mob mob)) return;
         // Forge redirects happen after the mob's initial setTarget check.
         if (mob instanceof SummonableMonster guard && guard.isSummoner(event.getNewTarget())) {
@@ -44,7 +44,7 @@ public final class PledgeEffects {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void hurt(LivingHurtEvent event) {
         if (event.isCanceled()
-                || !(event.getEntity().level instanceof ServerLevel level)
+                || !(event.getEntity().level() instanceof ServerLevel level)
                 || !(event.getEntity() instanceof Pledgeable demon)
                 || !(event.getSource().getEntity() instanceof Player player)) return;
         if (DemonPledges.get(level).remove(player.getUUID(), demon.patron()))
@@ -81,7 +81,7 @@ public final class PledgeEffects {
     }
 
     public static boolean eat(Player player) {
-        if (!(player.level instanceof ServerLevel level)
+        if (!(player.level() instanceof ServerLevel level)
                 || !player.isAlive()
                 || player.isSpectator()
                 || !dressed(player)) return false;

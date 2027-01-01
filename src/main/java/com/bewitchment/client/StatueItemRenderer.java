@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.*;
 
 public final class StatueItemRenderer extends BlockEntityWithoutLevelRenderer {
@@ -20,7 +20,7 @@ public final class StatueItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(
             ItemStack stack,
-            ItemTransforms.TransformType transform,
+            ItemDisplayContext transform,
             PoseStack matrix,
             MultiBufferSource buffer,
             int light,
@@ -30,7 +30,7 @@ public final class StatueItemRenderer extends BlockEntityWithoutLevelRenderer {
         StatueBlock block = (StatueBlock) ((BlockItem) stack.getItem()).getBlock();
         // The item JSON frames a two-block model. Keep the tall models' horns and
         // wings inside their inventory slots while retaining the full-size world mesh.
-        boolean gui = transform == ItemTransforms.TransformType.GUI;
+        boolean gui = transform == ItemDisplayContext.GUI;
         float scale =
                 gui ? (block.idol ? 1F : Math.min(.84F, 2F / block.height)) : 1F / block.height;
         matrix.pushPose();

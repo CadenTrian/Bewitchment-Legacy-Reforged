@@ -72,7 +72,7 @@ public final class RitualDrawing {
         }
     }
     public static Prepared prepare(ServerLevel world, BlockPos center, Player player, int ring) {
-        if (player.level != world || !player.isAlive() || player.isSpectator()) return null;
+        if (player.level() != world || !player.isAlive() || player.isSpectator()) return null;
         ItemStack chalk = player.getOffhandItem();
         if (!(chalk.getItem() instanceof ChalkItem)) return null;
         int type = ((ChalkItem)chalk.getItem()).glyphType();
@@ -85,7 +85,7 @@ public final class RitualDrawing {
                 return state.is(ModRituals.GLYPH.get()) ? state.getValue(GlyphBlock.TYPE) : -1;
             }
             public boolean allowed(BlockPos pos) {
-                return LoadedChunks.at(world, pos) && world.getWorldBorder().isWithinBounds(pos) && player.level == world && player.getAbilities().mayBuild && world.mayInteract(player, pos)
+                return LoadedChunks.at(world, pos) && world.getWorldBorder().isWithinBounds(pos) && player.level() == world && player.getAbilities().mayBuild && world.mayInteract(player, pos)
                         && player.mayUseItemAt(pos, Direction.UP, chalk) && world.getFluidState(pos).isEmpty()
                         && world.getBlockState(pos).canSurvive(world, pos);
             }

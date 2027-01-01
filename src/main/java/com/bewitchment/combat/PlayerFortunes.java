@@ -25,7 +25,7 @@ public final class PlayerFortunes {
     }
 
     public static boolean eligible(Player player) {
-        return !player.level.isClientSide && player.isAlive() && !player.isSpectator();
+        return !player.level().isClientSide && player.isAlive() && !player.isSpectator();
     }
 
     public static void assign(Player player, FortuneData.Kind kind) {
@@ -67,7 +67,7 @@ public final class PlayerFortunes {
 
     @SubscribeEvent
     public static void clone(PlayerEvent.Clone event) {
-        if (!event.getEntity().level.isClientSide)
+        if (!event.getEntity().level().isClientSide)
             write(event.getEntity(), read(event.getOriginal()));
     }
 

@@ -25,7 +25,7 @@ public final class BolineItem extends ShearsItem {
     private final Multimap<Attribute, AttributeModifier> attributes = ImmutableMultimap.of(
             Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", 1.5, AttributeModifier.Operation.ADDITION),
             Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", -2.4, AttributeModifier.Operation.ADDITION));
-    public BolineItem() { super(new Item.Properties().tab(ModItems.TAB).durability(131)); }
+    public BolineItem() { super(new Item.Properties().durability(131)); }
     @Override public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         return slot == EquipmentSlot.MAINHAND ? attributes : super.getDefaultAttributeModifiers(slot);
     }
@@ -50,15 +50,15 @@ public final class BolineItem extends ShearsItem {
         }
     }
     @Override public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        if (!target.level.isClientSide) stack.hurtAndBreak(1, attacker, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        if (!target.level().isClientSide) stack.hurtAndBreak(1, attacker, entity -> entity.broadcastBreakEvent(EquipmentSlot.MAINHAND));
         return true;
     }
     @Override public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity entity, InteractionHand hand) {
         if (!(entity instanceof IForgeShearable)) return InteractionResult.PASS;
         IForgeShearable shearable = (IForgeShearable) entity;
-        if (!shearable.isShearable(stack, entity.level, entity.blockPosition())) return InteractionResult.PASS;
-        if (!entity.level.isClientSide) {
-            for (ItemStack drop : shearable.onSheared(player, stack, entity.level, entity.blockPosition(),
+        if (!shearable.isShearable(stack, entity.level(), entity.blockPosition())) return InteractionResult.PASS;
+        if (!entity.level().isClientSide) {
+            for (ItemStack drop : shearable.onSheared(player, stack, entity.level(), entity.blockPosition(),
                     stack.getEnchantmentLevel(Enchantments.BLOCK_FORTUNE))) {
                 ItemStack result = entity instanceof Sheep && drop.is(ItemTags.WOOL) ? new ItemStack(Items.STRING, 4) : drop;
                 ItemEntity spawned = entity.spawnAtLocation(result, 1);
@@ -68,6 +68,6 @@ public final class BolineItem extends ShearsItem {
             }
             stack.hurtAndBreak(1, player, wearer -> wearer.broadcastBreakEvent(hand));
         }
-        return InteractionResult.sidedSuccess(entity.level.isClientSide);
+        return InteractionResult.sidedSuccess(entity.level().isClientSide);
     }
 }

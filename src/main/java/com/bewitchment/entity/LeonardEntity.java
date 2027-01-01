@@ -102,10 +102,10 @@ public final class LeonardEntity extends GreaterDemonEntity {
 
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        if (!level.isClientSide
+        if (!level().isClientSide
                 && isAlive()
                 && LeonardRules.stew(
-                        DemonPledges.get((ServerLevel) level).has(player.getUUID(), patron()),
+                        DemonPledges.get((ServerLevel) level()).has(player.getUUID(), patron()),
                         hand == InteractionHand.MAIN_HAND,
                         player.getItemInHand(hand).getItem() == Items.BOWL,
                         player.experienceLevel,
@@ -116,7 +116,7 @@ public final class LeonardEntity extends GreaterDemonEntity {
             if (bowls.isEmpty()) player.setItemInHand(hand, stew);
             else if (!player.getInventory().add(stew)) player.drop(stew, false);
             stewTimer = 24000;
-            level.playSound(
+            level().playSound(
                     null,
                     player.blockPosition(),
                     SoundEvents.BOTTLE_FILL,
@@ -131,7 +131,7 @@ public final class LeonardEntity extends GreaterDemonEntity {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level.isClientSide || !isAlive()) return;
+        if (level().isClientSide || !isAlive()) return;
         if (stewTimer > 0) stewTimer--;
         if (LeonardRules.pulse(tickCount, 200)) {
             if (getHealth() < getMaxHealth()) buff(MobEffects.REGENERATION, 100, 1, 6);
@@ -144,7 +144,7 @@ public final class LeonardEntity extends GreaterDemonEntity {
                 && !target.hasEffect(ModEffects.MORTAL_COIL.get()))
             target.addEffect(new MobEffectInstance(ModEffects.MORTAL_COIL.get(), 6000));
         if (LeonardRules.pulse(tickCount, 450)) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(
                             ParticleTypes.ENCHANT,
                             getX(),
@@ -167,20 +167,20 @@ public final class LeonardEntity extends GreaterDemonEntity {
             double spread = DemonRules.spread(distanceToSqr(target));
             SmallFireball ball =
                     new SmallFireball(
-                            level,
+                            level(),
                             this,
                             target.getX() - getX() + random.nextGaussian() * spread,
                             target.getY() + target.getBbHeight() / 2 - (getY() + getBbHeight() / 2),
                             target.getZ() - getZ() + random.nextGaussian() * spread);
             ball.setPos(getX(), getY() + getBbHeight() / 2 + .5, getZ());
-            if (level.addFreshEntity(ball)) level.levelEvent(null, 1018, blockPosition(), 0);
+            if (level().addFreshEntity(ball)) level().levelEvent(null, 1018, blockPosition(), 0);
             swing(InteractionHand.MAIN_HAND);
         }
     }
 
     private void buff(MobEffect effect, int ticks, int amp, float volume) {
         addEffect(new MobEffectInstance(effect, ticks, amp));
-        level.playSound(
+        level().playSound(
                 null,
                 blockPosition(),
                 SoundEvents.ENCHANTMENT_TABLE_USE,
@@ -192,7 +192,7 @@ public final class LeonardEntity extends GreaterDemonEntity {
 
     @Override
     public boolean doHurtTarget(Entity entity) {
-        if (!level.isClientSide && entity instanceof Player)
+        if (!level().isClientSide && entity instanceof Player)
             ((Player) entity).addEffect(new MobEffectInstance(ModEffects.MAGIC_WEAKNESS.get(), 60));
         return super.doHurtTarget(entity);
     }
@@ -223,9 +223,9 @@ public final class LeonardEntity extends GreaterDemonEntity {
 
     @Override
     public void die(DamageSource source) {
-        if (!level.isClientSide)
+        if (!level().isClientSide)
             for (Player player :
-                    level.getEntitiesOfClass(
+                    level().getEntitiesOfClass(
                             Player.class,
                             new net.minecraft.world.phys.AABB(
                                     getX() - 16, getY() - 16, getZ() - 16, getX() + 16, getY() + 16,

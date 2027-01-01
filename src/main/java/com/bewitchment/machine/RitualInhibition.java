@@ -34,15 +34,15 @@ public final class RitualInhibition {
     }
     public static boolean blocked(Player player){return blocked(player.getPersistentData().getCompound(KEY));}
     public static void apply(LivingEntity target){
-        if(!(target instanceof Player) || !(target.level instanceof ServerLevel) || !target.isAlive() || target.isSpectator())return;
+        if(!(target instanceof Player) || !(target.level() instanceof ServerLevel) || !target.isAlive() || target.isSpectator())return;
         reset(target.getPersistentData());
-        ((ServerLevel)target.level).sendParticles(ParticleTypes.LARGE_SMOKE,target.getX(),target.getY(),target.getZ(),100,.5,1,.5,.05);
+        ((ServerLevel)target.level()).sendParticles(ParticleTypes.LARGE_SMOKE,target.getX(),target.getY(),target.getZ(),100,.5,1,.5,.05);
     }
     @SubscribeEvent public static void tick(TickEvent.PlayerTickEvent event){
-        if(event.phase==TickEvent.Phase.END && !event.player.level.isClientSide)advance(event.player.getPersistentData());
+        if(event.phase==TickEvent.Phase.END && !event.player.level().isClientSide)advance(event.player.getPersistentData());
     }
     @SubscribeEvent public static void clone(PlayerEvent.Clone event){
-        if(!event.getEntity().level.isClientSide)copy(event.getOriginal().getPersistentData(),event.getEntity().getPersistentData());
+        if(!event.getEntity().level().isClientSide)copy(event.getOriginal().getPersistentData(),event.getEntity().getPersistentData());
     }
     private RitualInhibition(){}
 }

@@ -11,7 +11,7 @@ public final class ModDragonTree {
     public static final RegistryObject<Block> POTTED = ModBlocks.BLOCKS.register("potted_dragons_blood_sapling", () -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, SAPLING, Block.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
     private static RegistryObject<Block> register(String name, java.util.function.Supplier<Block> factory) {
         var block = ModBlocks.BLOCKS.register(name, factory);
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
     public static void init() {}

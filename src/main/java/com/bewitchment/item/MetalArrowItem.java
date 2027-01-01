@@ -9,6 +9,6 @@ import net.minecraft.world.level.Level;
 
 public final class MetalArrowItem extends ArrowItem {
     private final boolean coldIron;
-    public MetalArrowItem(boolean coldIron) { super(new Properties().tab(ModItems.TAB)); this.coldIron = coldIron; }
+    public MetalArrowItem(boolean coldIron) { super(new Properties()); this.coldIron = coldIron; }
     @Override public AbstractArrow createArrow(Level world, ItemStack stack, LivingEntity shooter) { return new MetalArrowEntity(world, shooter, coldIron); }
 }

@@ -32,8 +32,8 @@ final class FortuneEncounterSpace {
                 || box.maxZ > world.getWorldBorder().getMaxZ()) return false;
         // Guard every block touched by collision scans, including their neighboring cells.
         if (!LoadedChunks.cover(world,
-                new BlockPos(box.minX - 1, box.minY - 1, box.minZ - 1),
-                new BlockPos(box.maxX + 1, box.maxY + 1, box.maxZ + 1))) return false;
+                BlockPos.containing(box.minX - 1, box.minY - 1, box.minZ - 1),
+                BlockPos.containing(box.maxX + 1, box.maxY + 1, box.maxZ + 1))) return false;
         // Vanilla noCollision omits pushable bodies, including the player receiving this fortune.
         return world.noCollision(entity)
                 && !world.containsAnyLiquid(box)

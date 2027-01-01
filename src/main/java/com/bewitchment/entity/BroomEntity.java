@@ -8,6 +8,7 @@ import com.bewitchment.registry.ModBrooms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -65,7 +66,7 @@ public final class BroomEntity extends Entity {
     }
 
     @Override
-    public Packet<?> getAddEntityPacket() {
+    public Packet<ClientGamePacketListener> getAddEntityPacket() {
         return NetworkHooks.getEntitySpawningPacket(this);
     }
 
@@ -87,12 +88,12 @@ public final class BroomEntity extends Entity {
 
     @Override
     public boolean isControlledByLocalInstance() {
-        return !level.isClientSide;
+        return !level().isClientSide;
     }
 
     @Override
-    public Entity getControllingPassenger() {
-        return getPassengers().isEmpty() ? null : getPassengers().get(0);
+    public LivingEntity getControllingPassenger() {
+        return getFirstPassenger() instanceof Player rider ? rider : null;
     }
 
     @Override
@@ -141,7 +142,7 @@ public final class BroomEntity extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (level.isClientSide) {
+        if (level().isClientSide) {
             if (positionSteps > 0) {
                 setPos(
                         getX() + (targetX - getX()) / positionSteps,
@@ -173,9 +174,9 @@ public final class BroomEntity extends Entity {
             } catch (IllegalAccessException error) {
                 throw new IllegalStateException("Cannot read vanilla rider input", error);
             }
-            if (kind.cost > 0 && (!onGround || jump)) {
+            if (kind.cost > 0 && (!onGround() || jump)) {
                 if (paidTicks <= 0) {
-                    AltarTile altar = AltarTile.nearest((ServerLevel) level, blockPosition());
+                    AltarTile altar = AltarTile.nearest((ServerLevel) level(), blockPosition());
                     if ((altar != null && altar.tryDrainMagic(kind.cost))
                             || GrimoireMagiaItem.drain(player, kind.cost)) paidTicks = 20;
                 }
@@ -184,7 +185,7 @@ public final class BroomEntity extends Entity {
             }
             if (kind == BroomRules.Kind.CYPRESS && !player.hasEffect(MobEffects.DAMAGE_RESISTANCE))
                 player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 1));
-            if (kind == BroomRules.Kind.DRAGONS_BLOOD && level.getGameTime() % 100 == 0) {
+            if (kind == BroomRules.Kind.DRAGONS_BLOOD && level().getGameTime() % 100 == 0) {
                 ItemStack stack = item();
                 com.bewitchment.machine.SigilKind sigil =
                         stack.hasTag() ? BroomRules.sigil(stack.getTag().getString("sigil")) : null;
@@ -203,10 +204,10 @@ public final class BroomEntity extends Entity {
                         forward,
                         jump,
                         powered,
-                        onGround,
+                        onGround(),
                         horizontalCollision);
         AABB destination = getBoundingBox().move(motion);
-        if (!loadedSpace((ServerLevel) level, destination)) motion = Vec3.ZERO;
+        if (!loadedSpace((ServerLevel) level(), destination)) motion = Vec3.ZERO;
         setDeltaMovement(motion);
         move(MoverType.SELF, motion);
         hasImpulse = true;
@@ -221,14 +222,14 @@ public final class BroomEntity extends Entity {
                 && box.minZ >= world.getWorldBorder().getMinZ()
                 && box.maxZ <= world.getWorldBorder().getMaxZ()
                 && LoadedChunks.cover(world,
-                        new BlockPos(box.minX - 1, box.minY - 1, box.minZ - 1),
-                        new BlockPos(box.maxX + 1, box.maxY + 1, box.maxZ + 1));
+                        BlockPos.containing(box.minX - 1, box.minY - 1, box.minZ - 1),
+                        BlockPos.containing(box.maxX + 1, box.maxY + 1, box.maxZ + 1));
     }
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand) {
         if (player.isSpectator() || !player.isAlive()) return InteractionResult.PASS;
-        if (level.isClientSide) return InteractionResult.SUCCESS;
+        if (level().isClientSide) return InteractionResult.SUCCESS;
         ItemStack held = player.getItemInHand(hand), stored = item();
         if (kind == BroomRules.Kind.DRAGONS_BLOOD
                 && held.getItem() instanceof ChestSigilItem
@@ -246,7 +247,7 @@ public final class BroomEntity extends Entity {
 
     @Override
     public boolean hurt(DamageSource source, float amount) {
-        if (level.isClientSide
+        if (level().isClientSide
                 || isRemoved()
                 || isVehicle()
                 || source.getDirectEntity() == null
@@ -255,7 +256,7 @@ public final class BroomEntity extends Entity {
                 || isInvulnerableTo(source)) return false;
         ItemStack drop = item();
         discard();
-        if (level.getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) spawnAtLocation(drop);
+        if (level().getGameRules().getBoolean(GameRules.RULE_DOENTITYDROPS)) spawnAtLocation(drop);
         return true;
     }
 }

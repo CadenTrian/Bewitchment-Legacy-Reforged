@@ -73,32 +73,32 @@ public abstract class LegacyBirdEntity extends TamableAnimal implements net.mine
     @Override public InteractionResult mobInteract(Player player,InteractionHand hand){
         ItemStack held=player.getItemInHand(hand);
         if(held.getItem() instanceof com.bewitchment.item.BolineItem){
-            if(!level.isClientSide && shearTimer==0){
+            if(!level().isClientSide && shearTimer==0){
                 spawnAtLocation(new ItemStack(feather(),BirdRules.featherCount(random)));
                 shearTimer=12000;
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if(!isTame() && tamingFood(held.getItem())){
-            if(!level.isClientSide){
+            if(!level().isClientSide){
                 if(!player.isCreative())held.shrink(1);
                 if(!isSilent())playSound(SoundEvents.PARROT_EAT,1,1+(random.nextFloat()-random.nextFloat())*.2F);
                 if(CreatureRules.tameRoll(random.nextInt(5)) && !ForgeEventFactory.onAnimalTame(this,player)){
-                    tame(player);heal(getMaxHealth());setTarget(null);level.broadcastEntityEvent(this,(byte)7);
-                }else level.broadcastEntityEvent(this,(byte)6);
+                    tame(player);heal(getMaxHealth());setTarget(null);level().broadcastEntityEvent(this,(byte)7);
+                }else level().broadcastEntityEvent(this,(byte)6);
             }
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         if(isTame() && isOwnedBy(player) && !isFood(held)){
-            if(!level.isClientSide){setOrderedToSit(!isOrderedToSit());setJumping(false);getNavigation().stop();setTarget(null);}
-            return InteractionResult.sidedSuccess(level.isClientSide);
+            if(!level().isClientSide){setOrderedToSit(!isOrderedToSit());setJumping(false);getNavigation().stop();setTarget(null);}
+            return InteractionResult.sidedSuccess(level().isClientSide);
         }
         return super.mobInteract(player,hand);
     }
     @Override public boolean hurt(DamageSource source,float amount){
         Entity attacker=source.getEntity();
         boolean hit=super.hurt(source,CreatureRules.reducedDamage(amount,attacker!=null && !(attacker instanceof Player) && !(attacker instanceof AbstractArrow)));
-        if(hit && !level.isClientSide)setOrderedToSit(false);
+        if(hit && !level().isClientSide)setOrderedToSit(false);
         return hit;
     }
     private Item feather(){return owl()?Items.FEATHER:com.bewitchment.registry.ModItems.RAVENS_FEATHER.get();}
@@ -106,21 +106,21 @@ public abstract class LegacyBirdEntity extends TamableAnimal implements net.mine
         if(owl())return item==Items.CHICKEN || item==Items.RABBIT || item==Items.EGG || item==Items.RABBIT_FOOT || item==ModItems.LIZARD_LEG.get();
         return item==Items.GOLD_NUGGET || item==Items.IRON_NUGGET || item==com.bewitchment.registry.ModItems.COLD_IRON_NUGGET.get() || item==com.bewitchment.registry.ModItems.SILVER_NUGGET.get();
     }
-    @Override public boolean doHurtTarget(Entity target){return target.hurt(DamageSource.mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE));}
+    @Override public boolean doHurtTarget(Entity target){return target.hurt(damageSources().mobAttack(this),(float)getAttributeValue(Attributes.ATTACK_DAMAGE));}
     @Override public int getMaxSpawnClusterSize(){return 6;}
     public int peckTime(){return entityData.get(PECK);}
-    public boolean isFlying(){return !isOnGround();}
+    public boolean isFlying(){return !onGround();}
     @Override public boolean causeFallDamage(float distance,float multiplier,DamageSource source){return false;}
     @Override protected void checkFallDamage(double y,boolean grounded,net.minecraft.world.level.block.state.BlockState state,net.minecraft.core.BlockPos pos){}
     @Override public void aiStep(){
         super.aiStep();
-        if(!isOnGround() && getDeltaMovement().y<=0)setDeltaMovement(getDeltaMovement().multiply(1,.6,1));
-        if(!level.isClientSide){
+        if(!onGround() && getDeltaMovement().y<=0)setDeltaMovement(getDeltaMovement().multiply(1,.6,1));
+        if(!level().isClientSide){
             if(CreatureRules.lizardHeals(tickCount))heal(2);
             if(shearTimer>0)shearTimer--;
             if(!isBaby() && --shedTime<=0){spawnAtLocation(feather());shedTime=BirdRules.shedDelay(random);}
             if(!owl()){
-                int peck=peckTime();if((!isOnGround() || getMoveControl().hasWanted()) && peck<=61)peck=80;
+                int peck=peckTime();if((!onGround() || getMoveControl().hasWanted()) && peck<=61)peck=80;
                 entityData.set(PECK,--peck<=0?random.nextInt(600)+30:peck);
             }
         }

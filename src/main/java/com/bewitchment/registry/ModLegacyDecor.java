@@ -1,5 +1,6 @@
 package com.bewitchment.registry;
 
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.item.*;
@@ -57,7 +58,7 @@ public final class ModLegacyDecor {
         return BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).strength(5, 30).requiresCorrectToolForDrops();
     }
     private static BlockBehaviour.Properties embittered() {
-        return BlockBehaviour.Properties.of(net.minecraft.world.level.material.Material.ICE_SOLID)
+        return BlockBehaviour.Properties.of().mapColor(MapColor.ICE)
                 .sound(SoundType.STONE).strength(1.5F, 30).requiresCorrectToolForDrops();
     }
     // Plain glass/shapes retain ice properties without IceBlock's melting or water-on-break behavior.
@@ -67,7 +68,7 @@ public final class ModLegacyDecor {
     private static RegistryObject<Block> add(String name, Supplier<Block> factory) {
         var block = ModBlocks.BLOCKS.register(name, factory);
         BLOCKS.put(name, block);
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().tab(ModItems.TAB)));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
     public static void init() {}

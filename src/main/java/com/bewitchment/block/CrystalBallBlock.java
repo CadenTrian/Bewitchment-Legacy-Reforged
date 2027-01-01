@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.network.chat.Component;
 
 import com.bewitchment.combat.PlayerFortunes;
@@ -17,7 +18,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.Material;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -27,7 +27,7 @@ public final class CrystalBallBlock extends Block {
     private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 12, 13);
 
     public CrystalBallBlock() {
-        super(Properties.of(Material.GLASS).strength(1, 2).sound(SoundType.GLASS).noOcclusion());
+        super(Properties.of().mapColor(MapColor.NONE).strength(1, 2).sound(SoundType.GLASS).noOcclusion());
     }
 
     @Override

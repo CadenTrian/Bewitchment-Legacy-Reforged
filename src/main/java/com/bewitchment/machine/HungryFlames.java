@@ -68,7 +68,7 @@ public final class HungryFlames {
             ItemStack cooked =
                     world.getRecipeManager()
                             .getRecipeFor(RecipeType.SMELTING, inventory, world)
-                            .map(recipe -> recipe.assemble(inventory))
+                            .map(recipe -> recipe.assemble(inventory, world.registryAccess()))
                             .orElse(ItemStack.EMPTY);
             if (cooked.isEmpty()) continue;
             Outcome result = plan(input, cooked, world.random.nextDouble());

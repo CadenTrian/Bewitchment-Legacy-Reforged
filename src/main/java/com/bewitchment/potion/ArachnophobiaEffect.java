@@ -18,7 +18,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.ForgeEventFactory;
+import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.Event;
 
 import java.util.*;
@@ -33,7 +35,7 @@ public final class ArachnophobiaEffect extends TerrainBrewEffect {
     }
 
     private static boolean targetAllowed(ServerLevel world, LivingEntity target) {
-        return target.level == world
+        return target.level() == world
                 && target.isAlive()
                 && world.getDifficulty() != Difficulty.PEACEFUL
                 && !(target instanceof Player
@@ -45,8 +47,8 @@ public final class ArachnophobiaEffect extends TerrainBrewEffect {
         return box.minY >= world.getMinBuildHeight()
                 && box.maxY <= world.getMaxBuildHeight()
                 && LoadedChunks.cover(world,
-                        new BlockPos(box.minX, box.minY, box.minZ),
-                        new BlockPos(box.maxX, box.maxY, box.maxZ))
+                        BlockPos.containing(box.minX, box.minY, box.minZ),
+                        BlockPos.containing(box.maxX, box.maxY, box.maxZ))
                 && world.getWorldBorder().isWithinBounds(box)
                 && world.noCollision(spider)
                 && !world.containsAnyLiquid(box);
@@ -72,7 +74,7 @@ public final class ArachnophobiaEffect extends TerrainBrewEffect {
 
     @Override
     protected void affectLiving(LivingEntity target, int amplifier) {
-        ServerLevel world = (ServerLevel) target.level;
+        ServerLevel world = (ServerLevel) target.level();
         if (!targetAllowed(world, target)) return;
         ArachnophobiaRules.guarded(
                 target.getUUID(),
@@ -99,35 +101,27 @@ public final class ArachnophobiaEffect extends TerrainBrewEffect {
                                         public boolean valid() {
                                             return targetAllowed(world, target)
                                                     && spider.isAlive()
-                                                    && spider.level == world
+                                                    && !spider.isSpawnCancelled()
+                                                    && spider.level() == world
                                                     && safe(world, spider);
                                         }
 
                                         public boolean permitted() {
-                                            return ForgeEventFactory.canEntitySpawn(
-                                                            spider,
-                                                            world,
-                                                            spider.getX(),
-                                                            spider.getY(),
-                                                            spider.getZ(),
-                                                            null,
-                                                            MobSpawnType.MOB_SUMMONED)
-                                                    != Event.Result.DENY;
+                                            // DEFAULT retains the brew's placement rules even in daylight.
+                                            var check = new MobSpawnEvent.PositionCheck(
+                                                    spider, world, MobSpawnType.MOB_SUMMONED, null);
+                                            MinecraftForge.EVENT_BUS.post(check);
+                                            return check.getResult() != Event.Result.DENY;
                                         }
 
                                         public boolean special() {
-                                            return ForgeEventFactory.doSpecialSpawn(
-                                                    spider,
-                                                    (net.minecraft.world.level.LevelAccessor) world,
-                                                    (float) spider.getX(),
-                                                    (float) spider.getY(),
-                                                    (float) spider.getZ(),
-                                                    null,
-                                                    MobSpawnType.MOB_SUMMONED);
+                                            // Forge now combines special handling with finalization.
+                                            return false;
                                         }
 
                                         public void initialize() {
-                                            spider.finalizeSpawn(
+                                            ForgeEventFactory.onFinalizeSpawn(
+                                                    spider,
                                                     world,
                                                     world.getCurrentDifficultyAt(
                                                             spider.blockPosition()),

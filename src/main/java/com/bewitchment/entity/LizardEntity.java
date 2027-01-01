@@ -45,5 +45,5 @@ public final class LizardEntity extends Animal {
     }
     @Override public boolean isFood(ItemStack stack){return stack.getItem()==Items.SPIDER_EYE;}
     @Override public int getMaxSpawnClusterSize(){return 6;}
-    @Override public void aiStep(){super.aiStep();if(!level.isClientSide && getHealth()<getMaxHealth() && CreatureRules.lizardHeals(tickCount))heal(2);}
+    @Override public void aiStep(){super.aiStep();if(!level().isClientSide && getHealth()<getMaxHealth() && CreatureRules.lizardHeals(tickCount))heal(2);}
 }

@@ -14,7 +14,7 @@ import net.minecraft.world.item.context.UseOnContext;
 
 /** Three-use, one-time-bound location item. Dimension IDs use registry names; stored positions fit packed BlockPos. */
 public final class WaystoneItem extends Item {
-    public WaystoneItem() { super(new Properties().durability(3).tab(ModItems.TAB)); }
+    public WaystoneItem() { super(new Properties().durability(3)); }
     public static boolean validPosition(BlockPos pos) {
         return pos.getY() >= -2048 && pos.getY() < 2048 && pos.getX() >= -30000000 && pos.getX() < 30000000
                 && pos.getZ() >= -30000000 && pos.getZ() < 30000000;

@@ -1,4 +1,5 @@
 package com.bewitchment.block;
+import net.minecraft.world.level.material.MapColor;
 import com.bewitchment.registry.ModRituals;
 import net.minecraft.core.*;
 import net.minecraft.world.entity.player.Player;
@@ -30,7 +31,7 @@ public final class GlyphBlock extends Block implements EntityBlock {
     public static final IntegerProperty LETTER = IntegerProperty.create("letter", 0, 5);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public GlyphBlock() {
-        super(Properties.of(Material.DECORATION).strength(5, 100).noCollission().noOcclusion().noLootTable());
+        super(Properties.of().mapColor(MapColor.NONE).forceSolidOff().pushReaction(PushReaction.DESTROY).strength(5, 100).noCollission().noOcclusion().noLootTable());
         registerDefaultState(stateDefinition.any().setValue(TYPE, 1).setValue(LETTER, 0).setValue(FACING, Direction.NORTH));
     }
     public static int letter(BlockPos pos) { return (int)(Math.abs((long)pos.getX() + (long)pos.getZ() * 2) % 6); }

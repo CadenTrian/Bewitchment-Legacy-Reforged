@@ -2,6 +2,7 @@ package com.bewitchment.machine;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
+import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
@@ -26,10 +27,10 @@ public final class OvenRecipe implements Recipe<SimpleContainer> {
         this.chance = chance; this.requiresJar = requiresJar;
     }
     @Override public boolean matches(SimpleContainer inventory, Level world) { return ingredient.test(inventory.getItem(0)); }
-    @Override public ItemStack assemble(SimpleContainer inventory) { return output.copy(); }
+    @Override public ItemStack assemble(SimpleContainer inventory, RegistryAccess registries) { return output.copy(); }
     public ItemStack getByproduct() { return byproduct.copy(); }
     @Override public boolean canCraftInDimensions(int width, int height) { return true; }
-    @Override public ItemStack getResultItem() { return output; }
+    @Override public ItemStack getResultItem(RegistryAccess registries) { return output; }
     @Override public ResourceLocation getId() { return id; }
     @Override public RecipeSerializer<?> getSerializer() { return ModMachines.OVEN_RECIPE.get(); }
     @Override public RecipeType<?> getType() { return TYPE; }

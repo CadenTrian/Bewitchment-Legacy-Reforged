@@ -28,7 +28,7 @@ public final class RitualDrawingExecution {
             BlockPos center,
             Player player) {
         if (!recipe.effect.instant()) return Result.DENIED;
-        if (player.level != level
+        if (player.level() != level
                 || !player.isAlive()
                 || player.isSpectator()
                 || !player.getAbilities().mayBuild

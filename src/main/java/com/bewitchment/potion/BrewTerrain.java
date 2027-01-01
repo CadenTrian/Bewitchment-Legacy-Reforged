@@ -54,7 +54,7 @@ public final class BrewTerrain {
     static Player actor(ServerLevel world, @Nullable Entity owner) {
         if (owner instanceof Player player) return player;
         FakePlayer minecraft = FakePlayerFactory.getMinecraft(world);
-        if (minecraft.level == world) return minecraft;
+        if (minecraft.level() == world) return minecraft;
         var ref = actors.get(world);
         var local = ref == null ? null : ref.get();
         if (local == null || local.isRemoved()) {
@@ -74,7 +74,7 @@ public final class BrewTerrain {
     static boolean allowed(ServerLevel world, @Nullable Player player) {
         return player != null
                 && actorAllowed(
-                        player.level == world,
+                        player.level() == world,
                         player.isAlive(),
                         player.isSpectator(),
                         player.getAbilities().mayBuild);

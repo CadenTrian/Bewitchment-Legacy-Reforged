@@ -6,7 +6,8 @@ import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.util.RandomSource;
@@ -20,7 +21,6 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -40,31 +40,17 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-import java.util.List;
-
 public final class LegacyStructureGeneration {
     private static final String NAME = "legacy_surface_structures";
     private static final DeferredRegister<StructureProcessorType<?>> PROCESSORS =
-            DeferredRegister.create(Registry.STRUCTURE_PROCESSOR_REGISTRY, "bewitchment");
+            DeferredRegister.create(Registries.STRUCTURE_PROCESSOR, "bewitchment");
     private static final RegistryObject<StructureProcessorType<FrameAnchor>> FRAME_ANCHOR =
             PROCESSORS.register("frame_anchor", () -> () -> FrameAnchor.CODEC);
     private static final DeferredRegister<Feature<?>> FEATURES =
             DeferredRegister.create(ForgeRegistries.FEATURES, "bewitchment");
-    private static final DeferredRegister<ConfiguredFeature<?, ?>> CONFIGURED =
-            DeferredRegister.create(Registry.CONFIGURED_FEATURE_REGISTRY, "bewitchment");
-    private static final DeferredRegister<PlacedFeature> PLACEMENTS =
-            DeferredRegister.create(Registry.PLACED_FEATURE_REGISTRY, "bewitchment");
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> FEATURE =
             FEATURES.register(NAME, SurfaceStructures::new);
-    private static final RegistryObject<ConfiguredFeature<?, ?>> SURFACE =
-            CONFIGURED.register(
-                    NAME,
-                    () ->
-                            new ConfiguredFeature<>(
-                                    FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
-    public static final RegistryObject<PlacedFeature> PLACED =
-            PLACEMENTS.register(
-                    NAME, () -> new PlacedFeature(Holder.direct(SURFACE.get()), List.of()));
+    public static final ResourceKey<PlacedFeature> PLACED = WorldgenFeatures.placed(NAME);
     static final RegistryObject<StructureSafeLakes> SAFE_LAKE =
             FEATURES.register("structure_safe_lake", StructureSafeLakes::new);
 
@@ -72,8 +58,6 @@ public final class LegacyStructureGeneration {
         var bus = context.getModEventBus();
         PROCESSORS.register(bus);
         FEATURES.register(bus);
-        CONFIGURED.register(bus);
-        PLACEMENTS.register(bus);
         context.registerConfig(
                 ModConfig.Type.COMMON,
                 StructureGenerationConfig.SPEC,
@@ -253,7 +237,7 @@ public final class LegacyStructureGeneration {
         Vec3 pos =
                 StructureTemplate.transformedVec3d(settings, local)
                         .add(base.getX(), base.getY(), base.getZ());
-        BlockPos block = new BlockPos(pos);
+        BlockPos block = BlockPos.containing(pos);
         if (world.isOutsideBuildHeight(block)
                 || !LoadedChunks.at(world, block)
                 || !settings.getBoundingBox().isInside(block)) return;

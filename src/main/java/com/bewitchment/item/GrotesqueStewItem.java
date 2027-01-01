@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 /** Legacy food behavior with a server-side greater-demon pledge hook. */
 public final class GrotesqueStewItem extends Item {
     public GrotesqueStewItem() {
-        super(new Properties().tab(ModItems.TAB).craftRemainder(Items.BOWL).food(new net.minecraft.world.food.FoodProperties.Builder()
+        super(new Properties().craftRemainder(Items.BOWL).food(new net.minecraft.world.food.FoodProperties.Builder()
                 .nutrition(8).saturationMod(1.25F).alwaysEat()
                 .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 750, 3), 1)
                 .effect(() -> new MobEffectInstance(MobEffects.WEAKNESS, 750, 3), 1)

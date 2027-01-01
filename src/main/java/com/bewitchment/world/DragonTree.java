@@ -4,6 +4,7 @@ import com.bewitchment.block.DragonsBloodLog;
 import com.bewitchment.registry.*;
 
 import net.minecraft.core.*;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -20,8 +21,7 @@ import java.util.*;
 
 public final class DragonTree extends Feature<NoneFeatureConfiguration> {
     private static final RegistryObject<Feature<NoneFeatureConfiguration>> FEATURE = ElderWorldGeneration.FEATURES.register("dragons_blood", DragonTree::new);
-    public static final RegistryObject<ConfiguredFeature<?, ?>> TREE = ElderWorldGeneration.CONFIGURED.register("dragons_blood",
-            () -> new ConfiguredFeature<>(FEATURE.get(), NoneFeatureConfiguration.INSTANCE));
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TREE = WorldgenFeatures.configured("dragons_blood");
     public DragonTree() { super(NoneFeatureConfiguration.CODEC); }
     public static void init() {}
     @Override public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
@@ -55,8 +55,11 @@ public final class DragonTree extends Feature<NoneFeatureConfiguration> {
         return true;
     }
     private static boolean available(WorldGenLevel world, BlockPos pos) { return !world.isOutsideBuildHeight(pos) && LoadedChunks.at(world, pos); }
-    private static boolean replaceable(BlockState state) { return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.SAPLINGS) || (state.getMaterial().isReplaceable() && state.getFluidState().isEmpty()); }
+    private static boolean replaceable(BlockState state) { return state.isAir() || state.is(BlockTags.LEAVES) || state.is(BlockTags.SAPLINGS) || (state.canBeReplaced() && state.getFluidState().isEmpty()); }
     public static final class Grower extends AbstractTreeGrower {
-        @Override protected Holder<? extends ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) { return Holder.direct(TREE.get()); }
+        @Override
+        protected ResourceKey<ConfiguredFeature<?, ?>> getConfiguredFeature(RandomSource random, boolean flowers) {
+            return TREE;
+        }
     }
 }

@@ -8,7 +8,7 @@ public final class ChalkPlacement {
     public static boolean canReplace(BlockState previous, boolean fluidPresent) {
         if (fluidPresent) return false;
         if (previous.getBlock() instanceof GlyphBlock) return previous.getValue(GlyphBlock.TYPE) != 0;
-        return previous.getMaterial().isReplaceable();
+        return previous.canBeReplaced();
     }
     private ChalkPlacement() {}
 }

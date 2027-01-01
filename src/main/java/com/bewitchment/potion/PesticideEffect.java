@@ -3,7 +3,6 @@ package com.bewitchment.potion;
 import com.bewitchment.world.LoadedChunks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -34,7 +33,7 @@ public final class PesticideEffect extends TerrainBrewEffect {
 
     @Override
     protected void affectLiving(LivingEntity target, int amplifier) {
-        if (susceptible(target.getMobType())) target.hurt(DamageSource.MAGIC, damage(amplifier));
+        if (susceptible(target.getMobType())) target.hurt(target.damageSources().magic(), damage(amplifier));
     }
 
     @Override

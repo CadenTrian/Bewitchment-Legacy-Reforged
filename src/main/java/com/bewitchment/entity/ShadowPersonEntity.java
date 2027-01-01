@@ -109,15 +109,15 @@ public final class ShadowPersonEntity extends SummonableMonster {
                 new BreakDoorGoal(this, difficulty -> difficulty == Difficulty.HARD) {
                     @Override
                     public boolean canUse() {
-                        return level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
+                        return level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                                 && super.canUse();
                     }
 
                     @Override
                     public boolean canContinueToUse() {
-                        return level.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
+                        return level().getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
                                 && net.minecraftforge.common.ForgeHooks.canEntityDestroy(
-                                        level, doorPos, ShadowPersonEntity.this)
+                                        level(), doorPos, ShadowPersonEntity.this)
                                 && super.canContinueToUse();
                     }
                 });
@@ -171,9 +171,9 @@ public final class ShadowPersonEntity extends SummonableMonster {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (ShadowPersonRules.expired(spectral(), lifeTime)) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;

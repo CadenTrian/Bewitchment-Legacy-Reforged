@@ -2,11 +2,11 @@ package com.bewitchment.client;
 
 import com.bewitchment.machine.GlyphTile;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.world.item.ItemStack;
@@ -28,17 +28,18 @@ public final class GlyphRenderer implements BlockEntityRenderer<GlyphTile> {
             double angle = i * Math.PI * 2 / 10;
             matrix.pushPose();
             matrix.translate(.5 + .35 * Math.cos(angle), .2, .5 + .35 * Math.sin(angle));
-            matrix.mulPose(Vector3f.YP.rotationDegrees((float) (angle * 180 / Math.PI)));
+            matrix.mulPose(Axis.YP.rotationDegrees((float) (angle * 180 / Math.PI)));
             matrix.scale(.2F, .2F, .2F);
             Minecraft.getInstance()
                     .getItemRenderer()
                     .renderStatic(
                             stack,
-                            ItemTransforms.TransformType.FIXED,
+                            ItemDisplayContext.FIXED,
                             light,
                             overlay,
                             matrix,
                             buffer,
+                            tile.getLevel(),
                             i);
             matrix.popPose();
         }

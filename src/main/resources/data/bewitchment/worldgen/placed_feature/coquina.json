@@ -1,0 +1,8 @@
+{
+  "feature": "bewitchment:coquina",
+  "placement": [
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}

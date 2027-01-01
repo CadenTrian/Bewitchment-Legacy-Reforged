@@ -1,5 +1,6 @@
 package com.bewitchment.block;
 
+import net.minecraft.world.level.material.MapColor;
 import com.bewitchment.registry.ModItems;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Rotation;
@@ -10,7 +11,6 @@ import com.bewitchment.registry.ModEntityTags;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.material.Material;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -65,7 +65,7 @@ public final class SaltBarrierBlock extends Block {
     private static final VoxelShape OUTLINE = Block.box(0, 0, 0, 16, 1, 16);
 
     public SaltBarrierBlock() {
-        super(Properties.of(Material.DECORATION).strength(0).sound(SoundType.SAND).noOcclusion().dynamicShape());
+        super(Properties.of().mapColor(MapColor.NONE).forceSolidOff().pushReaction(PushReaction.DESTROY).strength(0).sound(SoundType.SAND).noOcclusion().dynamicShape());
         registerDefaultState(stateDefinition.any().setValue(NORTH, false).setValue(EAST, false)
                 .setValue(SOUTH, false).setValue(WEST, false).setValue(NORTH_UP, false).setValue(EAST_UP, false).setValue(SOUTH_UP, false).setValue(WEST_UP, false));
     }

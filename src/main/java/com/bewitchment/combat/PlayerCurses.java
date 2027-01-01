@@ -38,20 +38,20 @@ public final class PlayerCurses {
     }
 
     public static void write(Player player, CurseData data) {
-        if (player.level.isClientSide) return;
+        if (player.level().isClientSide) return;
         if (data.active().isEmpty()) player.getPersistentData().remove(KEY);
         else player.getPersistentData().put(KEY, data.save());
     }
 
     public static void cleanse(Player player, boolean lesser) {
-        if (player.level.isClientSide || !player.isAlive() || player.isSpectator()) return;
+        if (player.level().isClientSide || !player.isAlive() || player.isSpectator()) return;
         var data = read(player);
         if (data.cleanse(lesser, () -> player.getRandom().nextDouble()) > 0) write(player, data);
     }
 
     public static void purify(LivingEntity target) {
         if (!(target instanceof Player player)
-                || player.level.isClientSide
+                || player.level().isClientSide
                 || !player.isAlive()
                 || player.isSpectator()) return;
         var data = read(player);
@@ -82,10 +82,10 @@ public final class PlayerCurses {
                             player.getY() + 4,
                             player.getZ() + 4);
             for (var mob :
-                    player.level.getEntitiesOfClass(Mob.class, area, entity -> entity.isAlive()))
+                    player.level().getEntitiesOfClass(Mob.class, area, entity -> entity.isAlive()))
                 mob.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 200));
         } else if (kind == CurseData.Kind.OVERHEATING) {
-            if (player.level.getBiome(player.blockPosition()).is(Tags.Biomes.IS_HOT)) {
+            if (player.level().getBiome(player.blockPosition()).is(Tags.Biomes.IS_HOT)) {
                 player.setSecondsOnFire(5);
                 player.addEffect(new MobEffectInstance(ModEffects.HELLFIRE.get(), 200));
             }
@@ -98,9 +98,9 @@ public final class PlayerCurses {
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 1));
         } else if (kind == CurseData.Kind.SOLAR_HATRED) {
             if (EnvironmentalCurseRules.sunlight(
-                    player.level.dimensionType().hasSkyLight(),
-                    player.level.getBrightness(LightLayer.SKY, player.blockPosition()),
-                    player.level.getSkyDarken())) {
+                    player.level().dimensionType().hasSkyLight(),
+                    player.level().getBrightness(LightLayer.SKY, player.blockPosition()),
+                    player.level().getSkyDarken())) {
                 player.setSecondsOnFire(2);
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 100, 1));
@@ -130,7 +130,7 @@ public final class PlayerCurses {
     public static void tick(TickEvent.PlayerTickEvent event) {
         var player = event.player;
         if (event.phase != TickEvent.Phase.END
-                || player.level.isClientSide
+                || player.level().isClientSide
                 || !player.getPersistentData().contains(KEY, 10)) return;
         var data = read(player);
         if (MahapadmaCurse.consume(data, player.isAlive(), player.isSpectator())) {
@@ -151,7 +151,7 @@ public final class PlayerCurses {
 
     @SubscribeEvent
     public static void clone(PlayerEvent.Clone event) {
-        if (event.getEntity().level.isClientSide) return;
+        if (event.getEntity().level().isClientSide) return;
         var old = event.getOriginal().getPersistentData();
         var next = event.getEntity().getPersistentData();
         next.remove(KEY);
@@ -162,7 +162,7 @@ public final class PlayerCurses {
     public static void wetDamage(LivingDamageEvent event) {
         if (event.isCanceled()
                 || !(event.getEntity() instanceof Player player)
-                || player.level.isClientSide
+                || player.level().isClientSide
                 || !Float.isFinite(event.getAmount())
                 || event.getAmount() <= 0) return;
         if (player.isInWaterOrRain())

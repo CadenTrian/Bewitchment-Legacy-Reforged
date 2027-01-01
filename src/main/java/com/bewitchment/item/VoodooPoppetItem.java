@@ -87,7 +87,7 @@ public final class VoodooPoppetItem extends PoppetItem {
                 || inventory.getItem(slot) != needle
                 || !ItemStack.matches(stack, beforePoppet)
                 || !ItemStack.matches(needle, beforeNeedle)
-                || player.level != world
+                || player.level() != world
                 || !player.isAlive()
                 || target((ServerLevel) world, stack) != target
                 || !allowed((ServerLevel) world, player, target)
@@ -96,7 +96,7 @@ public final class VoodooPoppetItem extends PoppetItem {
         // Pay before damage: self-targeting can otherwise drop the unpaid inventory on death.
         needle.shrink(1);
         inventory.setChanged();
-        target.hurt(net.minecraft.world.damagesource.DamageSource.indirectMagic(player, player), 2);
+        target.hurt(player.damageSources().indirectMagic(player, player), 2);
         // ServerPlayerGameMode writes this result back. Damage can already have
         // dropped the paid poppet or moved it to another slot.
         return InteractionResultHolder.consume(player.getItemInHand(hand));
@@ -111,20 +111,18 @@ public final class VoodooPoppetItem extends PoppetItem {
 
     @Override
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity item) {
-        if (!(item.level instanceof ServerLevel)
+        if (!(item.level() instanceof ServerLevel)
                 || binding(item.getItem()) == null
                 || item.getItem().getDamageValue() >= Kind.VOODOO.uses) return false;
-        ServerLevel world = (ServerLevel) item.level;
+        ServerLevel world = (ServerLevel) item.level();
         if (!world.getFluidState(item.blockPosition()).is(FluidTags.LAVA)
                 && !world.getFluidState(item.blockPosition().below()).is(FluidTags.LAVA))
             return false;
         if (!markLavaAttempt(item.getPersistentData())) return false;
         LivingEntity target = target(world, item.getItem());
         if (target == null || target.fireImmune()) return false;
-        Player caster =
-                item.getThrower() == null
-                        ? null
-                        : world.getServer().getPlayerList().getPlayer(item.getThrower());
+        UUID thrower = DroppedItemOwnership.thrower(item);
+        Player caster = thrower == null ? null : world.getServer().getPlayerList().getPlayer(thrower);
         if (allowed(world, caster, target)
                 && !MinecraftForge.EVENT_BUS.post(
                         new VoodooEvent(caster, target, VoodooEvent.Action.LAVA)))

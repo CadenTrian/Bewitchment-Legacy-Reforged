@@ -2,7 +2,6 @@ package com.bewitchment.potion;
 
 import com.bewitchment.combat.MaterialEffects;
 
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffects;
@@ -35,7 +34,7 @@ public final class InstantBrewEffect extends InstantenousMobEffect {
             LivingEntity target,
             int amplifier,
             double intensity) {
-        if (target.level.isClientSide) return;
+        if (target.level().isClientSide) return;
         if (!holy) {
             target.removeEffect(MobEffects.INVISIBILITY);
             return;
@@ -44,7 +43,8 @@ public final class InstantBrewEffect extends InstantenousMobEffect {
         if (DefensiveBrewEffects.holyTarget(
                 target.getMobType() == MobType.UNDEAD, target.fireImmune(), weak))
             target.hurt(
-                    source == null ? DamageSource.MAGIC : DamageSource.indirectMagic(source, owner),
+                    source == null ? target.damageSources().magic()
+                            : target.damageSources().indirectMagic(source, owner),
                     DefensiveBrewEffects.holyDamage(amplifier));
         // The original Holy Water ignores splash-distance intensity.
     }

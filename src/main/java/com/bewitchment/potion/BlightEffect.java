@@ -48,7 +48,7 @@ public final class BlightEffect extends TerrainBrewEffect {
         LivingEntity target = original;
         if (original instanceof MushroomCow && candidate((Mob) original)) {
             MushroomCow source = (MushroomCow) original;
-            Cow cow = EntityType.COW.create(source.level);
+            Cow cow = EntityType.COW.create(source.level());
             if (cow != null) {
                 boolean converted =
                         BlightRules.convert(
@@ -71,7 +71,7 @@ public final class BlightEffect extends TerrainBrewEffect {
                                     if (source.isPersistenceRequired())
                                         cow.setPersistenceRequired();
                                     cow.setHealth(Math.min(cow.getMaxHealth(), source.getHealth()));
-                                    return ((ServerLevel) source.level).addFreshEntity(cow);
+                                    return ((ServerLevel) source.level()).addFreshEntity(cow);
                                 },
                                 source::discard);
                 if (converted) {

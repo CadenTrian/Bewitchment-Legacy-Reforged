@@ -29,8 +29,8 @@ public final class AthameLoot {
         if (victim instanceof com.bewitchment.entity.SpectralCreature summon && summon.spectral())
             return;
         Entity source = event.getSource().getEntity();
-        if (victim.level.isClientSide
-                || !victim.level
+        if (victim.level().isClientSide
+                || !victim.level()
                         .getGameRules()
                         .getBoolean(net.minecraft.world.level.GameRules.RULE_DOMOBLOOT)
                 || !event.isRecentlyHit()
@@ -54,7 +54,7 @@ public final class AthameLoot {
                 event.getDrops()
                         .add(
                                 new ItemEntity(
-                                        victim.level,
+                                        victim.level(),
                                         victim.getX(),
                                         victim.getY() + 0.5,
                                         victim.getZ(),
@@ -204,7 +204,7 @@ public final class AthameLoot {
             event.getDrops()
                     .add(
                             new ItemEntity(
-                                    victim.level,
+                                    victim.level(),
                                     victim.getX(),
                                     victim.getY() + 0.5,
                                     victim.getZ(),

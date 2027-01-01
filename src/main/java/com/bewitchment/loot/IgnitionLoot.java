@@ -29,7 +29,7 @@ public final class IgnitionLoot extends LootModifier {
     public static ItemStack result(BlockState state,List<SmeltingRecipe> recipes,Level world){
         if(state==null || state.getBlock().asItem()==Items.AIR)return ItemStack.EMPTY;
         SimpleContainer input=new SimpleContainer(new ItemStack(state.getBlock()));
-        return recipes.stream().filter(recipe->recipe.matches(input,world)).sorted(Comparator.comparing(recipe->recipe.getId().toString())).findFirst().map(recipe->recipe.assemble(input)).orElse(ItemStack.EMPTY);
+        return recipes.stream().filter(recipe->recipe.matches(input,world)).sorted(Comparator.comparing(recipe->recipe.getId().toString())).findFirst().map(recipe->recipe.assemble(input, world.registryAccess())).orElse(ItemStack.EMPTY);
     }
     private static ObjectArrayList<ItemStack> replace(ObjectArrayList<ItemStack> loot, ItemStack output) {
         if (output.isEmpty()) return loot;

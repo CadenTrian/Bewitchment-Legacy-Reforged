@@ -3,7 +3,7 @@ package com.bewitchment.client;
 import com.bewitchment.entity.BroomEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.math.Vector3f;
+import com.mojang.math.Axis;
 
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelPart;
@@ -41,7 +41,7 @@ public final class BroomRenderer extends EntityRenderer<BroomEntity> {
         pose.pushPose();
         pose.translate(0, -.5, 0);
         pose.mulPose(
-                Vector3f.YP.rotationDegrees(
+                Axis.YP.rotationDegrees(
                         90
                                 - com.bewitchment.entity.BroomRules.renderYaw(
                                         broom.yRotO, broom.getYRot(), partial)));

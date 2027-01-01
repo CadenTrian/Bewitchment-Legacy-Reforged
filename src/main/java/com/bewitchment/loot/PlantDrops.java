@@ -17,7 +17,7 @@ public final class PlantDrops extends LootModifier {
             mode -> switch (mode) {
                 case "grass_seeds" -> DataResult.success(true);
                 case "oak_gall" -> DataResult.success(false);
-                default -> DataResult.error("Unknown plant drop mode: " + mode);
+                default -> DataResult.error(() -> "Unknown plant drop mode: " + mode);
             }, grass -> grass ? "grass_seeds" : "oak_gall");
     static final Codec<PlantDrops> CODEC = RecordCodecBuilder.create(instance ->
             codecStart(instance)

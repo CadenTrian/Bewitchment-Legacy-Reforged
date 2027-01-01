@@ -131,10 +131,10 @@ public final class GhostEntity extends SummonableMonster {
         BlockPos center = blockPosition();
         for (BlockPos pos :
                 BlockPos.betweenClosed(center.offset(-8, -8, -8), center.offset(8, 8, 8))) {
-            if (pos.getY() < level.getMinBuildHeight()
-                    || pos.getY() >= level.getMaxBuildHeight()
-                    || !LoadedChunks.at(level, pos)) continue;
-            BlockState state = level.getBlockState(pos);
+            if (pos.getY() < level().getMinBuildHeight()
+                    || pos.getY() >= level().getMaxBuildHeight()
+                    || !LoadedChunks.at(level(), pos)) continue;
+            BlockState state = level().getBlockState(pos);
             boolean candle =
                     state.getBlock() instanceof CandleBlock
                             && ((CandleBlock) state.getBlock()).isCandelabra()
@@ -150,16 +150,16 @@ public final class GhostEntity extends SummonableMonster {
     }
 
     private boolean loaded(net.minecraft.world.phys.AABB box) {
-        return LoadedChunks.cover(level,
-                new BlockPos(box.minX, box.minY, box.minZ),
-                new BlockPos(box.maxX, box.maxY, box.maxZ));
+        return LoadedChunks.cover(level(),
+                BlockPos.containing(box.minX, box.minY, box.minZ),
+                BlockPos.containing(box.maxX, box.maxY, box.maxZ));
     }
 
     @Override
     public void travel(Vec3 input) {
         setNoGravity(true);
         noPhysics = true;
-        if (!level.isClientSide && !loaded(getBoundingBox().move(getDeltaMovement())))
+        if (!level().isClientSide && !loaded(getBoundingBox().move(getDeltaMovement())))
             setDeltaMovement(Vec3.ZERO);
         super.travel(input);
     }
@@ -209,14 +209,14 @@ public final class GhostEntity extends SummonableMonster {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;
         }
-        if (GhostRules.vanishes(level.isDay(), level.isRaining(), hasCustomName())) {
+        if (GhostRules.vanishes(level().isDay(), level().isRaining(), hasCustomName())) {
             discard();
             return;
         }
@@ -234,7 +234,7 @@ public final class GhostEntity extends SummonableMonster {
             if (operation != Operation.MOVE_TO) return;
             Vec3 delta = new Vec3(wantedX - getX(), wantedY - getY(), wantedZ - getZ());
             double distance = delta.length();
-            if (!LoadedChunks.at(level, new BlockPos(wantedX, wantedY, wantedZ))) {
+            if (!LoadedChunks.at(level(), BlockPos.containing(wantedX, wantedY, wantedZ))) {
                 operation = Operation.WAIT;
                 setDeltaMovement(Vec3.ZERO);
                 return;
@@ -278,7 +278,7 @@ public final class GhostEntity extends SummonableMonster {
                                         random.nextInt(15) - 7,
                                         random.nextInt(7) - 3,
                                         random.nextInt(15) - 7);
-                if (LoadedChunks.at(level, pos) && level.isEmptyBlock(pos)) {
+                if (LoadedChunks.at(level(), pos) && level().isEmptyBlock(pos)) {
                     moveControl.setWantedPosition(
                             pos.getX() + .5, pos.getY() + .5, pos.getZ() + .5, .25);
                     if (getTarget() == null)

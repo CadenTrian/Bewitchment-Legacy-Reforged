@@ -278,7 +278,7 @@ public final class CauldronTile extends BlockEntity {
 
     public ItemStack bottle(ServerPlayer player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (player.level != level
+        if (player.level() != level
                 || !player.isAlive()
                 || player.isSpectator()
                 || !held.is(Items.GLASS_BOTTLE)) return ItemStack.EMPTY;
@@ -305,7 +305,7 @@ public final class CauldronTile extends BlockEntity {
                 if (prepared == null
                         || !active()
                         || !state.equals(getBlockState())
-                        || player.level != level
+                        || player.level() != level
                         || !player.isAlive()
                         || player.isSpectator()
                         || player.getItemInHand(hand) != held

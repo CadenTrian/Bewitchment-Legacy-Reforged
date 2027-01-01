@@ -64,7 +64,7 @@ public final class DistilleryTile extends BlockEntity implements MenuProvider {
         for (int i = 7; i < 13; i++) planned.add(inventory.getStackInSlot(i).copy());
         for (ItemStack result : recipe.getOutputs()) {
             for (ItemStack slot : planned) {
-                if (ItemStack.isSame(slot, result) && ItemStack.tagMatches(slot, result)) {
+                if (ItemStack.isSameItemSameTags(slot, result)) {
                     int moved = Math.min(result.getCount(), slot.getMaxStackSize() - slot.getCount());
                     slot.grow(moved); result.shrink(moved);
                     if (result.isEmpty()) break;

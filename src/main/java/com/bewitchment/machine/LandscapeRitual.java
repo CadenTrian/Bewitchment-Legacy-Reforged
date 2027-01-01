@@ -5,10 +5,12 @@ import com.bewitchment.item.BolineItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.QuartPos;
+import net.minecraft.core.SectionPos;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +22,7 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.chunk.LevelChunk;
 
+import java.util.List;
 import java.util.UUID;
 
 /** One loaded chunk per tick, followed by bounded soil work for Sowing Salt. */
@@ -55,8 +58,8 @@ public final class LandscapeRitual {
 
     static Holder<Biome> resolve(ServerLevel world, ResourceLocation id) {
         if (id == null) return null;
-        Registry<Biome> registry = world.registryAccess().registryOrThrow(Registry.BIOME_REGISTRY);
-        return registry.getHolder(ResourceKey.create(Registry.BIOME_REGISTRY, id)).orElse(null);
+        Registry<Biome> registry = world.registryAccess().registryOrThrow(Registries.BIOME);
+        return registry.getHolder(ResourceKey.create(Registries.BIOME, id)).orElse(null);
     }
 
     UUID owner() {
@@ -114,9 +117,10 @@ public final class LandscapeRitual {
                 if (!columnInside(wx, wz)) continue;
                 for (int i = 0; i < sections.length; i++) {
                     var section = sections[i];
+                    int bottomY = SectionPos.sectionToBlockCoord(chunk.getSectionYFromSectionIndex(i));
                     for (int y = 0; y < 4; y++) {
                         if (section.getBiomes().get(x, y, z).value() == target.value()) continue;
-                        if (permitted(world, caster, wx, section.bottomBlockY() + y * 4, wz))
+                        if (permitted(world, caster, wx, bottomY + y * 4, wz))
                             changes[i] |= cellMask(x, y, z);
                     }
                 }
@@ -132,6 +136,7 @@ public final class LandscapeRitual {
                             : before.get(x & 3, y & 3, z & 3),
                     world.getChunkSource().randomState().sampler(),
                     chunk.getPos().x << 2,
+                    QuartPos.fromSection(chunk.getSectionYFromSectionIndex(i)),
                     chunk.getPos().z << 2);
             changed = true;
         }
@@ -156,13 +161,7 @@ public final class LandscapeRitual {
             LevelChunk chunk = source.getChunkNow(pos.x, pos.z);
             if (chunk == null || !transform(world, chunk, player, target)) return;
             chunk.setUnsaved(true);
-            var watchers = source.chunkMap.getPlayers(pos, false);
-            if (!watchers.isEmpty()) {
-                var packet =
-                        new ClientboundLevelChunkWithLightPacket(
-                                chunk, source.getLightEngine(), null, null, true);
-                for (var watcher : watchers) watcher.connection.send(packet);
-            }
+            source.chunkMap.resendBiomesForChunks(List.of(chunk));
         } else if (salt) {
             if (soil == null) soil = new NatureBlessing(center, owner, world, true);
             soil.tick(world, player);

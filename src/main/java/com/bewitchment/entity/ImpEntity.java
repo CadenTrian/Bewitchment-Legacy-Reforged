@@ -147,11 +147,11 @@ public final class ImpEntity extends SummonableMonster {
 
     @Override
     public boolean doHurtTarget(Entity target) {
-        if (level.isClientSide) return false;
+        if (level().isClientSide) return false;
         boolean hit = super.doHurtTarget(target);
         if (hit && target instanceof LivingEntity) {
             attackTimer = 10;
-            level.broadcastEntityEvent(this, (byte) 4);
+            level().broadcastEntityEvent(this, (byte) 4);
             ((LivingEntity) target)
                     .addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 1, false, false));
             target.setSecondsOnFire(20);
@@ -201,9 +201,9 @@ public final class ImpEntity extends SummonableMonster {
     public void aiStep() {
         super.aiStep();
         attackTimer = ImpRules.nextAttackTimer(attackTimer);
-        if (level.isClientSide) return;
+        if (level().isClientSide) return;
         if (spectral() && lifeTime-- <= 0) {
-            ((ServerLevel) level)
+            ((ServerLevel) level())
                     .sendParticles(ParticleTypes.SMOKE, getX(), getY(), getZ(), 20, .3, .3, .3, 0);
             discard();
             return;

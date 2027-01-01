@@ -44,9 +44,9 @@ public final class PetFortunes {
     }
 
     public static boolean spawn(Player player) {
-        if (!(player.level instanceof ServerLevel) || !PlayerFortunes.eligible(player))
+        if (!(player.level() instanceof ServerLevel) || !PlayerFortunes.eligible(player))
             return false;
-        ServerLevel world = (ServerLevel) player.level;
+        ServerLevel world = (ServerLevel) player.level();
         Mob pet = type(player.getRandom().nextInt(POOL_SIZE)).create(world);
         if (pet == null) return false;
         BlockPos origin = player.blockPosition();

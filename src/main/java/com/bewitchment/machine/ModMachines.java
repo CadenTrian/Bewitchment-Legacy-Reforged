@@ -3,6 +3,7 @@ package com.bewitchment.machine;
 import com.bewitchment.Bewitchment;
 
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -111,7 +112,7 @@ public final class ModMachines {
                                     (id, inventory, buffer) -> new OvenMenu(id, inventory)));
     public static final DeferredRegister<net.minecraft.world.item.crafting.RecipeType<?>> TYPES =
             DeferredRegister.create(
-                    net.minecraft.core.Registry.RECIPE_TYPE_REGISTRY, Bewitchment.MOD_ID);
+                    net.minecraft.core.registries.Registries.RECIPE_TYPE, Bewitchment.MOD_ID);
     public static final RegistryObject<
                     net.minecraft.world.item.crafting.RecipeType<DistilleryRecipe>>
             DISTILLERY_TYPE =
@@ -140,23 +141,21 @@ public final class ModMachines {
     public static final RegistryObject<RecipeSerializer<LeonardsWandRecipe>> WAND_RECIPE =
             RECIPES.register(
                     "leonards_wand",
-                    () ->
-                            new net.minecraft.world.item.crafting.SimpleRecipeSerializer<>(
-                                    LeonardsWandRecipe::new));
+                    () -> new SimpleCraftingRecipeSerializer<>(LeonardsWandRecipe::new));
     public static final RegistryObject<RecipeSerializer<DistilleryRecipe>> DISTILLERY_RECIPE =
             RECIPES.register("distillery", DistilleryRecipe.Serializer::new);
     public static final RegistryObject<RecipeSerializer<JuniperKeyRecipe>> DUPLICATE_KEY_RECIPE =
             RECIPES.register(
                     "duplicate_key",
                     () ->
-                            new net.minecraft.world.item.crafting.SimpleRecipeSerializer<>(
-                                    id -> new JuniperKeyRecipe(id, true)));
+                            new SimpleCraftingRecipeSerializer<>(
+                                    (id, category) -> new JuniperKeyRecipe(id, category, true)));
     public static final RegistryObject<RecipeSerializer<JuniperKeyRecipe>> KEY_RING_RECIPE =
             RECIPES.register(
                     "juniper_key_ring",
                     () ->
-                            new net.minecraft.world.item.crafting.SimpleRecipeSerializer<>(
-                                    id -> new JuniperKeyRecipe(id, false)));
+                            new SimpleCraftingRecipeSerializer<>(
+                                    (id, category) -> new JuniperKeyRecipe(id, category, false)));
     public static final RegistryObject<RecipeSerializer<OvenRecipe>> OVEN_RECIPE =
             RECIPES.register("oven", OvenRecipe.Serializer::new);
     public static final RegistryObject<
